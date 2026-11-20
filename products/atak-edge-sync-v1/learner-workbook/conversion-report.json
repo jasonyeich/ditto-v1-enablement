@@ -1,0 +1,73 @@
+{
+  "source": "atak-v1-learner-workbook-draft-05.docx",
+  "source_sha256": "1e7aab08dc95754d11b7c774e93e527201106f50b6dc6cf01448346efb4255fa",
+  "source_chat": "Create ATAK v1 training modules",
+  "style_counts": {
+    "Subtitle": 20,
+    "Title": 5,
+    "Outcomelabel": 18,
+    "Outcometext": 18,
+    "Heading2": 8,
+    "Normal": 122,
+    "Caption": 26,
+    "Heading1": 19,
+    "Activitystep": 56,
+    "Expectedresult": 56
+  },
+  "editable_topics": 20,
+  "assets": [
+    {
+      "source_block": 70,
+      "relationship": "rIdTraining113",
+      "file": "assets/training-dashboard.png",
+      "crop": {
+        "t": "12000",
+        "b": "25000",
+        "r": "10000"
+      },
+      "widthPoints": 316.8
+    },
+    {
+      "source_block": 202,
+      "relationship": "rIdTraining114",
+      "file": "assets/training-class-late.png",
+      "crop": {},
+      "widthPoints": 489.6
+    },
+    {
+      "source_block": 221,
+      "relationship": "rIdTraining115",
+      "file": "assets/training-class-ferry.png",
+      "crop": {},
+      "widthPoints": 489.6
+    },
+    {
+      "source_block": 240,
+      "relationship": "rIdTraining116",
+      "file": "assets/training-class-mixed.png",
+      "crop": {},
+      "widthPoints": 489.6
+    },
+    {
+      "source_block": 262,
+      "relationship": "rIdTraining117",
+      "file": "assets/training-class-lan.png",
+      "crop": {},
+      "widthPoints": 489.6
+    }
+  ],
+  "unmapped_body_blocks": [],
+  "notes": [
+    "All paragraphs, table cells, inline emphasis and writing lines converted from the final Draft 05 Word source.",
+    "Styles mapped to Markdown headings and named layout blocks. Crop rectangles applied to extracted images.",
+    "Technical rehearsal and user acceptance remain pending."
+  ],
+  "verification": {
+    "orderedWordTextMatch": true,
+    "sharedActionCount": 56,
+    "allTextTableBlocksMapped": true,
+    "visualReview": "All final pages inspected; table form line breaks restored before final rendering.",
+    "userApproval": "pending",
+    "deviceRehearsal": "pending"
+  }
+}

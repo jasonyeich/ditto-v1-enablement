@@ -1,0 +1,18 @@
+{
+  "title": "Ditto ATAK v1 learner workbook",
+  "product": "Ditto ATAK v1 training",
+  "source": "guide.md",
+  "output": "Ditto_ATAK_Learner_Workbook.pdf",
+  "label": "LEARNER WORKBOOK",
+  "edition": "DRAFT 05  \u2022  FORMAT 04  \u2022  17 NOV 2026",
+  "theme": "training.css",
+  "layout": "training",
+  "audience": "LEARNER",
+  "expectedPages": 20,
+  "pageMargins": {
+    "top": "0.65in",
+    "bottom": "0.65in",
+    "left": "0.75in",
+    "right": "0.75in"
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "atak-user-guide",
+    "path": "products/atak-edge-sync-v1/user-guide",
+    "type": "user-manual",
+    "status": "pilot"
+  },
+  {
+    "id": "atak-quick-reference",
+    "path": "products/atak-edge-sync-v1/quick-reference",
+    "type": "quick-reference",
+    "status": "pilot"
+  },
+  {
+    "id": "atak-instructor-guide",
+    "path": "products/atak-edge-sync-v1/instructor-guide",
+    "type": "instructor-guide",
+    "status": "pilot",
+    "original": "atak-v1-instructor-guide-draft-05"
+  },
+  {
+    "id": "atak-learner-workbook",
+    "path": "products/atak-edge-sync-v1/learner-workbook",
+    "type": "learner-workbook",
+    "status": "pilot",
+    "original": "atak-v1-learner-workbook-draft-05"
+  }
+]

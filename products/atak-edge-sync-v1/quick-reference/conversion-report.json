@@ -1,0 +1,199 @@
+{
+  "source": "Ditto_ATAK_Quick_Reference_Review_Draft_18.docx",
+  "source_sha256": "f0add7f05e8e412bef00882e215f80d7345e7244095b9dbd8e435233b31bc2cf",
+  "used_blocks": [
+    0,
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    14,
+    15,
+    17,
+    20,
+    23,
+    26,
+    29,
+    32,
+    36,
+    37,
+    40,
+    41,
+    44,
+    45,
+    48,
+    49,
+    52,
+    53,
+    56,
+    57,
+    58,
+    62,
+    63,
+    64,
+    65,
+    66,
+    74,
+    75,
+    76,
+    80,
+    81,
+    83,
+    86,
+    89,
+    92,
+    94,
+    97,
+    98,
+    101,
+    102,
+    105,
+    106,
+    109,
+    110,
+    111,
+    112,
+    116,
+    118,
+    120,
+    121,
+    122,
+    123,
+    124,
+    128,
+    129,
+    131,
+    134,
+    138,
+    139,
+    142,
+    145,
+    146,
+    149,
+    150,
+    155,
+    156,
+    157,
+    158,
+    159,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    174,
+    175
+  ],
+  "assets": [
+    {
+      "block": 6,
+      "file": "assets/identity.png",
+      "relationship": "rId11"
+    },
+    {
+      "block": 15,
+      "file": "assets/dashboard.png",
+      "relationship": "rId28"
+    },
+    {
+      "block": 36,
+      "file": "assets/icon-36.png",
+      "relationship": "rId23"
+    },
+    {
+      "block": 40,
+      "file": "assets/icon-40.png",
+      "relationship": "rId21"
+    },
+    {
+      "block": 44,
+      "file": "assets/icon-44.png",
+      "relationship": "rId16"
+    },
+    {
+      "block": 48,
+      "file": "assets/icon-48.png",
+      "relationship": "rId12"
+    },
+    {
+      "block": 52,
+      "file": "assets/icon-52.png",
+      "relationship": "rId29"
+    },
+    {
+      "block": 56,
+      "file": "assets/icon-56.png",
+      "relationship": "rId24"
+    },
+    {
+      "block": 63,
+      "file": "assets/presence.png",
+      "relationship": "rId18"
+    },
+    {
+      "block": 81,
+      "file": "assets/transports.png",
+      "relationship": "rId30"
+    },
+    {
+      "block": 97,
+      "file": "assets/icon-97.png",
+      "relationship": "rId22"
+    },
+    {
+      "block": 101,
+      "file": "assets/icon-101.png",
+      "relationship": "rId14"
+    },
+    {
+      "block": 105,
+      "file": "assets/icon-105.png",
+      "relationship": "rId32"
+    },
+    {
+      "block": 109,
+      "file": "assets/icon-109.png",
+      "relationship": "rId25"
+    },
+    {
+      "block": 129,
+      "file": "assets/add-content.png",
+      "relationship": "rId19"
+    },
+    {
+      "block": 145,
+      "file": "assets/icon-145.png",
+      "relationship": "rId17"
+    },
+    {
+      "block": 149,
+      "file": "assets/icon-149.png",
+      "relationship": "rId13"
+    },
+    {
+      "block": 155,
+      "file": "assets/icon-155.png",
+      "relationship": "rId31"
+    },
+    {
+      "block": 156,
+      "file": "assets/icon-156.png",
+      "relationship": "rId27"
+    }
+  ],
+  "unmapped_body_blocks": [],
+  "notes": [
+    "Markdown content and flow layout; vector callout overlays on source screenshots.",
+    "Original highlighted first-line support placeholder retained."
+  ]
+}

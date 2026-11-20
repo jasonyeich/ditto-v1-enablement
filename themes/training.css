@@ -1,0 +1,39 @@
+/* Working format 04, retained from the Draft 05 training companions. */
+* { box-sizing:border-box; }
+html { font-family:Arial,Helvetica,sans-serif; font-size:11pt; color:black; }
+body { margin:0; line-height:1.1; }
+.topic { break-before:page; }
+.topic:first-of-type { break-before:auto; }
+h1,h2,h3,h4 { color:black; font-weight:bold; line-height:1.1; break-after:avoid; }
+h1 { font-size:25pt; margin:0 0 14pt; letter-spacing:.25pt; }
+h2 { font-size:22pt; margin:10pt 0 12pt; }
+h3 { font-size:14pt; margin:10pt 0 6pt; }
+h4 { font-size:13pt; margin:11pt 0 5pt; }
+p { margin:0 0 6pt; orphans:2; widows:2; }
+a { color:inherit; }
+.section-number { font:inherit; margin-right:.25em; }
+.kicker { font-size:10pt; letter-spacing:.75pt; margin:0 0 6pt; }
+.kicker p { margin:0; }
+.caption { font-size:9pt; margin:0 0 6pt; }
+.caption p { margin:0; }
+.outcome { background:#eef3ef; padding:9pt 10pt; margin:0 0 8pt; break-inside:avoid; }
+.outcome p:first-child { font-size:10pt; margin-bottom:5pt; }
+.outcome p:last-child { font-size:12pt; margin:0; }
+.step { break-inside:avoid; margin:0; }
+.step>p { margin-bottom:1pt; }
+.result { padding-left:18pt; margin-bottom:9pt; }
+.result p { margin:0; }
+img { display:block; width:100%; height:auto; }
+p:has(>img) { margin-bottom:6pt; break-after:avoid; }
+.small { width:var(--small,100%); margin:0 auto; break-after:avoid; }
+.small>:last-child { margin-bottom:6pt; }
+table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:10.5pt; line-height:1.1; margin:6pt 0 12pt; }
+th,td { border:.5pt solid #d9d9d9; padding:7pt 4.5pt; vertical-align:middle; overflow-wrap:anywhere; }
+th { background:#253e35; color:white; text-align:left; font-weight:bold; }
+tbody tr:nth-child(odd) { background:#f2f5f3; }
+tbody tr:nth-child(even) { background:white; }
+thead { display:table-header-group; }
+tr { break-inside:avoid; }
+.screen-note { display:none; }
+@media screen { html { background:#e8ebe6; } body { max-width:8.5in; margin:24px auto; } .topic { background:white; padding:46.8pt 54pt; margin-bottom:24px; min-height:11in; box-shadow:0 2px 15px #0002; } .screen-note { display:block; background:white; padding:14pt; margin-bottom:14pt; } }
+@media print { @page { size:Letter; } }

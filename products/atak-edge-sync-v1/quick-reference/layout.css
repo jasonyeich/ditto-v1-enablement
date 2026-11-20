@@ -1,0 +1,35 @@
+/* Two Letter pages. Shared type and colors live in themes/ditto.css. */
+.cards { font-size:10.2pt; line-height:1.23; }
+.cards h1 { margin-bottom:26pt; }
+.cards h2 { font-size:13.5pt; margin:0 0 7pt; }
+.cards h2 .section-number { background:#daf438; min-width:21pt; font-size:10.5pt; margin-right:10pt; }
+.cards h3 { font-size:9.5pt; margin:0 0 5pt; }
+.cards p { margin-bottom:7pt; }
+.cards .panel { margin:0 0 9pt; padding:10pt 11pt; }
+.cards .columns { gap:20pt; margin:0; }
+.cards .columns table { font-size:9.3pt; line-height:1.2; }
+.cards .columns table td { border:0; padding:0 0 7pt; background:transparent; font-weight:normal; }
+.cards .columns .control-table td:first-child { width:40pt; white-space:nowrap; }
+.cards table img { width:20pt; height:16pt; margin:0 4pt; }
+.cards .columns table:not(.control-table) td:first-child { width:27%; font-weight:bold; }
+.cards .panel:has(h2 + .columns h3) h3 { background:#e6eedf; padding:4pt 6pt; }
+.cards .panel:last-child { margin-bottom:0; }
+.cards mark { display:block; background:#fff0ad; padding:4pt; font-size:8pt; }
+.cards .panel:has(mark) { background:white; font-size:9pt; }
+.cards .panel:has(mark) h2 { margin-bottom:8pt; }
+.cards .panel:has(mark) .columns { gap:14pt; }
+.cards .panel:has(mark) table { font-size:8.8pt; }
+.cards .panel:has(mark) table thead { display:none; }
+.cards .panel:has(mark) table td { padding:0 2pt 3pt 0; }
+.cards .panel:has(mark) h3 { background:transparent !important; padding:0 !important; }
+.cards .panel:has(mark) p { margin-bottom:6pt; }
+.cards { font-size:9.8pt; }
+.cards h1 { margin-bottom:18pt; }
+.cards .panel { padding:8pt 11pt; margin-bottom:8pt; }
+.cards h2 { margin-bottom:6pt; }
+.cards p { margin-bottom:6pt; }
+.cards .columns table td { padding-bottom:5pt; }
+.cards .panel:has(mark) table { font-size:8.6pt; line-height:1.15; }
+.cards .columns .control-table td:first-child { width:48pt; }
+.cards .columns .control-table td:last-child { padding-left:2pt; }
+.cards .columns table tr { background:transparent; }

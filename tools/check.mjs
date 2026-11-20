@@ -1,0 +1,74 @@
+import {fingerprint} from './inputs.mjs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const require=createRequire(import.meta.url);
+let pdfLib;try{pdfLib=require('pdf-lib');}catch{pdfLib=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pdf-lib'));}
+const {PDFDocument}=pdfLib;
+const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
+const catalog=await read(path.join(repo,'publications.json'));
+assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length,'Duplicate publication ID');
+const normalize=s=>s.replace(/\s/g,'');
+for(const publication of catalog.filter(p=>p.status==='pilot')){
+  const root=path.resolve(repo,publication.path);assert(root.startsWith(repo+path.sep));
+  const config=await read(path.join(root,'document.json'));
+  const output=path.join(repo,'dist',publication.id);
+  const source=await fs.readFile(path.join(root,config.source),'utf8');
+  const report=await read(path.join(output,'build-report.json'));
+  assert.equal(report.inputFingerprint,await fingerprint(repo,root,config),'Build is stale: rebuild '+publication.id);
+  const pageMap=await read(path.join(output,'page-map.json'));
+  const pdf=await PDFDocument.load(await fs.readFile(path.join(output,config.output)));
+  assert.equal(pdf.getPageCount(),config.expectedPages);
+  assert.equal(report.pages,pdf.getPageCount());assert.deepEqual(report.horizontalOverflow,[]);
+  const ids=[...source.matchAll(/^<!-- page: ([a-z0-9-]+) \| ([a-z]+) -->/gm)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);assert.equal(report.topics,ids.length);
+  for(const m of source.matchAll(/\]\((assets\/[^)]+)\)/g)){
+    const asset=path.resolve(root,m[1]);assert(asset.startsWith(root+path.sep));await fs.access(asset);
+  }
+  for(const m of source.matchAll(/\]\(#([^)]+)\)/g))assert(ids.includes(m[1]),'Broken link '+m[1]);
+  for(const m of source.matchAll(/\[\[page:([^\]]+)\]\]/g))assert(pageMap.contents[m[1]],'Unresolved page reference');
+  // Optional migration audit: baseline is intentionally frozen. Normal edits need only build + check.
+  if(process.argv.includes('--audit-import')){
+    const baseline=await read(path.join(root,'source-content.json'));
+    const rendered=await read(path.join(output,'text-content.json'));
+    assert.equal(baseline.length,rendered.length);
+    let count=0;
+    for(let i=0;i<baseline.length;i++){
+      const text=normalize(rendered[i].text);
+      for(const block of baseline[i].texts){
+        const expected=normalize(block.replace(/^\d+\s{2,}/gm,''));
+        assert(text.includes(expected),`${publication.id} topic ${rendered[i].id}: source text missing: ${block.slice(0,100)}`);count++;
+      }
+      for(const code of baseline[i].codes)assert(rendered[i].codes.some(c=>c.includes(code)),'Source code changed');
+    }
+    const conversion=await read(path.join(root,'conversion-report.json'));
+    assert.deepEqual(conversion.unmapped_body_blocks,[]);
+    console.log(`PASS ${publication.id}: ${count} original text/table blocks and source code retained`);
+  }
+  console.log(`PASS ${publication.id}: ${report.pages} pages; ${report.images} images; source assets, links and page references valid`);
+}
+
+// The training companions deliberately share the same stable action hierarchy.
+const training=[];
+for(const publication of catalog.filter(p=>p.status==='pilot')){
+  const root=path.join(repo,publication.path);
+  const config=await read(path.join(root,'document.json'));
+  if(config.layout!=='training')continue;
+  const source=await fs.readFile(path.join(root,config.source),'utf8');
+  const actions=[...source.matchAll(/^#### (\d+\.\d+\.\d+) (.+)$/gm)].map(m=>[m[1],m[2]]);
+  assert.equal(actions.length,56,'Draft 05 shared action count changed');
+  assert.equal(new Set(actions.map(a=>a[0])).size,actions.length,'Duplicate training action');
+  const groups=[...source.matchAll(/^:::step\s+#### ([\s\S]*?)^:::result\s+([\s\S]*?)^:::\s+^:::/gm)];
+  assert.equal(groups.length,actions.length,'Every action needs its adjacent expected result in a step block');
+  if(process.argv.includes('--audit-import')){
+    const baseline=await read(path.join(root,'source-content.json'));
+    const rendered=await read(path.join(repo,'dist',publication.id,'text-content.json'));
+    assert.equal(normalize(rendered.map(t=>t.text).join('')),normalize(baseline.flatMap(t=>t.texts).join('')),'Training source content/order changed');
+  }
+  training.push(actions);
+}
+if(training.length===2){assert.deepEqual(training[0],training[1],'Instructor and learner action numbers/titles differ');console.log('PASS training companions: all 56 shared action numbers/titles match; actions and results stay grouped');}

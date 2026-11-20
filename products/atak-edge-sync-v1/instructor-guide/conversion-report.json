@@ -1,0 +1,41 @@
+{
+  "source": "atak-v1-instructor-guide-draft-05.docx",
+  "source_sha256": "974bc5fb717024d36247af0e435777529a7a37615c6c7a3907ecf80e6cbcbe42",
+  "source_chat": "Create ATAK v1 training modules",
+  "style_counts": {
+    "Subtitle": 27,
+    "Title": 5,
+    "Outcomelabel": 18,
+    "Outcometext": 18,
+    "Heading2": 39,
+    "Normal": 165,
+    "Caption": 27,
+    "Heading1": 26,
+    "Activitystep": 56,
+    "Expectedresult": 56
+  },
+  "editable_topics": 27,
+  "assets": [
+    {
+      "source_block": 293,
+      "relationship": "rIdTraining113",
+      "file": "assets/training-class-mixed.png",
+      "crop": {},
+      "widthPoints": 489.6
+    }
+  ],
+  "unmapped_body_blocks": [],
+  "notes": [
+    "All paragraphs, table cells, inline emphasis and writing lines converted from the final Draft 05 Word source.",
+    "Styles mapped to Markdown headings and named layout blocks. Crop rectangles applied to extracted images.",
+    "Technical rehearsal and user acceptance remain pending."
+  ],
+  "verification": {
+    "orderedWordTextMatch": true,
+    "sharedActionCount": 56,
+    "allTextTableBlocksMapped": true,
+    "visualReview": "All final pages inspected; table form line breaks restored before final rendering.",
+    "userApproval": "pending",
+    "deviceRehearsal": "pending"
+  }
+}

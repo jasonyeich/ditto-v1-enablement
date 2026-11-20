@@ -1,0 +1,16 @@
+{
+  "name": "ditto-v1-enablement",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "list": "node tools/render.mjs --list",
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "dependencies": {
+    "marked": "17.0.5",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.62.1"
+  }
+}

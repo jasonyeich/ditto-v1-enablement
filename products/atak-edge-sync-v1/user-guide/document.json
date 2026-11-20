@@ -1,0 +1,13 @@
+{
+  "product": "Ditto Edge Sync v1 ATAK plugin",
+  "edition": "Plugin 1.1.2 | Review draft 18 | 17 Nov 2026",
+  "source": "guide.md",
+  "title": "Ditto Edge Sync ATAK User Guide",
+  "label": "USER GUIDE",
+  "output": "Ditto_ATAK_User_Guide.pdf",
+  "frontMatter": "assets/front-matter.pdf",
+  "frontMatterPages": 2,
+  "appendixStart": "installation",
+  "appendixLabel": "APPENDIX A  INSTALLATION AND CONFIGURATION",
+  "expectedPages": 33
+}
