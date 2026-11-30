@@ -1,4 +1,5 @@
 import {fingerprint} from './inputs.mjs';
+import {orderedPublications,outputDirectory} from './catalog.mjs';
 import {readPublication,pageGeometry} from './publication.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -12,7 +13,7 @@ const require=createRequire(import.meta.url);
 let pdfLib;try{pdfLib=require('pdf-lib');}catch{pdfLib=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pdf-lib'));}
 const {PDFDocument}=pdfLib;
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
-const catalog=await read(path.join(repo,'publications.json'));
+const catalog=orderedPublications(await read(path.join(repo,'publications.json')));
 assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length,'Duplicate publication ID');
 const normalize=s=>s.replace(/\s/g,'');
 for(const publication of catalog.filter(p=>p.status==='preserved')){
@@ -22,7 +23,7 @@ for(const publication of catalog.filter(p=>p.status==='preserved')){
   assert.equal(path.basename(config.output),config.output);
   const bytes=await fs.readFile(source);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),config.sha256,'Preserved source changed: '+publication.id);
-  assert.deepEqual(await fs.readFile(path.join(repo,'dist',publication.id,config.output)),bytes,'Preserved output is stale: '+publication.id);
+  assert.deepEqual(await fs.readFile(path.join(outputDirectory(repo,publication),config.output)),bytes,'Preserved output is stale: '+publication.id);
   if(config.pages){const pdf=await PDFDocument.load(bytes);assert.equal(pdf.getPageCount(),config.pages);}
   console.log(`PASS ${publication.id}: preserved source checksum and exact output copy valid`);
 }
@@ -30,7 +31,7 @@ for(const publication of catalog.filter(p=>p.status==='pilot')){
   const root=path.resolve(repo,publication.path);assert(root.startsWith(repo+path.sep));
   const assembled=await readPublication(repo,publication.id);
   const config=assembled.config;
-  const output=path.join(repo,'dist',publication.id);
+  const output=outputDirectory(repo,publication);
   const source=assembled.source;
   const report=await read(path.join(output,'build-report.json'));
   assert.equal(report.inputFingerprint,await fingerprint(repo,root,config),'Build is stale: rebuild '+publication.id);
@@ -92,7 +93,7 @@ for(const publication of catalog.filter(p=>p.status==='pilot')){
   assert.equal(groups.length,actions.length,'Every action needs its adjacent expected result in a step block');
   if(process.argv.includes('--audit-import')){
     const baseline=await read(path.join(root,'source-content.json'));
-    const rendered=await read(path.join(repo,'dist',publication.id,'text-content.json'));
+    const rendered=await read(path.join(outputDirectory(repo,publication),'text-content.json'));
     assert.equal(normalize(rendered.map(t=>t.text).join('')),normalize(baseline.flatMap(t=>t.texts).join('')),'Training source content/order changed');
   }
   training.push(actions);

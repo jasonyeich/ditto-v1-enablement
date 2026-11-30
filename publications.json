@@ -1,89 +1,124 @@
 [
   {
-    "id": "atak-user-guide",
-    "path": "products/atak-edge-sync-v1/user-guide",
-    "type": "user-manual",
-    "status": "pilot"
-  },
-  {
     "id": "atak-quick-reference",
     "path": "products/atak-edge-sync-v1/quick-reference",
     "type": "quick-reference",
-    "status": "pilot"
+    "status": "pilot",
+    "group": "01-user-guides",
+    "order": 1
   },
   {
-    "id": "atak-instructor-guide",
-    "path": "products/atak-edge-sync-v1/instructor-guide",
-    "type": "instructor-guide",
+    "id": "atak-user-guide",
+    "path": "products/atak-edge-sync-v1/user-guide",
+    "type": "user-manual",
     "status": "pilot",
-    "original": "atak-v1-instructor-guide-draft-05"
+    "group": "01-user-guides",
+    "order": 2
   },
   {
-    "id": "atak-learner-workbook",
-    "path": "products/atak-edge-sync-v1/learner-workbook",
-    "type": "learner-workbook",
+    "id": "atak-installation-configuration",
+    "path": "products/atak-edge-sync-v1/installation-configuration",
+    "type": "installation-configuration",
     "status": "pilot",
-    "original": "atak-v1-learner-workbook-draft-05"
+    "origin": "authored",
+    "group": "01-user-guides",
+    "order": 3
   },
   {
     "id": "wintak-user-guide",
     "path": "products/wintak-edge-sync-v1/user-guide",
     "type": "user-manual",
     "status": "pilot",
-    "origin": "authored"
+    "origin": "authored",
+    "group": "01-user-guides",
+    "order": 4
+  },
+  {
+    "id": "wintak-installation-configuration",
+    "path": "products/wintak-edge-sync-v1/installation-configuration",
+    "type": "installation-configuration",
+    "status": "pilot",
+    "group": "01-user-guides",
+    "order": 5
   },
   {
     "id": "wintak-user-guide-with-appendix",
     "path": "products/wintak-edge-sync-v1/user-guide-with-appendix",
     "type": "user-manual",
     "status": "pilot",
-    "origin": "authored"
-  },
-  {
-    "id": "wintak-installation-configuration",
-    "path": "products/wintak-edge-sync-v1/installation-configuration",
-    "type": "installation-configuration",
-    "status": "pilot"
+    "origin": "authored",
+    "group": "01-user-guides",
+    "order": 6
   },
   {
     "id": "tak-server-installation-configuration",
     "path": "products/tak-server-edge-sync-v1/installation-configuration",
     "type": "installation-configuration",
-    "status": "pilot"
-  },
-  {
-    "id": "edge-sync-v1-concepts-architecture",
-    "path": "systems/edge-sync-v1/concepts-architecture",
-    "type": "concepts-reference",
     "status": "pilot",
-    "origin": "authored"
+    "group": "01-user-guides",
+    "order": 7
   },
   {
     "id": "edge-sync-v1-student-briefing",
     "path": "systems/edge-sync-v1/student-briefing",
     "type": "student-briefing",
     "status": "pilot",
-    "origin": "authored"
+    "origin": "authored",
+    "group": "02-training-material",
+    "order": 1
   },
   {
-    "id": "edge-sync-v1-capability-briefing",
-    "path": "systems/edge-sync-v1/capability-briefing",
-    "type": "capability-briefing-deck",
+    "id": "atak-learner-workbook",
+    "path": "products/atak-edge-sync-v1/learner-workbook",
+    "type": "learner-workbook",
     "status": "pilot",
-    "origin": "authored"
+    "original": "atak-v1-learner-workbook-draft-05",
+    "group": "02-training-material",
+    "order": 2
+  },
+  {
+    "id": "edge-sync-v1-concepts-architecture",
+    "path": "systems/edge-sync-v1/concepts-architecture",
+    "type": "concepts-reference",
+    "status": "pilot",
+    "origin": "authored",
+    "group": "02-training-material",
+    "order": 3
+  },
+  {
+    "id": "atak-instructor-guide",
+    "path": "products/atak-edge-sync-v1/instructor-guide",
+    "type": "instructor-guide",
+    "status": "pilot",
+    "original": "atak-v1-instructor-guide-draft-05",
+    "group": "02-training-material",
+    "order": 4
   },
   {
     "id": "edge-sync-v1-one-pager",
     "path": "systems/edge-sync-v1/one-pager",
     "type": "one-pager",
     "status": "preserved",
-    "origin": "supplied"
+    "origin": "supplied",
+    "group": "03-overviews-and-briefings",
+    "order": 1
+  },
+  {
+    "id": "edge-sync-v1-capability-briefing",
+    "path": "systems/edge-sync-v1/capability-briefing",
+    "type": "capability-briefing-deck",
+    "status": "pilot",
+    "origin": "authored",
+    "group": "03-overviews-and-briefings",
+    "order": 2
   },
   {
     "id": "edge-sync-v1-leadership-briefing",
     "path": "systems/edge-sync-v1/leadership-briefing",
     "type": "leadership-briefing-deck",
     "status": "preserved",
-    "origin": "supplied"
+    "origin": "supplied",
+    "group": "03-overviews-and-briefings",
+    "order": 3
   }
 ]

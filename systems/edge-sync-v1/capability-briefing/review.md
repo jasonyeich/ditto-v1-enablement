@@ -8,7 +8,7 @@ The cover retains the shorter product title and Ditto peer-network illustration 
 
 ## Editable source and outputs
 
-`guide.md` is canonical for slide text, order, presenter notes and source references. `document.json` defines the edition, PDF name, widescreen dimensions and deliberate 11-page guard. `layout.css` preserves the reviewed compositions; assets live in this publication. The build produces an 11-page landscape PDF, a browser slide preview and separate presenter notes under ignored `dist/edge-sync-v1-capability-briefing/`.
+`guide.md` is canonical for slide text, order, presenter notes and source references. `document.json` defines the edition, PDF name, widescreen dimensions and deliberate 11-page guard. `layout.css` preserves the reviewed compositions; assets live in this publication. The build produces an 11-page landscape PDF, a browser slide preview and separate presenter notes under ignored `dist/03-overviews-and-briefings/02-edge-sync-v1-capability-briefing/`.
 
 The standalone PowerPoint drafts remain historical prototypes outside the repository. This publication follows the repository's Markdown-to-HTML/PDF build rather than maintaining a second, drifting PowerPoint source. Repository build integration does not require the Codex-only presentation runtime. No PowerPoint export is claimed by this build.
 

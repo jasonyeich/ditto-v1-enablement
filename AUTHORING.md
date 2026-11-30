@@ -141,7 +141,7 @@ For a reference that works in either edition, write `[[publication:wintak-instal
 
 Use `origin: authored` for an editorial adaptation without a frozen import baseline. Record its original source and intentional changes in a review record. Do not describe it as a lossless conversion or refresh another publication's frozen baseline.
 
-This first implementation supports one editable base and one editable appendix, without retained front matter. Nested composites, multiple appendices and retained-front-matter components are rejected. The ATAK guide's retained opening pages and existing in-file appendix remain unchanged; migrating its distribution variants is separate work.
+This first implementation supports one editable base and one editable appendix, without retained front matter. Nested composites, multiple appendices and retained-front-matter components are rejected. The ATAK guide's retained opening pages and existing in-file appendix remain unchanged. Its standalone installation edition uses the extract convention below.
 
 `npm test` verifies namespace/asset separation, reciprocal references, invalid-topic and unsafe-path rejection, ordinary-source preservation, and freshness after appendix text/image changes. Build all pilots and run `npm run check` after shared assembly changes. `--watch` observes canonical source/assets/styles dependencies; restart it after changing publication metadata or composition. Generated previews/PDFs stay in ignored `dist/` folders.
 
@@ -160,4 +160,11 @@ The renderer checks slide content against the declared frame, and `npm run check
 
 Use `status: preserved` and `origin: supplied` in `publications.json` for a completed file retained in its original format. Keep the PDF or PowerPoint together with a README and `document.json` under its publication folder. Record `title`, `source`, `output` (a filename), `sha256`, original filename, received date, and supplied completion status. Record any actual review/approval separately; importing a file is not approval. The current PDF also records `pages`; the PowerPoint records `slides`.
 
-`npm run build -- <id>` and `npm run build -- all` copy preserved files unchanged into their ignored `dist/<id>/` folders. No conversion, restyling or PowerPoint-to-PDF export occurs. `npm run check` checks each source checksum and compares the distribution copy byte-for-byte; it also checks the preserved PDF page count. After intentionally replacing a supplied file, update its provenance and checksum. Preserved files do not support `--watch`.
+`npm run build -- <id>` and `npm run build -- all` copy preserved files unchanged into their ignored `dist/<group>/<order>-<id>/` folders. No conversion, restyling or PowerPoint-to-PDF export occurs. `npm run check` checks each source checksum and compares the distribution copy byte-for-byte; it also checks the preserved PDF page count. After intentionally replacing a supplied file, update its provenance and checksum. Preserved files do not support `--watch`.
+
+
+## Publication groups and standalone appendix editions
+
+Each catalog entry has `group` and a positive integer `order`. The groups are `01-user-guides`, `02-training-material`, and `03-overviews-and-briefings`; positions must be unique within a group. `tools/catalog.mjs` supplies the ordering and output-path rule used by the list, builder, renderer and checker. Files are generated under `dist/<group>/<two-digit-order>-<publication-id>/`. Keep the README inventory in this order. Existing flat build folders are not used or deleted automatically.
+
+A standalone appendix manifest can use `"extract": { "publication": "atak-user-guide", "fromTopic": "installation" }`. It renders all canonical topics from that topic through the end. Supply the standalone title, label, output filename and expected page count. The resolver inherits the source publication’s edition, styles and assets, while omitting its retained front matter and appendix-specific running header. Page numbering starts at 1. The full source publication remains unchanged. Extracts cannot compose appendices or derive from another composite/extract. Source changes invalidate the standalone edition’s build fingerprint. Existing review notes and acceptance requirements still apply.

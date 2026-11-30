@@ -4,62 +4,83 @@ Editable product documentation, training material, and shared PDF publishing too
 
 ## Document inventory
 
-Thirteen document outputs are included: eleven publications generated from editable repository sources and two completed artifacts preserved in their supplied formats. The table below is the inventory of material in this repository.
+Fourteen document outputs are included: twelve generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
+
+### User guides
 
 | Document | Current edition or status | Length | Repository source or supplied file | Build handling |
 | --- | --- | --- | --- | --- |
-| TAK v1 One Pager | Completed as supplied by Jason, 30 Nov 2026 | 2 pages | [Supplied PDF](systems/edge-sync-v1/one-pager/TAK_Edge_Sync_v1.pdf) | Copy unchanged |
-| TAK v1 Leadership Briefing | Completed as supplied by Jason, 30 Nov 2026 | 9 slides | [Supplied PowerPoint](systems/edge-sync-v1/leadership-briefing/Ditto_TAK_v1_Leadership_Briefing.pptx) | Copy unchanged |
+| ATAK Quick Reference Guide | Review Draft 18 | 2 pages | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) | Generate PDF |
 | ATAK User Guide | Review Draft 18 | 33 pages | [User Guide](products/atak-edge-sync-v1/user-guide/) | Generate PDF |
-| ATAK Quick Reference | Review Draft 18 | 2 pages | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) | Generate PDF |
-| Edge Sync v1 Instructor Guide | Draft 08 | 34 pages | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) | Generate PDF |
-| Edge Sync v1 Learner Workbook | Draft 08 | 26 pages | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) | Generate PDF |
+| ATAK Installation and Configuration Guide | Review Draft 18 appendix, standalone edition | 14 pages | [ATAK setup](products/atak-edge-sync-v1/installation-configuration/) | Generate PDF |
 | WinTAK User Guide | Review Draft 04 | 9 pages | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) | Generate PDF |
 | WinTAK Installation and Configuration | Review Draft 08 | 11 pages | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) | Generate PDF |
 | WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | 20 pages | [Combined edition metadata](products/wintak-edge-sync-v1/user-guide-with-appendix/) | Generate PDF |
 | TAK Server Installation and Configuration | Review Draft 03 | 13 pages | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) | Generate PDF |
-| Concepts and Architecture: Instructor Reference | Draft 04 | 14 pages | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) | Generate PDF |
+
+### Training material
+
+| Document | Current edition or status | Length | Repository source or supplied file | Build handling |
+| --- | --- | --- | --- | --- |
 | Concepts and Architecture: Student Briefing | Draft 03 | 11 pages | [Student briefing](systems/edge-sync-v1/student-briefing/) | Generate PDF |
+| Edge Sync v1 Learner Workbook | Draft 08 | 26 pages | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) | Generate PDF |
+| Concepts and Architecture: Instructor Reference | Draft 04 | 14 pages | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) | Generate PDF |
+| Edge Sync v1 Instructor Guide | Draft 08 | 34 pages | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) | Generate PDF |
+
+### Overviews and briefings
+
+| Document | Current edition or status | Length | Repository source or supplied file | Build handling |
+| --- | --- | --- | --- | --- |
+| TAK v1 One Pager | Completed as supplied by Jason, 30 Nov 2026 | 2 pages | [Supplied PDF](systems/edge-sync-v1/one-pager/TAK_Edge_Sync_v1.pdf) | Copy unchanged |
 | Ditto Edge Sync for TAK: v1 Capability Briefing | Draft 03 | 11 slides | [Capability briefing](systems/edge-sync-v1/capability-briefing/) | Generate PDF and presenter notes |
+| TAK v1 Leadership Briefing | Completed as supplied by Jason, 30 Nov 2026 | 9 slides | [Supplied PowerPoint](systems/edge-sync-v1/leadership-briefing/Ditto_TAK_v1_Leadership_Briefing.pptx) | Copy unchanged |
 
 The one-pager and leadership briefing retain their supplied content and appearance. “Completed as supplied” records Jason’s stated status; this import does not record a separate reviewer approval or authorize distribution. The one-pager is a two-page PDF, and its editable authoring source was not supplied. The leadership PowerPoint remains editable. Their provenance and checksums are recorded beside each file.
 
-The WinTAK User Guide and Installation and Configuration Guide each have one editable source; the combined edition assembles them into a User Guide with Appendix A. The concept publications are separate from the operating course. The capability briefing is distinct from the leadership briefing.
+The ATAK Installation and Configuration Guide is generated from the User Guide’s existing appendix; the full ATAK User Guide retains that appendix. The WinTAK User Guide and Installation and Configuration Guide each have one editable source; the combined edition assembles them into a User Guide with Appendix A. The concept publications are separate from the operating course. The capability briefing is distinct from the leadership briefing.
 
 The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guides use selected screenshots without required capture slots. Everyday tasks and logs belong to the User Guide; WPK/PDL setup, connection profiles and settings belong to Installation and Configuration. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
 ## Edit and build
 
-Install Node.js 22 or later. From this folder:
+Install Node.js 22 or later. From this folder, generate all twelve editable publications and copy the two supplied artifacts:
 
 ```sh
 npm ci
 npx playwright install chromium
-npm run list
-npm run build -- atak-user-guide
-npm run build -- atak-quick-reference
-npm run build -- atak-instructor-guide
-npm run build -- atak-learner-workbook
-npm run build -- wintak-installation-configuration
-npm run build -- wintak-user-guide
-npm run build -- wintak-user-guide-with-appendix
-npm run build -- tak-server-installation-configuration
-npm run build -- edge-sync-v1-concepts-architecture
-npm run build -- edge-sync-v1-student-briefing
-npm run build -- edge-sync-v1-capability-briefing
-npm run build -- edge-sync-v1-one-pager
-npm run build -- edge-sync-v1-leadership-briefing
+npm run build -- all
 npm run check
 npm test
 ```
 
-To generate all eleven editable publications and copy both supplied artifacts into `dist/`:
+Use `npm run list` to see individual publication IDs in the same grouped order. Build one publication with, for example, `npm run build -- atak-installation-configuration`.
 
-```sh
-npm run build -- all
+The output folders are numbered so file browsers display the intended sequence:
+
+```text
+dist/
+  01-user-guides/
+    01-atak-quick-reference/
+    02-atak-user-guide/
+    03-atak-installation-configuration/
+    04-wintak-user-guide/
+    05-wintak-installation-configuration/
+    06-wintak-user-guide-with-appendix/
+    07-tak-server-installation-configuration/
+  02-training-material/
+    01-edge-sync-v1-student-briefing/
+    02-atak-learner-workbook/
+    03-edge-sync-v1-concepts-architecture/
+    04-atak-instructor-guide/
+  03-overviews-and-briefings/
+    01-edge-sync-v1-one-pager/
+    02-edge-sync-v1-capability-briefing/
+    03-edge-sync-v1-leadership-briefing/
 ```
 
-PDFs, browser previews, page maps, extracted examples, and build reports appear in `dist/<publication-id>/`. Generated files and distribution copies are ignored by Git; the two supplied originals are tracked in their publication folders. Open `preview.html` for a convenient preview; the PDF is authoritative for pagination. The User Guide preview contains its editable body; the final PDF also includes two retained opening pages.
+Each publication folder contains its PDF or preserved file, plus any generated preview, page map, examples and build reports. Generated files and distribution copies are ignored by Git; the two supplied originals are tracked in their publication folders. Open `preview.html` for a convenient preview where provided; the PDF is authoritative for pagination. The ATAK User Guide PDF also includes two retained opening pages.
+
+This replaces the earlier flat `dist/<publication-id>/` paths. Old output folders are not maintained; existing checkouts can retain stale folders from earlier builds. The builder does not delete them automatically.
 
 Save and rebuild automatically while editing a single publication:
 
@@ -72,6 +93,7 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 ## Where things live
 
 - `products/atak-edge-sync-v1/user-guide/`: Markdown, screenshots, diagrams, document metadata, and conversion evidence.
+- `products/atak-edge-sync-v1/installation-configuration/`: standalone edition metadata; reads the canonical User Guide appendix without copying text or assets.
 - `products/atak-edge-sync-v1/quick-reference/`: Markdown, images, metadata, and the compact card layout.
 - `products/atak-edge-sync-v1/instructor-guide/`: training Markdown, metadata, and source evidence.
 - `products/atak-edge-sync-v1/learner-workbook/`: training Markdown, screenshots/diagrams, metadata, and source evidence.

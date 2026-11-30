@@ -4,4 +4,4 @@
 
 The supplied PowerPoint contains nine slides and remains editable in its original format. It is separate from the repository’s v1 Capability Briefing.
 
-`document.json` records provenance, size in pages or slides, and the SHA-256 checksum. The build copies this file unchanged to `dist/edge-sync-v1-leadership-briefing/Ditto_TAK_v1_Leadership_Briefing.pptx`; it does not restyle or convert it. Include it with `npm run build -- all`, or copy it alone with `npm run build -- edge-sync-v1-leadership-briefing`.
+`document.json` records provenance, size in pages or slides, and the SHA-256 checksum. The build copies this file unchanged to `dist/03-overviews-and-briefings/03-edge-sync-v1-leadership-briefing/Ditto_TAK_v1_Leadership_Briefing.pptx`; it does not restyle or convert it. Include it with `npm run build -- all`, or copy it alone with `npm run build -- edge-sync-v1-leadership-briefing`.

@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {readPublication,pageGeometry} from './publication.mjs';
 import {fingerprint} from './inputs.mjs';
+import {orderedPublications,outputDirectory} from './catalog.mjs';
 
 test('page geometry preserves guide defaults and supports widescreen slide frames',()=>{
   const manual=pageGeometry({});
@@ -40,7 +41,7 @@ async function fixture(t){
   await put('user/guide.md','<!-- page: overview | standard -->\n# User\n![User](assets/same.png)\n[[publication:setup#overview|Setup instructions]]\n');
   await put('setup/guide.md','<!-- page: overview | standard -->\n# Setup\n![Setup](assets/same.png)\n[Start](#overview) · [[page:overview]]\n[[publication:user#overview|User guide]]\n');
   await json('combined/document.json',{basePublication:'user',appendices:[{publication:'setup',prefix:'a-',heading:'Appendix A Setup'}],output:'combined.pdf'});
-  for(const name of ['package.json','package-lock.json','themes/ditto.css',...['render','build','inputs','publication'].map(n=>'tools/'+n+'.mjs')])await put(name,'');
+  for(const name of ['package.json','package-lock.json','themes/ditto.css',...['render','build','inputs','publication','catalog'].map(n=>'tools/'+n+'.mjs')])await put(name,'');
   return {repo,put,json};
 }
 
@@ -96,4 +97,38 @@ test('ordinary source and local styles remain unchanged by assembly',async t=>{
   assert.equal(result.source,source);
   assert.equal(result.styles[0],'#overview { color:green; }');
   assert.equal(result.config.appendixStart,undefined);
+});
+
+test('catalog order and output folders follow the same groups and reject ambiguous positions',()=>{
+  const entries=[
+    {id:'instructor',group:'02-training-material',order:4},
+    {id:'setup',group:'01-user-guides',order:3},
+    {id:'quick',group:'01-user-guides',order:1}
+  ];
+  assert.deepEqual(orderedPublications(entries).map(p=>p.id),['quick','setup','instructor']);
+  assert.equal(outputDirectory('/repo',entries[1]),'/repo/dist/01-user-guides/03-setup');
+  assert.throws(()=>orderedPublications([...entries,{...entries[1],id:'duplicate'}]),/Duplicate publication position/);
+  assert.throws(()=>outputDirectory('/repo',{...entries[1],group:'../outside'}),/known group/);
+  assert.throws(()=>outputDirectory('/repo',{...entries[1],id:'../outside'}),/Invalid publication ID/);
+});
+
+test('standalone appendix reuses canonical text and assets without inheriting front matter',async t=>{
+  const {repo,put,json}=await fixture(t);
+  await json('setup/document.json',{source:'guide.md',stylesheet:'layout.css',frontMatter:'assets/front.pdf',frontMatterPages:2,appendixStart:'installation',appendixLabel:'APPENDIX A'});
+  await put('setup/assets/front.pdf','retained front matter');
+  const appendix='<!-- page: installation | standard -->\n# Install\n![Step](assets/same.png)\n';
+  await put('setup/guide.md','<!-- page: overview | standard -->\n# Operations\n'+appendix);
+  await json('combined/document.json',{extract:{publication:'setup',fromTopic:'installation'},title:'Standalone setup',label:'INSTALLATION AND CONFIGURATION',expectedPages:1});
+  const result=await readPublication(repo,'combined');
+  assert.equal(result.source,appendix);
+  assert.equal(result.assets.get('assets/same.png'),path.join(repo,'setup/assets/same.png'));
+  assert.equal(result.config.frontMatter,undefined);
+  assert.equal(result.config.frontMatterPages,undefined);
+  assert.equal(result.config.appendixStart,undefined);
+  assert.equal(result.config.title,'Standalone setup');
+  const before=await fingerprint(repo,result.root,result.config);
+  await fs.appendFile(path.join(repo,'setup/guide.md'),'\nUpdated canonical appendix\n');
+  assert.notEqual(before,await fingerprint(repo,result.root,result.config));
+  await json('combined/document.json',{extract:{publication:'setup',fromTopic:'missing'}});
+  await assert.rejects(readPublication(repo,'combined'),/Unknown extract topic/);
 });

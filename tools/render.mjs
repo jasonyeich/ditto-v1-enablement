@@ -1,4 +1,5 @@
 import {fingerprint} from './inputs.mjs';
+import {orderedPublications,outputDirectory,groups} from './catalog.mjs';
 import {readPublication,pageGeometry} from './publication.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -8,13 +9,20 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const id=process.argv[2];
 const catalog=JSON.parse(await fs.readFile(path.join(repo,'publications.json'),'utf8'));
-if(id==='--list'){for(const p of catalog)console.log(`${p.id}: ${p.status}`);process.exit(0);}
+if(id==='--list'){
+  let group;
+  for(const p of orderedPublications(catalog)){
+    if(p.group!==group){group=p.group;console.log(`\n${groups[group]}`);}
+    console.log(`  ${String(p.order).padStart(2,'0')}. ${p.id}: ${p.status}`);
+  }
+  process.exit(0);
+}
 const entry=catalog.find(p=>p.id===id);
 if(!entry || entry.status!=='pilot')throw Error('Choose a buildable publication from npm run list');
 const root=path.join(repo,entry.path);
 const publication=await readPublication(repo,id);
 const config=publication.config;
-const output=path.join(repo,'dist',id);
+const output=outputDirectory(repo,entry);
 const frontCount=config.frontMatterPages||0;
 const training=['training','training-reference'].includes(config.layout);
 const slides=config.layout==='slides';

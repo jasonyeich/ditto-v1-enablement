@@ -4,6 +4,7 @@
 | --- | --- | --- | --- | --- |
 | ATAK User Guide | Review Draft 18 | Editable body and appendix; original two opening PDF pages retained | 33 pages | Pending |
 | ATAK Quick Reference | Review Draft 18 | Editable Markdown with source screenshots and SVG callouts | 2 pages | Pending |
+| ATAK Installation and Configuration Guide | Review Draft 18 appendix, standalone edition | Reuses canonical User Guide appendix; independent page numbering and header | 14 pages | Pending |
 | ATAK Instructor Guide | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 34 pages | Pending |
 | ATAK Learner Workbook | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 26 pages | Pending |
 | WinTAK User Guide | Editorial adaptation of Word Draft 02; Review Draft 04 | Everyday operation, selected screenshots and logs; setup kept in companion source | 9 pages | Pending |

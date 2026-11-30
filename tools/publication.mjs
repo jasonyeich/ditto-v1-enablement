@@ -36,11 +36,17 @@ export async function readPublication(repo,id){
     return {id:key,root,config:JSON.parse(await fs.readFile(manifest,'utf8'))};
   }
   const requested=await readEntry(id);
-  const base=requested.config.basePublication?await readEntry(requested.config.basePublication):requested;
-  if(base.config.basePublication)throw Error('Nested composite publications are not supported');
+  const extract=requested.config.extract;
+  if(extract&&(requested.config.basePublication||requested.config.appendices))throw Error('Extracts cannot also compose appendices');
+  const baseId=requested.config.basePublication||extract?.publication;
+  const base=baseId?await readEntry(baseId):requested;
+  if(base.config.basePublication||base.config.extract)throw Error('Nested derived publications are not supported');
   if(requested.config.basePublication&&base.config.frontMatter)throw Error('Composite bases must not have retained front matter');
   if((requested.config.appendices||[]).length>1)throw Error('One appendix publication per composite is supported');
   const config={...base.config,...requested.config};
+  if(extract){
+    for(const key of ['frontMatter','frontMatterPages','appendixStart','appendixLabel'])delete config[key];
+  }
   const parts=[{...base,prefix:''}];
   for(const appendix of requested.config.appendices||[]){
     if(!/^[a-z][a-z0-9-]*-$/.test(appendix.prefix))throw Error('Appendix prefix must be a unique anchor prefix ending in -');
@@ -61,6 +67,13 @@ export async function readPublication(repo,id){
     if(!sourcePath.startsWith(part.root+path.sep))throw Error('Source outside publication');
     dependencies.add(sourcePath);watchPaths.add(sourcePath);
     part.source=await fs.readFile(sourcePath,'utf8');
+    if(extract){
+      if(!/^[a-z0-9-]+$/.test(extract.fromTopic))throw Error('Extract requires a valid fromTopic');
+      const marker=new RegExp('^<!-- page: '+extract.fromTopic+' \\| [a-z]+ -->','m');
+      const match=marker.exec(part.source);
+      if(!match)throw Error('Unknown extract topic: '+extract.fromTopic);
+      part.source=part.source.slice(match.index);
+    }
     part.ids=[...part.source.matchAll(/^<!-- page: ([a-z0-9-]+) \| [a-z]+ -->/gm)].map(m=>m[1]);
     if(!part.ids.length)throw Error('Publication has no page topics: '+part.id);
     for(const m of part.source.matchAll(/\]\((assets\/[^)]+)\)/g)){
