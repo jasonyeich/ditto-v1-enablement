@@ -71,5 +71,19 @@
     "type": "capability-briefing-deck",
     "status": "pilot",
     "origin": "authored"
+  },
+  {
+    "id": "edge-sync-v1-one-pager",
+    "path": "systems/edge-sync-v1/one-pager",
+    "type": "one-pager",
+    "status": "preserved",
+    "origin": "supplied"
+  },
+  {
+    "id": "edge-sync-v1-leadership-briefing",
+    "path": "systems/edge-sync-v1/leadership-briefing",
+    "type": "leadership-briefing-deck",
+    "status": "preserved",
+    "origin": "supplied"
   }
 ]

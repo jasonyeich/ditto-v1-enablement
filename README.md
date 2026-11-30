@@ -2,21 +2,29 @@
 
 Editable product documentation, training material, and shared PDF publishing tools.
 
-Eleven publication outputs are registered and buildable. The WinTAK User Guide and Installation and Configuration Guide each have one editable source; a third output assembles them into a User Guide with Appendix A. The concept documents are standalone publications: the instructor reference provides technical background for answering questions, and the student briefing explains the foundations for a broad audience. They are separate from the operating course. The capability briefing is an 11-slide widescreen publication focused on ATAK and the TAK Server plugin.
+## Document inventory
 
-| Publication | Current edition | Pages | Editable source |
-| --- | --- | --- | --- |
-| ATAK User Guide | Review Draft 18 | 33 | [User Guide](products/atak-edge-sync-v1/user-guide/) |
-| ATAK Quick Reference | Review Draft 18 | 2 | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) |
-| Edge Sync v1 Instructor Guide | Draft 08 | 34 | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) |
-| Edge Sync v1 Learner Workbook | Draft 08 | 26 | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) |
-| WinTAK User Guide | Review Draft 04 | 9 | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) |
-| WinTAK Installation and Configuration | Review Draft 08 | 11 | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) |
-| WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | 20 | [Combined edition metadata](products/wintak-edge-sync-v1/user-guide-with-appendix/) |
-| TAK Server Installation and Configuration | Review Draft 03 | 13 | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) |
-| Concepts and Architecture: Instructor Reference | Draft 04 | 14 | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) |
-| Concepts and Architecture: Student Briefing | Draft 03 | 11 | [Student briefing](systems/edge-sync-v1/student-briefing/) |
-| Ditto Edge Sync for TAK: v1 Capability Briefing | Draft 03 | 11 slides | [Capability briefing](systems/edge-sync-v1/capability-briefing/) |
+Thirteen document outputs are included: eleven publications generated from editable repository sources and two completed artifacts preserved in their supplied formats. The table below is the inventory of material in this repository.
+
+| Document | Current edition or status | Length | Repository source or supplied file | Build handling |
+| --- | --- | --- | --- | --- |
+| TAK v1 One Pager | Completed as supplied by Jason, 30 Nov 2026 | 2 pages | [Supplied PDF](systems/edge-sync-v1/one-pager/TAK_Edge_Sync_v1.pdf) | Copy unchanged |
+| TAK v1 Leadership Briefing | Completed as supplied by Jason, 30 Nov 2026 | 9 slides | [Supplied PowerPoint](systems/edge-sync-v1/leadership-briefing/Ditto_TAK_v1_Leadership_Briefing.pptx) | Copy unchanged |
+| ATAK User Guide | Review Draft 18 | 33 pages | [User Guide](products/atak-edge-sync-v1/user-guide/) | Generate PDF |
+| ATAK Quick Reference | Review Draft 18 | 2 pages | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) | Generate PDF |
+| Edge Sync v1 Instructor Guide | Draft 08 | 34 pages | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) | Generate PDF |
+| Edge Sync v1 Learner Workbook | Draft 08 | 26 pages | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) | Generate PDF |
+| WinTAK User Guide | Review Draft 04 | 9 pages | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) | Generate PDF |
+| WinTAK Installation and Configuration | Review Draft 08 | 11 pages | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) | Generate PDF |
+| WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | 20 pages | [Combined edition metadata](products/wintak-edge-sync-v1/user-guide-with-appendix/) | Generate PDF |
+| TAK Server Installation and Configuration | Review Draft 03 | 13 pages | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) | Generate PDF |
+| Concepts and Architecture: Instructor Reference | Draft 04 | 14 pages | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) | Generate PDF |
+| Concepts and Architecture: Student Briefing | Draft 03 | 11 pages | [Student briefing](systems/edge-sync-v1/student-briefing/) | Generate PDF |
+| Ditto Edge Sync for TAK: v1 Capability Briefing | Draft 03 | 11 slides | [Capability briefing](systems/edge-sync-v1/capability-briefing/) | Generate PDF and presenter notes |
+
+The one-pager and leadership briefing retain their supplied content and appearance. “Completed as supplied” records Jason’s stated status; this import does not record a separate reviewer approval or authorize distribution. The one-pager is a two-page PDF, and its editable authoring source was not supplied. The leadership PowerPoint remains editable. Their provenance and checksums are recorded beside each file.
+
+The WinTAK User Guide and Installation and Configuration Guide each have one editable source; the combined edition assembles them into a User Guide with Appendix A. The concept publications are separate from the operating course. The capability briefing is distinct from the leadership briefing.
 
 The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guides use selected screenshots without required capture slots. Everyday tasks and logs belong to the User Guide; WPK/PDL setup, connection profiles and settings belong to Installation and Configuration. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
@@ -39,17 +47,19 @@ npm run build -- tak-server-installation-configuration
 npm run build -- edge-sync-v1-concepts-architecture
 npm run build -- edge-sync-v1-student-briefing
 npm run build -- edge-sync-v1-capability-briefing
+npm run build -- edge-sync-v1-one-pager
+npm run build -- edge-sync-v1-leadership-briefing
 npm run check
 npm test
 ```
 
-To build every registered pilot publication:
+To generate all eleven editable publications and copy both supplied artifacts into `dist/`:
 
 ```sh
 npm run build -- all
 ```
 
-PDFs, browser previews, page maps, extracted examples, and build reports appear in `dist/<publication-id>/`. Generated files are ignored by Git. Open `preview.html` for a convenient preview; the PDF is authoritative for pagination. The User Guide preview contains its editable body; the final PDF also includes two retained opening pages.
+PDFs, browser previews, page maps, extracted examples, and build reports appear in `dist/<publication-id>/`. Generated files and distribution copies are ignored by Git; the two supplied originals are tracked in their publication folders. Open `preview.html` for a convenient preview; the PDF is authoritative for pagination. The User Guide preview contains its editable body; the final PDF also includes two retained opening pages.
 
 Save and rebuild automatically while editing a single publication:
 
@@ -72,9 +82,11 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 - `systems/edge-sync-v1/concepts-architecture/`: instructor-reference Markdown, source registers, editable diagrams and metadata.
 - `systems/edge-sync-v1/student-briefing/`: broad-audience briefing Markdown, editable diagrams, local layout and metadata.
 - `systems/edge-sync-v1/capability-briefing/`: capability deck Markdown, presenter notes, artwork, local layout and metadata.
+- `systems/edge-sync-v1/one-pager/`: supplied finished PDF and provenance metadata.
+- `systems/edge-sync-v1/leadership-briefing/`: supplied finished PowerPoint and provenance metadata.
 - `themes/`: shared manual and training visual styles.
 - `tools/`: shared build and verification tools.
-- `publications.json`: inventory of buildable and planned publications.
+- `publications.json`: inventory of generated publications and preserved supplied artifacts.
 - `reviews/`: conversion status, open issues, and acceptance checklist.
 - `originals/`: optional local reference copies, excluded from Git.
 
@@ -93,7 +105,7 @@ Use Git history for revision history; avoid draft numbers in editable source fil
 1. Edit one publication on a branch; build it and inspect every affected PDF page.
 2. Build all publications after changing shared styles or tools, then run `npm run check`.
 3. Review source changes alongside the PDFs. Record content and visual approval in `reviews/conversion-status.md`.
-4. Publish approved PDFs as release attachments or through an agreed distribution channel. Keep generated PDFs out of source commits.
+4. Publish approved PDFs as release attachments or through an agreed distribution channel. Keep generated PDFs out of source commits. Supplied finished artifacts are tracked originals, with provenance metadata beside them.
 
 `npm run check -- --audit-import` checks the six publications against their frozen Word text baselines. This is a one-time migration check; later editorial changes may intentionally differ. Do not refresh those baselines to hide a conversion omission.
 

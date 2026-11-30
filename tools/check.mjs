@@ -6,6 +6,7 @@ import os from 'node:os';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
 const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const require=createRequire(import.meta.url);
 let pdfLib;try{pdfLib=require('pdf-lib');}catch{pdfLib=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pdf-lib'));}
@@ -14,6 +15,17 @@ const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const catalog=await read(path.join(repo,'publications.json'));
 assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length,'Duplicate publication ID');
 const normalize=s=>s.replace(/\s/g,'');
+for(const publication of catalog.filter(p=>p.status==='preserved')){
+  const root=path.resolve(repo,publication.path);assert(root.startsWith(repo+path.sep));
+  const config=await read(path.join(root,'document.json'));
+  const source=path.resolve(root,config.source);assert(source.startsWith(root+path.sep));
+  assert.equal(path.basename(config.output),config.output);
+  const bytes=await fs.readFile(source);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),config.sha256,'Preserved source changed: '+publication.id);
+  assert.deepEqual(await fs.readFile(path.join(repo,'dist',publication.id,config.output)),bytes,'Preserved output is stale: '+publication.id);
+  if(config.pages){const pdf=await PDFDocument.load(bytes);assert.equal(pdf.getPageCount(),config.pages);}
+  console.log(`PASS ${publication.id}: preserved source checksum and exact output copy valid`);
+}
 for(const publication of catalog.filter(p=>p.status==='pilot')){
   const root=path.resolve(repo,publication.path);assert(root.startsWith(repo+path.sep));
   const assembled=await readPublication(repo,publication.id);

@@ -50,7 +50,7 @@ The User Guide's two opening pages remain a PDF asset, as allowed for the pilot.
 
 ## New publications
 
-Create a product/publication folder, `guide.md`, `assets/`, and `document.json`. Register it in `publications.json`. Only entries with status `pilot` build today. Copy a current manifest as the starting point, change its metadata, and give it a distinct output name. Use `expectedPages` as a deliberate layout guard; change it after reviewing an intentional pagination change.
+Create a product/publication folder, `guide.md`, `assets/`, and `document.json`. Register it in `publications.json`. Entries with status `pilot` generate publications; entries with status `preserved` copy supplied artifacts unchanged. Copy a current manifest as the starting point, change its metadata, and give it a distinct output name. Use `expectedPages` as a deliberate layout guard; change it after reviewing an intentional pagination change.
 
 Composite editions can reuse canonical publications as appendices; see the WinTAK assembly convention below. Shared branding and publishing tools retain one home.
 
@@ -154,3 +154,10 @@ Keep each slide's content in Markdown, beginning with `<!-- page: stable-id | sl
 Every slide must include a `:::notes` block with presenter context and source references. Notes stay out of the slide PDF and slide preview; the build provides `presenter-notes.html` and `speaker-notes.json` beside the PDF. The preview links to those notes. Keep audience/distribution planning and detailed review findings in notes or the publication's review record when they are not part of the audience-facing story.
 
 The renderer checks slide content against the declared frame, and `npm run check` verifies PDF dimensions, slide count, notes/order, assets, links and freshness. The capability deck demonstrates this format. Its PowerPoint prototypes remain outside the repository; the build uses the existing Markdown/HTML/PDF toolchain without a presentation-service dependency.
+
+
+## Preserved finished artifacts
+
+Use `status: preserved` and `origin: supplied` in `publications.json` for a completed file retained in its original format. Keep the PDF or PowerPoint together with a README and `document.json` under its publication folder. Record `title`, `source`, `output` (a filename), `sha256`, original filename, received date, and supplied completion status. Record any actual review/approval separately; importing a file is not approval. The current PDF also records `pages`; the PowerPoint records `slides`.
+
+`npm run build -- <id>` and `npm run build -- all` copy preserved files unchanged into their ignored `dist/<id>/` folders. No conversion, restyling or PowerPoint-to-PDF export occurs. `npm run check` checks each source checksum and compares the distribution copy byte-for-byte; it also checks the preserved PDF page count. After intentionally replacing a supplied file, update its provenance and checksum. Preserved files do not support `--watch`.
