@@ -2,7 +2,7 @@
 
 # Overview
 
-Install Ditto Edge Sync for WinTAK, activate the issued identity, configure the connection, and verify synchronization with an ATAK Ditto peer. Use the companion User Guide for everyday operation.
+Install Ditto Edge Sync for WinTAK from a WPK, activate it with the team’s Shared Key PDL, connect to peers, and verify synchronization with ATAK.
 
 Prepare the released plugin package, required Windows runtimes, the team’s PDL, and an activated ATAK peer. Record the network path and endpoint details before beginning.
 
@@ -10,20 +10,16 @@ Prepare the released plugin package, required Windows runtimes, the team’s PDL
 
 :::columns 36
 
-:::placeholder 165
+![WinTAK Import Manager reports the WPK successfully imported.](assets/wpk-import-success.png)
 
-SCREENSHOT TO ADD  
-**IC01**
-
-Released WPK and WinTAK installation prompt
-
-:::
+<!-- capture: IC01 -->
+WPK import success. Continue with PDL activation after installing the plugin.
 
 :::next
 
-Use the approved package and its release notes. Current repository guidance uses a **WPK**; an issued setup executable follows its own installer workflow.
+Install the **WPK** by dragging it onto the WinTAK map window.
 
-Import the issued **PDL**, complete the required **WinTAK restart**, then finish browser sign-in or mesh selection if the identity requires it.
+Import the team’s **Shared Key PDL**, restart **WinTAK**, and check activation before connecting to peers.
 
 :::
 
@@ -34,24 +30,24 @@ Completion means a second operator can install, activate, configure, and verify 
 | Install and activate | Connect and verify |
 | --- | --- |
 | [Prerequisites](#prerequisites) · [[page:prerequisites]] | [LAN and discovery](#lan-discovery) · [[page:lan-discovery]] |
-| [Installation and updates](#installation) · [[page:installation]] | [Direct TCP connection](#direct-tcp) · [[page:direct-tcp]] |
+| [Install the WPK](#installation) · [[page:installation]] | [TAK Server plugin connection](#direct-tcp) · [[page:direct-tcp]] |
 | [Import the issued PDL](#import-pdl) · [[page:import-pdl]] | [Verify with ATAK](#verify-exchange) · [[page:verify-exchange]] |
-| [Sign in and verify activation](#activation) · [[page:activation]] | [Troubleshoot and record](#troubleshoot) · [[page:troubleshoot]]–[[page:capture-record]] |
+| [Sync preferences](#sync-preferences) · [[page:sync-preferences]] | [Troubleshooting](#troubleshoot) · [[page:troubleshoot]]–[[page:tcp-diagnostic]] |
 
 <!-- page: prerequisites | wintak -->
 
 # 1 Prerequisites
 
-Prepare the issued release and a second device before beginning. Use the release notes to confirm supported versions.
+Have the following software, license file and test device ready before beginning.
 
 :::panel 444
 
 | Required item | Preparation |
 | --- | --- |
-| Windows and WinTAK | Use the approved versions for the package. The current plugin build targets x64 and .NET Framework 4.8.1. |
-| Released package | Obtain the approved WPK and release notes. If supplied an installer executable, follow that release’s instructions. |
-| Windows runtimes | .NET Framework 4.8.1 and .NET 8 runtime for the x64 sync service. Prepare offline installers when needed. |
-| Issued PDL | Obtain the team identity file. Authentication identities need an authorized account and access to their sign-in service. |
+| Windows and WinTAK | Use 64-bit Windows and a WinTAK version supported by the WPK release. |
+| Released package | Obtain the Ditto WinTAK **.wpk** and its release notes. |
+| Windows runtimes | Install both .NET Framework 4.8.1 (plugin) and .NET 8 runtime x64 (sync service). They are separate requirements; one does not replace the other. Prepare offline installers when needed. |
+| Issued PDL | Obtain the team’s **Shared Key PDL**. The ATAK peer must have a compatible identity for the same sync group. |
 | ATAK Ditto peer | Use an activated, compatible plugin and issued identity for the same intended sync group. |
 | Network details | Obtain the LAN/discovery profile or TCP listener address, port, mesh formation choice, and required firewall access. |
 
@@ -59,7 +55,7 @@ Prepare the issued release and a second device before beginning. Use the release
 
 :::panel 111
 
-### Record the release baseline
+### Record the installed versions
 
 Record the package filename, download location, Windows and WinTAK versions, and required installation permissions.
 
@@ -67,26 +63,26 @@ Record the ATAK plugin version, identity assignment, network path, and participa
 
 :::
 
-Review: confirm the supported version matrix, runtime architecture, and prerequisite permissions. Developer tools and the WinTAK SDK are outside this operator procedure.
+Install the required runtimes before launching Ditto. If the missing-runtime dialog appears, follow page [[page:runtime-recovery]]. You do not need the .NET SDK or WinTAK SDK.
 
 <!-- page: installation | wintak -->
 
 # 2 Installation and first launch
 
-Current repository guidance uses a drag-and-drop WPK. Follow the exact release notes supplied with the issued package.
+Save the Ditto WPK to the Windows computer, then install it in WinTAK.
 
 :::panel 300
 
 :::columns 36
 
-:::placeholder 175
+:::small 45
 
-SCREENSHOT TO ADD  
-**IC02**
-
-WPK drop target, trust prompt, and Tools → Ditto
+![Ditto button in the WinTAK Tools ribbon.](assets/ditto-tools-button.png)
 
 :::
+
+<!-- capture: IC02 -->
+Open the **Tools** ribbon, then select **Ditto**.
 
 :::next
 
@@ -106,36 +102,11 @@ WPK drop target, trust prompt, and Tools → Ditto
 
 :::
 
-:::panel 225
+### Confirm installation
 
-:::columns 36
+The Ditto button appears in the **Tools** ribbon. Open it to display the dashboard. A **License Required** screen is expected until you import the team's PDL on page [[page:import-pdl]].
 
-:::placeholder 165
-
-SCREENSHOT TO ADD  
-**IC03**
-
-Replacement package and update prompts
-
-:::
-
-:::next
-
-### Update an existing installation
-
-1. Record current identity details, connection and sync settings, version, and relevant content.
-
-2. Follow the replacement package’s update instructions. Capture any replace or restart prompt.
-
-3. Reopen Ditto, verify identity and settings, and repeat the ATAK exchange test.
-
-:::
-
-:::
-
-Setup executable: close WinTAK, run the issued installer and its prerequisite prompts, then reopen WinTAK. Use one package-specific workflow.
-
-Review: test upgrade preservation and uninstall behavior. An unactivated dashboard can be the expected first-use result; installation does not complete activation.
+If the plugin does not appear, use the checks on page [[page:troubleshoot]]. If a missing-runtime dialog appears, follow page [[page:runtime-recovery]].
 
 <!-- page: import-pdl | wintak -->
 
@@ -143,18 +114,14 @@ Review: test upgrade preservation and uninstall behavior. An unactivated dashboa
 
 Open WinTAK → Tools → Ditto. Keep the issued file secure and hide license tokens in captured screens.
 
-:::panel 272
+:::panel 245
 
 :::columns 36
 
-:::placeholder 175
+![Ditto has not been activated banner with License Required and Upload PDL File button.](assets/license-required.png)
 
-SCREENSHOT TO ADD  
-**IC04**
-
-License Required, file picker, and import result
-
-:::
+<!-- capture: IC04 -->
+Select **Upload PDL File** to begin activation.
 
 :::next
 
@@ -170,18 +137,14 @@ License Required, file picker, and import result
 
 :::
 
-:::panel 214
+:::panel 195
 
 :::columns 36
 
-:::placeholder 154
+![License uploaded successfully dialog instructs the user to restart WinTAK.](assets/pdl-import-restart.png)
 
-SCREENSHOT TO ADD  
-**IC05**
-
-Upload success and required restart message
-
-:::
+<!-- capture: IC05 -->
+Restart WinTAK after the PDL upload succeeds.
 
 :::next
 
@@ -191,7 +154,7 @@ Upload success and required restart message
 
 2. **Start WinTAK again** and open Tools → Ditto.
 
-3. Continue to browser sign-in or mesh selection if requested. See page [[page:activation]].
+3. Check the dashboard. **No Local Peers** can be expected when no other peers are connected; it does not mean the license import failed.
 
 :::
 
@@ -199,311 +162,232 @@ Upload success and required restart message
 
 ### Verify the expected identity
 
-Open Settings and compare Identity Type, App ID, Organization, and License Expires with the assignment. For a mesh-resolving identity, confirm the intended mesh during sign-in.
+Open **Settings** and confirm the Shared Key identity, App ID, Organization, and License Expires match the team assignment. If **Ditto has not been activated** remains, check the PDL and restart result before continuing.
 
-An upload success message confirms local file acceptance. Authentication-based identities still require successful sign-in. Retain the original PDL securely.
-
-<!-- page: activation | wintak -->
-
-# 3.1 Sign in and verify activation
-
-Some issued identities require browser authentication after the PDL import and WinTAK restart.
-
-:::panel 248
-
-:::columns 36
-
-:::placeholder 175
-
-SCREENSHOT TO ADD  
-**IC06**
-
-Browser handoff and mesh selection, with sensitive data removed
-
-:::
-
-:::next
-
-### Complete browser sign in
-
-1. If a browser opens, use the account authorized for the issued identity.
-
-2. Complete its sign-in prompts, then return to WinTAK.
-
-3. If **Choose a Mesh** appears, select the assigned mesh and select **Select**. Cancelling does not finish activation.
-
-:::
-
-:::
-
-:::panel 238
-
-:::columns 36
-
-:::placeholder 175
-
-SCREENSHOT TO ADD  
-**IC07**
-
-Sign-in result and activated dashboard with no peers
-
-:::
-
-:::next
-
-### Read the final state
-
-1. If **Sign-in required** remains, read the detailed message. Correct the account, access, or connectivity issue.
-
-2. Use **Retry Sign-In** when appropriate.
-
-3. **No Local Peers** can be the expected activated state when no peers are connected. Continue to connection setup.
-
-:::
-
-:::
-
-A valid PDL, completed authentication when required, and the expected identity details are the activation checks. Seeing a peer is a separate connection check; receiving content is the synchronization check.
-
-Review: validate intended identity types, expiration, sign-in failure, and renewal/replacement. Logout is currently marked Not Implemented; do not rely on it for identity changes.
+The imported PDL is stored at **%APPDATA%\\wintak\\ditto\\identity.pdl** for the current Windows user. Protect this copy and the original; exclude them from diagnostic bundles.
 
 <!-- page: lan-discovery | wintak -->
 
 # 4 LAN and peer discovery
 
-Use this path when WinTAK and ATAK share a reachable IP network. Access-point Wi-Fi is a LAN path, separate from P2P WiFi.
+Use LAN discovery as the normal ATAK–WinTAK connection path on a shared reachable IP network. A static TCP peer is not required for this workflow. Access-point Wi-Fi is a LAN path, separate from P2P WiFi.
 
-:::panel 202
+:::panel
 
 ### Prepare the devices and network
 
-1. Connect both devices to the exercise network. Record active addresses and callsigns.
+1. Connect WinTAK and ATAK to the same Wi-Fi or Ethernet network.
 
-2. Confirm compatible issued identities for the intended group, with sign-in complete when required.
+2. Confirm both devices have compatible Shared Key identities for the intended group.
 
-3. Confirm that discovery and peer traffic can pass. Client isolation or filtering can prevent exchange.
+3. If using Wi-Fi, check that access-point client isolation is disabled so the devices can communicate.
 
 :::
 
-:::panel 300
+:::panel
 
 :::columns 36
 
-:::placeholder 175
+![Transports settings showing LAN and peer discovery controls, with Save in the upper right.](assets/transport-settings.png)
 
-SCREENSHOT TO ADD  
-**IC08**
-
-Tested WinTAK and ATAK transport settings
-
-:::
+LAN and discovery controls. The other selections shown are example settings, not a required profile.
 
 :::next
 
-### Apply and verify the profile
+### Enable LAN and check the connection
 
 1. Open **Settings → Transports** on WinTAK and enable **LAN**.
 
-2. Set **mDNS Discovery**, **Multicast Discovery**, and **CoT Discovery** according to the deployment profile.
+2. Set **mDNS Discovery**, **Multicast Discovery**, and **CoT Discovery** to the values provided for your network, then select **Save**.
 
-3. Record the other transport/cloud settings so alternate paths are known. Select **Save**.
+3. Enable LAN and the corresponding discovery settings in the ATAK Ditto plugin.
 
-4. Apply corresponding ATAK settings. Find the intended peer and reported path in **Peer Details**.
+4. Return to the Ditto dashboard. Check for **Connected** and a nonzero peer count. Use **Mesh Network** (the presence viewer) to look for the other device.
+
+5. Verify exchange with that device on page [[page:verify-exchange]]. A peer count or presence diagram alone does not confirm content delivery.
 
 :::
 
 :::
 
-Suggested first validation: LAN and mDNS on a shared test network, with every other path recorded. This is an exercise profile, not a statement of release defaults.
-
-Review: independently verify discovery controls on Windows. If discovery fails, run the known-peer TCP test and record the difference. Continue with content verification on page [[page:verify-exchange]].
+If the devices do not connect, use page [[page:troubleshoot]].
 
 <!-- page: direct-tcp | wintak -->
 
-# 4.1 Direct TCP connection
+# 4.1 Connect to the Ditto TAK Server plugin
 
-One Ditto endpoint listens and the other connects to its reachable address and port. This is separate from a traditional TAK Server CoT input.
+Use this optional path when the deployment includes the **Ditto TAK Server plugin**. WinTAK initiates a Ditto TCP connection to the server plugin's listener. Ordinary ATAK–WinTAK LAN discovery does not require this step.
 
-:::panel 272
+:::panel 200
+
+### Obtain the server endpoint
+
+Ask the server administrator for the reachable host IP address, externally exposed Ditto TCP port, compatible identity/mesh, and approved mesh formation setting. The server's Ditto listener must already be running and reachable through firewalls and any container port mapping.
+
+This endpoint is separate from the standard TAK Server client connector and its certificates. Use the **Ditto listener port**, not a normal TAK client or web administration port.
+
+:::
+
+:::panel
 
 :::columns 36
 
-:::placeholder 175
+![TCP Client controls with IP Address, TCP Port and Mesh Formation Type fields.](assets/tcp-client-settings.png)
 
-SCREENSHOT TO ADD  
-**IC09**
-
-TCP client settings and ATAK listener
-
-:::
+<!-- capture: IC09 -->
+Example values only. Enter your server’s address and Ditto listener port.
 
 :::next
 
-### WinTAK connects to an ATAK listener
+### Configure WinTAK as the client
 
-1. Enable **Ditto TCP Server** on ATAK. Record the reachable address and listening port.
+1. Open **Settings → Transports** and enable **TCP Client**.
 
-2. Enable WinTAK **TCP Client** in Settings → Transports.
+2. Enter the server's reachable IP in **TCP IP Address** and the exposed Ditto listener port in **TCP Port**.
 
-3. Enter the remote **TCP IP Address** and **TCP Port**. Use **Candidate (Full Mesh)** for the initial test unless the plan says otherwise.
+3. Apply the **Mesh Formation Type** provided by the server administrator, then select **Save**.
 
-4. Select **Save** and check the intended peer.
-
-:::
-
-:::
-
-:::panel 272
-
-:::columns 36
-
-:::placeholder 175
-
-SCREENSHOT TO ADD  
-**IC10**
-
-WinTAK listener and ATAK client settings
-
-:::
-
-:::next
-
-### ATAK connects to a WinTAK listener
-
-1. Enable WinTAK **TCP Server**. Set **Server IP Address** and **Server Port**, then **Save**.
-
-2. **0.0.0.0** listens on all IPv4 interfaces. On ATAK, use the Windows computer’s reachable address, not 0.0.0.0.
-
-3. Permit inbound traffic to the listener as required. Configure ATAK’s Ditto TCP Client with the real address and matching port.
-
-4. Check the intended peer and continue to page [[page:verify-exchange]].
+4. Check for **Connected** and a nonzero peer count. Ask the administrator to confirm the WinTAK connection to the intended mesh on the server.
 
 :::
 
 :::
 
-Review Star (Direct Only) before recommending it. With SharedKey plus OIDC, the client port may be mesh-derived and read-only; resolve derivation errors using the issued plan.
+Verify a fresh item in both directions through the bridge with a standard TAK Server client, following the TAK Server guide's group and sync-direction checks. Peer presence alone does not verify the bridge. The ATAK exercise on page [[page:verify-exchange]] checks direct Ditto exchange separately.
+
+<!-- page: sync-preferences | wintak -->
+
+# 5 Sync preferences and saved settings
+
+Open **Settings → Sync Preferences** and select **Save** after making changes. Choose settings for the team's data needs; the values in screenshots are examples.
+
+:::panel
+
+| Setting | What to consider |
+| --- | --- |
+| Auto Sync | Enables normal outgoing sharing and incoming map-item/track dispatch to WinTAK. Turning it off does not disconnect Ditto. Manual publishing of selected existing items bypasses this switch. |
+| Sync Time Range | Selects the age window for synchronized content: Today, 2 Days, 1 Week, 1 Month or All. Use a range that includes the content needed for the task. |
+| Track Sync Time Range | Sets a separate track window; 0 uses the global time range. Check timestamps when assessing a received position. |
+| Sync My Location (PLI) | Enables sharing this device's location. Confirm its callsign and position source first. |
+| Display Stale Tracks | Controls display of stale received tracks. A displayed track is not necessarily a current position. |
+| Sync All Chat | Enables chat inclusion in this WinTAK plugin. Keep it enabled for direct (P2P) conversations; use the Ditto room for the basic team-chat test. |
+| Auto Download Size / Max File Size | The KB threshold controls automatic download; the MB limit rejects oversized files. Choose both limits with the intended files and network capacity in mind. |
+
+:::
+
+### Retention and advanced controls
+
+Agree the team's retention policy before changing **Auto Remove Old Data**. Keep advanced mesh and content-filter settings at the approved profile unless the deployment specifically requires a change.
+
+**Big Peer (Cloud)** is not needed for this local Shared Key setup. Selecting it does not add a Big Peer endpoint to an Edge Key-only identity.
+
+### Saved settings and preference files
+
+Ditto saves its settings in **%APPDATA%\wintak\ditto-settings.json**. Although WinTAK supports importing PREF files for its own preferences, this plugin has no verified PREF import/export workflow. ATAK Ditto preference files do not provide a documented way to configure this plugin. Use the Ditto settings screens for this procedure.
 
 <!-- page: verify-exchange | wintak -->
 
-# 5 Verify synchronization with ATAK
+# 6 Verify synchronization with ATAK
 
-Run this exercise with a second operator. Record versions, callsigns, time, identities, tested transport, and all alternate paths.
+Use an ATAK device in the same Ditto group. Check the result on the receiving device after each action.
 
-:::panel 260
+:::panel
 
-:::columns 36
-
-:::placeholder 175
-
-SCREENSHOT TO ADD  
-**IC11**
-
-Matching named markers on both devices
+| Check | Action and expected result |
+| --- | --- |
+| Map items and updates | Enable Auto Sync on both devices. Create a named marker in WinTAK, then move or rename it; confirm both results on ATAK. Repeat from ATAK to WinTAK. |
+| Ditto chat | Enable Sync All Chat on WinTAK. Open Chats → Ditto, send a unique message and reply from ATAK. Confirm each on the receiver. |
+| Complete files | In WinTAK, use Browse… → Publish File to Ditto for a small file; open it on ATAK. Repeat from ATAK, then download/open it in WinTAK Ditto Files. A thumbnail or filename is insufficient. |
+| Optional recovery | Take one device offline, create an item on the other, reconnect and confirm the item arrives. |
 
 :::
 
-:::next
+For the everyday controls, see [[publication:wintak-user-guide#ug-map-sharing|User Guide: share map items]], [[publication:wintak-user-guide#ug-chat|User Guide: chat and location]] and [[publication:wintak-user-guide#ug-publish|User Guide: publish files and attachments]].
 
-### Prepare and exchange map items
-
-1. Enable **Auto Sync** on both devices. Confirm filters and time ranges allow new map items; save settings.
-
-2. Create **WINTAK TEST 01** in WinTAK. Confirm its name and position on ATAK.
-
-3. Move or rename it and confirm the update. Create **ATAK TEST 01** on ATAK and verify it and an update in WinTAK.
-
-:::
-
-:::
-
-:::panel 250
-
-:::columns 36
-
-:::placeholder 175
-
-SCREENSHOT TO ADD  
-**IC12**
-
-Chat reply and full file opened on the receiver
-
-:::
-
-:::next
-
-### Exchange chat and complete files
-
-1. Send a unique message in the **Ditto** conversation and an ATAK reply. Confirm each on the receiver.
-
-2. In WinTAK, **Browse… → Publish File to Ditto** using a small eligible file. Locate and open the complete file on ATAK.
-
-3. Repeat from ATAK to WinTAK. Confirm the full file in **Ditto Files**, downloading it when needed.
-
-:::
-
-:::
-
-After the basic test, interrupt the tested path, create a new item, restore the path, and check delivery. Record any alternate path or action needed to finish.
-
-Pass: operators confirm items and updates in both directions, chat, and complete files. Record failures by content type. A connected banner alone is not a pass.
+Installation and connection are verified when map items and updates, chat, and complete files are received in both directions. If a check fails, use page [[page:troubleshoot]]. A connected banner alone is not a pass.
 
 <!-- page: troubleshoot | wintak -->
 
-# 6 Troubleshoot setup
+# 7 Troubleshoot setup
 
 Preserve the exact symptom before changing the package, identity, or connection settings.
 
-:::panel 543
+:::panel 500
 
 | Observed condition | Check and next action |
 | --- | --- |
 | Ditto missing from Tools | Confirm the package matches WinTAK and installation/trust completed. Inspect the WinTAK session/error log. |
-| Missing .NET runtime | Use the approved .NET 8 x64 runtime and restart WinTAK. The current prompt has inconsistent x86/x64 wording. |
+| Missing .NET runtime | Follow the illustrated runtime recovery on page [[page:runtime-recovery]]. Confirm .NET 8 x64 for the issued sync service. |
 | PDL import fails | Preserve the error; verify the issued file, expiration, and system date with the issuer. |
-| Sign-in required persists | Check service access, authorized account, browser completion, mesh selection, and the detailed message. |
-| No Local Peers | Check the other plugin, compatible identity, network reachability, discovery, and remote listener. |
+| No Local Peers | Check the other plugin, compatible identity, LAN reachability and discovery. For an explicit TCP deployment, check the remote listener. |
 | TCP peer absent | Confirm the listener endpoint, active interface, address/port, firewall access, and compatible identity. |
-| Connected but content absent | Check Auto Sync, filters, ranges, limits, and the receiver view. Use a fresh uniquely named item. |
+| Connected but content absent | Check Auto Sync, filters, ranges, limits, and the receiver view. Test a fresh named item; use the recovery check below for existing map items. |
 | Sync service offline | Restart WinTAK. If repeated, preserve the startup error and verify the full package and runtime. |
 
 :::
 
-Record the time/timezone and last successful step. Capture status, peers, settings, and both endpoints. Export Logs opens the WinTAK folder; follow the User Guide to preserve a reproducible session.
+If fresh items arrive but an existing map item is absent, use [[publication:wintak-user-guide#ug-map-sharing|User Guide: share existing map items]] to review and publish eligible candidates.
 
-<!-- page: capture-record | wintak -->
+For a reproducible support record and the relevant session files, follow [[publication:wintak-user-guide#ug-logs|User Guide: collecting and retrieving logs]]. **Export Logs** opens **%APPDATA%\wintak**; it does not create a diagnostic bundle.
 
-# 7 Capture and validation record
+<!-- page: runtime-recovery | wintak -->
 
-Use this record during the walkthrough. Replace the named screenshot slots with captures from the agreed release.
+# 7.1 Recover a missing .NET runtime
 
-:::panel 246
+Use this procedure if Ditto reports a missing .NET runtime or its sync service cannot start. This is separate from the plugin's .NET Framework 4.8.1 prerequisite.
 
-### Capture plan
+:::panel
 
-| Capture | Evidence |
-| --- | --- |
-| IC01–IC03 | Package, installation/trust, Tools → Ditto, update prompts. |
-| IC04–IC07 | PDL import, restart, sign-in/mesh selection, final activation state. |
-| IC08–IC10 | Tested LAN/discovery and TCP client/listener settings. |
-| IC11–IC12 | Two-way marker updates, chat replies, and complete files. |
+:::small 78
 
-Record tester/date, Windows and WinTAK versions, both plugin versions, identity type/group, endpoint addresses/ports, tested paths, and pass/fail for map items, chat, files, and reconnect.
+![Ditto missing .NET runtime dialog with Download .NET 8.0 and Close buttons. The heading says x86 while the download instruction says x64.](assets/missing-net-runtime.png)
 
 :::
 
-:::panel 268
-
-### Resolve before publication
-
-Confirm the release format, download location, version matrix, runtime architecture, and installation permissions.
-
-Test upgrade preservation, uninstall, identity sign-in and renewal, mesh-derived ports, and supported transports.
-
-Verify settings application, retention, content behavior, log collection, and support details. Reconcile displayed versions with the package.
-
-Have a second operator complete the full procedure; record corrections and the final result.
+This dialog incorrectly labels the missing runtime **x86**. Install **.NET 8 Runtime for Windows x64** for the sync service.
 
 :::
 
-Basis: FDE-420; ATAK guide draft 18 pages 3–33; repository main 5062a6d including deployment/setup guidance and implementation. Windows/ATAK walkthroughs remain to be completed.
+### Install the required runtime and retry
+
+1. Obtain the release-approved **.NET 8 Runtime for Windows x64** from Microsoft or the approved offline software source. The dialog's **Download .NET 8.0** button opens Microsoft's download page.
+
+2. On the [.NET 8 download page](https://dotnet.microsoft.com/en-us/download/dotnet/8.0), find **.NET Runtime**, then choose **Windows → Installers → x64**. Check the product and architecture before running the installer.
+
+3. Complete the runtime installer and any requested restart. Installation permissions depend on Windows policy.
+
+4. Close the Ditto dialog after installation, then restart WinTAK and open **Tools → Ditto**. Confirm that the runtime warning is gone and continue activation or connection checks.
+
+Choose **.NET Runtime**, rather than the SDK. If the matching x64 .NET 8 Desktop Runtime or SDK is already installed, it includes the base runtime. These do not replace the separate .NET Framework 4.8.1 requirement.
+
+<!-- page: tcp-diagnostic | wintak -->
+
+# 7.2 Optional ATAK TCP diagnostic
+
+Use this only to isolate a discovery problem between reachable ATAK and WinTAK devices, or when the deployment explicitly requires a fixed peer. Return to LAN discovery for the normal shared-network workflow.
+
+:::panel 205
+
+### WinTAK connects to an ATAK listener
+
+1. On ATAK, enable the Ditto plugin's **TCP Server**. Record the device's reachable IP address and actual listener port.
+
+2. On WinTAK, open **Settings → Transports**, enable **TCP Client**, and enter that address and port. Use the approved mesh formation setting and select **Save**.
+
+3. Exchange a fresh marker in both directions with the ATAK device. If this succeeds after LAN discovery failed, record that result for troubleshooting.
+
+:::
+
+:::panel
+
+### If WinTAK must listen instead
+
+1. Enable WinTAK **TCP Server**. Set **Server IP Address** and **Server Port**, then **Save**.
+
+2. **0.0.0.0** listens on all IPv4 interfaces. On ATAK, use the Windows computer's reachable IP address and matching port.
+
+3. Permit inbound listener traffic as required and configure the ATAK Ditto **TCP Client**. Repeat the peer and marker checks.
+
+:::
+
+Record the original settings before this diagnostic. Afterward, restore the intended deployment profile and repeat the exchange check. A successful explicit TCP connection helps isolate discovery from basic reachability; it does not prove every discovery control works.

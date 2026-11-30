@@ -1,0 +1,16 @@
+{
+  "title": "Ditto WinTAK User Guide with Installation and Configuration Appendix",
+  "basePublication": "wintak-user-guide",
+  "appendices": [
+    {
+      "publication": "wintak-installation-configuration",
+      "prefix": "setup-",
+      "heading": "Appendix A Installation and configuration",
+      "label": "APPENDIX A  INSTALLATION AND CONFIGURATION"
+    }
+  ],
+  "output": "Ditto_WinTAK_User_Guide_with_Appendix.pdf",
+  "footerNote": "Ditto WinTAK | User Guide and Appendix A",
+  "expectedPages": 20,
+  "edition": "User guide draft 4 | Setup draft 8 | 30 Nov 2026 | Release verification pending"
+}

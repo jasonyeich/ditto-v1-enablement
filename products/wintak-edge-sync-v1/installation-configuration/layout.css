@@ -1,9 +1,8 @@
-/* Draft 02 WinTAK installation guide: shared manual theme plus source layout. */
+/* WinTAK installation guide: shared manual theme plus publication-specific layout. */
 .wintak { font-size:10.5pt; line-height:1.2; }
 .wintak h1 { font-size:14pt; margin:0 0 17pt; }
 .wintak h1 .section-number { min-width:34pt; font-size:11pt; padding:4pt 5pt; }
 .wintak>p { margin-bottom:14pt; }
-.wintak>p:last-child { font-size:9pt; color:#657066; line-height:1.2; }
 .wintak .panel { padding:11pt; margin:9pt 0 14pt; }
 .wintak .columns { gap:20pt; margin:0; align-items:center; }
 .wintak h3 { font-size:11pt; margin:0 0 10pt; padding:5pt 6pt; background:#e8efdf; }
@@ -35,3 +34,7 @@
 #overview h2 { margin-top:22pt; margin-bottom:20pt; }
 #overview .columns { margin-bottom:22pt; }
 #overview th,#overview td { padding-top:12pt; padding-bottom:12pt; }
+/* Keep documentary screenshots legible and distinguish their captions from steps. */
+.wintak .columns>div>p:has(>img)+p,
+.wintak .columns>div>.small+p { font-size:9pt; line-height:1.2; color:#526156; }
+.wintak img { border:.6pt solid #d7e1d2; }

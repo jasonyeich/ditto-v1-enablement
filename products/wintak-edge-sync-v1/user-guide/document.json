@@ -1,0 +1,11 @@
+{
+  "title": "Ditto WinTAK User Guide",
+  "product": "Ditto Edge Sync v1 WinTAK plugin",
+  "source": "guide.md",
+  "output": "Ditto_WinTAK_User_Guide.pdf",
+  "label": "USER GUIDE",
+  "edition": "Review draft 4 | 30 Nov 2026 | Release verification pending",
+  "footerNote": "Ditto WinTAK | Everyday operation",
+  "stylesheet": "layout.css",
+  "expectedPages": 9
+}

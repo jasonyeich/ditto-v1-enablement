@@ -1,0 +1,48 @@
+/* Preserve the reviewed slide compositions while keeping prose in Markdown. */
+#title h1 { top:222px; width:620px; height:170px; font-size:62px; line-height:1.2; color:#111; }
+#title .outcome { left:76px; top:421px; width:570px; height:52px; font-size:28px; color:var(--muted); }
+#title .panel { left:658px; top:35px; width:550px; height:625px; }
+
+#atak .columns { top:203px; grid-template-columns:490px 583px; gap:63px; }
+#atak h2 { margin-bottom:40px; }
+#atak .columns p { font-size:28px; }
+#atak .columns p+p { margin-top:45px; font-size:26px; }
+#atak .columns>div:last-child { padding-top:11px; }
+#atak img { height:364px; }
+
+#content table { top:190px; height:360px; }
+#content tr { height:72px; }
+#content .caption { top:582px; height:56px; font-size:25px; }
+
+#local-team .outcome { top:174px; height:65px; }
+#local-team .panel { top:255px; height:341px; }
+#local-team .caption { top:611px; height:45px; }
+
+#manet .panel { top:182px; height:341px; }
+#manet .columns { top:529px; }
+
+#later-contacts .outcome { top:172px; height:65px; }
+#later-contacts .panel { top:250px; height:341px; }
+#later-contacts .caption { top:607px; height:50px; }
+
+#sharing .columns { top:188px; grid-template-columns:638px 440px; gap:58px; }
+#sharing .columns>div:first-child { padding-top:35px; }
+#sharing img { height:320px; }
+#sharing .columns h3:not(:first-child) { margin-top:61px; }
+#sharing .caption { top:591px; height:60px; font-size:26px; }
+
+#files .panel { top:184px; height:375px; }
+#files .caption { top:585px; height:70px; font-size:27px; }
+
+#server-bridge .outcome { top:171px; height:84px; font-size:30px; }
+#server-bridge .panel { top:266px; height:341px; }
+#server-bridge .caption { top:617px; height:38px; font-size:25px; }
+
+#bridge-data table { top:185px; height:300px; }
+#bridge-data tr { height:75px; }
+#bridge-data .outcome { top:509px; height:45px; font-size:25px; font-weight:bold; color:var(--green); }
+#bridge-data .caption { top:573px; height:76px; }
+
+#persistent-peer .outcome { top:174px; height:82px; font-size:30px; }
+#persistent-peer .panel { top:270px; height:330px; }
+#persistent-peer .caption { top:607px; height:54px; }

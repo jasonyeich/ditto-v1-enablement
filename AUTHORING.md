@@ -52,7 +52,7 @@ The User Guide's two opening pages remain a PDF asset, as allowed for the pilot.
 
 Create a product/publication folder, `guide.md`, `assets/`, and `document.json`. Register it in `publications.json`. Only entries with status `pilot` build today. Copy a current manifest as the starting point, change its metadata, and give it a distinct output name. Use `expectedPages` as a deliberate layout guard; change it after reviewing an intentional pagination change.
 
-No content reuse mechanism is imposed yet. Once real duplicate material emerges, extract shared content with an explicit ownership and versioning rule. Shared branding and publishing tools already have one home.
+Composite editions can reuse canonical publications as appendices; see the WinTAK assembly convention below. Shared branding and publishing tools retain one home.
 
 ## Training companions
 
@@ -113,3 +113,44 @@ Candidate network diagrams are not release-test evidence. Keep transport concurr
 ## Standalone training references
 
 Use `layout: training-reference` with the training theme for a concept/reference publication that shares the training appearance but has no paired action hierarchy. The existing `training` layout and 56-action companion check remain unchanged. New authored publications use `origin: authored` in the catalog; the migration-only import audit skips them because they have no frozen conversion baseline. Normal build/link/overflow/freshness checks still apply. The Concepts and Architecture instructor reference and student briefing are independently editable/buildable; neither is included into the operating companions.
+
+## Standalone and combined editions
+
+WinTAK demonstrates three outputs from two canonical sources: `wintak-user-guide`, `wintak-installation-configuration`, and `wintak-user-guide-with-appendix`. Everyday tasks and log collection belong to the User Guide. Setup, identity, connection configuration, settings reference and the initial acceptance check belong to Installation and Configuration. The combined edition includes both without copying their Markdown or assets.
+
+A composite publication has its own catalog entry and `document.json`:
+
+```json
+{
+  "title": "Ditto WinTAK User Guide with Installation and Configuration Appendix",
+  "basePublication": "wintak-user-guide",
+  "appendices": [{
+    "publication": "wintak-installation-configuration",
+    "prefix": "setup-",
+    "heading": "Appendix A Installation and configuration",
+    "label": "APPENDIX A  INSTALLATION AND CONFIGURATION"
+  }],
+  "output": "Ditto_WinTAK_User_Guide_with_Appendix.pdf",
+  "expectedPages": 20
+}
+```
+
+The composite inherits base metadata and overrides fields supplied in its manifest. Appendix topic IDs, local links, page references, image paths and ID selectors are qualified with the unique prefix. Prose and screenshots continue to belong to their source publications. The renderer calculates continuous page references and switches the running header at Appendix A. Section numbering stays local within the appendix, as in the ATAK installation appendix. Use an explicit edition identifying both source drafts when they differ.
+
+For a reference that works in either edition, write `[[publication:wintak-installation-configuration#import-pdl|Installation and Configuration: import the PDL]]`. In a standalone output this becomes the readable companion title/section. When that source is included, it becomes an internal link with its actual page number. Both the publication and topic are validated. Standalone references avoid brittle PDF file paths; provide both standalone guides when distributing the pair.
+
+Use `origin: authored` for an editorial adaptation without a frozen import baseline. Record its original source and intentional changes in a review record. Do not describe it as a lossless conversion or refresh another publication's frozen baseline.
+
+This first implementation supports one editable base and one editable appendix, without retained front matter. Nested composites, multiple appendices and retained-front-matter components are rejected. The ATAK guide's retained opening pages and existing in-file appendix remain unchanged; migrating its distribution variants is separate work.
+
+`npm test` verifies namespace/asset separation, reciprocal references, invalid-topic and unsafe-path rejection, ordinary-source preservation, and freshness after appendix text/image changes. Build all pilots and run `npm run check` after shared assembly changes. `--watch` observes canonical source/assets/styles dependencies; restart it after changing publication metadata or composition. Generated previews/PDFs stay in ignored `dist/` folders.
+
+## Widescreen briefing decks
+
+Use `layout: slides`, `theme: slides.css` and the `slide` page profile for a slide publication. Set `pageSize` in points or inches, for example `{ "width": "960pt", "height": "540pt" }` for a 16:9 frame. Slides default to zero PDF margins and use an edition/page footer inside the slide. Existing guides retain Letter dimensions and their existing margins and running headers.
+
+Keep each slide's content in Markdown, beginning with `<!-- page: stable-id | slide -->`. The existing `panel`, `columns`, `outcome` and `caption` blocks can serve as local layout hooks. Place slide-specific positions in the publication's `layout.css`. Assets remain editable or in their original screenshot format. Use `expectedPages` to guard the intended slide count and inspect the PDF after changing content, layout or order.
+
+Every slide must include a `:::notes` block with presenter context and source references. Notes stay out of the slide PDF and slide preview; the build provides `presenter-notes.html` and `speaker-notes.json` beside the PDF. The preview links to those notes. Keep audience/distribution planning and detailed review findings in notes or the publication's review record when they are not part of the audience-facing story.
+
+The renderer checks slide content against the declared frame, and `npm run check` verifies PDF dimensions, slide count, notes/order, assets, links and freshness. The capability deck demonstrates this format. Its PowerPoint prototypes remain outside the repository; the build uses the existing Markdown/HTML/PDF toolchain without a presentation-service dependency.

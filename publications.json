@@ -26,6 +26,20 @@
     "original": "atak-v1-learner-workbook-draft-05"
   },
   {
+    "id": "wintak-user-guide",
+    "path": "products/wintak-edge-sync-v1/user-guide",
+    "type": "user-manual",
+    "status": "pilot",
+    "origin": "authored"
+  },
+  {
+    "id": "wintak-user-guide-with-appendix",
+    "path": "products/wintak-edge-sync-v1/user-guide-with-appendix",
+    "type": "user-manual",
+    "status": "pilot",
+    "origin": "authored"
+  },
+  {
     "id": "wintak-installation-configuration",
     "path": "products/wintak-edge-sync-v1/installation-configuration",
     "type": "installation-configuration",
@@ -48,6 +62,13 @@
     "id": "edge-sync-v1-student-briefing",
     "path": "systems/edge-sync-v1/student-briefing",
     "type": "student-briefing",
+    "status": "pilot",
+    "origin": "authored"
+  },
+  {
+    "id": "edge-sync-v1-capability-briefing",
+    "path": "systems/edge-sync-v1/capability-briefing",
+    "type": "capability-briefing-deck",
     "status": "pilot",
     "origin": "authored"
   }

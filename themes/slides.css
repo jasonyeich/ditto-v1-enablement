@@ -1,0 +1,36 @@
+/* Widescreen publications. Content and slide-specific positioning stay local. */
+:root { --green:#315a42; --ink:#172c24; --muted:#526359; --line:#d7e1d2; --pale:#f6f8f3; }
+* { box-sizing:border-box; }
+html { font:26px/1.2 Arial,Helvetica,sans-serif; color:var(--ink); }
+body { margin:0; }
+.topic { position:relative; width:var(--slide-width); height:var(--slide-height); background:white; break-before:page; }
+.topic:first-of-type { break-before:auto; }
+h1,h2,h3,p { margin:0; }
+h1 { position:absolute; left:72px; top:52px; width:1136px; height:110px; font-size:44px; line-height:1.15; color:var(--green); }
+h2 { font-size:36px; line-height:1.16; }
+h3 { font-size:28px; color:var(--green); }
+a { color:var(--green); }
+img { display:block; width:100%; height:100%; object-fit:contain; }
+.panel,.outcome,.caption { position:absolute; left:72px; width:1136px; }
+.panel p { width:100%; height:100%; }
+.outcome { font-size:28px; }
+.caption { font-size:24px; }
+.columns { position:absolute; left:72px; width:1136px; display:grid; grid-template-columns:1fr 1fr; gap:78px; }
+.columns>div { min-width:0; }
+.columns h3 { margin-bottom:18px; }
+.columns p { font-size:25px; }
+table { position:absolute; left:72px; width:1136px; border-collapse:collapse; table-layout:fixed; font-size:24px; }
+th,td { padding:8px; border:1px solid var(--line); text-align:left; vertical-align:middle; }
+th { background:var(--green); color:white; font-size:23px; }
+td:first-child { font-weight:bold; }
+tbody tr:nth-child(odd) { background:var(--pale); }
+.notes { display:none; }
+.slide-footer { position:absolute; top:674px; left:72px; width:1104px; display:flex; justify-content:space-between; font-size:14px; line-height:22px; color:var(--muted); }
+.screen-note { display:none; }
+@media screen {
+  html { background:#e8ebe6; }
+  body { width:var(--slide-width); margin:24px auto; }
+  .topic { margin:0 0 24px; box-shadow:0 2px 15px #0002; }
+  .screen-note { display:block; padding:16px 24px; margin-bottom:24px; background:white; font-size:18px; }
+}
+@media print { @page { margin:0; } }

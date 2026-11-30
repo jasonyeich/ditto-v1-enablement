@@ -4,8 +4,8 @@
   "source": "guide.md",
   "output": "Ditto_WinTAK_Installation_and_Configuration.pdf",
   "label": "INSTALLATION AND CONFIGURATION",
-  "edition": "Review draft 2 | 17 Nov 2026 | Release verification pending",
+  "edition": "Review draft 8 | 30 Nov 2026 | Release verification pending",
   "footerNote": "Companion: WinTAK User Guide",
   "stylesheet": "layout.css",
-  "expectedPages": 10
+  "expectedPages": 11
 }

@@ -1,4 +1,5 @@
 import {fingerprint} from './inputs.mjs';
+import {readPublication,pageGeometry} from './publication.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -15,19 +16,32 @@ assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length,'Duplicate public
 const normalize=s=>s.replace(/\s/g,'');
 for(const publication of catalog.filter(p=>p.status==='pilot')){
   const root=path.resolve(repo,publication.path);assert(root.startsWith(repo+path.sep));
-  const config=await read(path.join(root,'document.json'));
+  const assembled=await readPublication(repo,publication.id);
+  const config=assembled.config;
   const output=path.join(repo,'dist',publication.id);
-  const source=await fs.readFile(path.join(root,config.source),'utf8');
+  const source=assembled.source;
   const report=await read(path.join(output,'build-report.json'));
   assert.equal(report.inputFingerprint,await fingerprint(repo,root,config),'Build is stale: rebuild '+publication.id);
   const pageMap=await read(path.join(output,'page-map.json'));
   const pdf=await PDFDocument.load(await fs.readFile(path.join(output,config.output)));
   assert.equal(pdf.getPageCount(),config.expectedPages);
+  const {pageWidth,pageHeight}=pageGeometry(config);
+  // Retained front matter keeps its original dimensions (ATAK's opening pages are landscape).
+  for(const page of pdf.getPages().slice(config.frontMatterPages||0)){
+    assert(Math.abs(page.getWidth()-pageWidth)<0.02,'Unexpected PDF page width: '+publication.id);
+    assert(Math.abs(page.getHeight()-pageHeight)<0.02,'Unexpected PDF page height: '+publication.id);
+  }
   assert.equal(report.pages,pdf.getPageCount());assert.deepEqual(report.horizontalOverflow,[]);
   const ids=[...source.matchAll(/^<!-- page: ([a-z0-9-]+) \| ([a-z]+) -->/gm)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);assert.equal(report.topics,ids.length);
+  if(config.layout==='slides'){
+    assert.deepEqual(report.slideOverflow,[],'Slide content exceeds its frame');
+    const notes=await read(path.join(output,'speaker-notes.json'));
+    assert.deepEqual(notes.map(note=>note.id),ids,'Slide notes/order mismatch');
+    assert(notes.every(note=>note.text.trim()),'Missing presenter notes');
+  }
   for(const m of source.matchAll(/\]\((assets\/[^)]+)\)/g)){
-    const asset=path.resolve(root,m[1]);assert(asset.startsWith(root+path.sep));await fs.access(asset);
+    const asset=assembled.assets.get(m[1]);assert(asset,'Unresolved asset '+m[1]);await fs.access(asset);
   }
   for(const m of source.matchAll(/\]\(#([^)]+)\)/g))assert(ids.includes(m[1]),'Broken link '+m[1]);
   for(const m of source.matchAll(/\[\[page:([^\]]+)\]\]/g))assert(pageMap.contents[m[1]],'Unresolved page reference');

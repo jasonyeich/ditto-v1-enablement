@@ -1,0 +1,13 @@
+{
+  "title": "Ditto Edge Sync for TAK - v1 Capability Briefing",
+  "product": "Ditto Edge Sync v1",
+  "source": "guide.md",
+  "output": "Ditto_Edge_Sync_v1_Capability_Briefing.pdf",
+  "label": "CAPABILITY BRIEFING",
+  "edition": "Draft 03 / 30 Nov 2026",
+  "theme": "slides.css",
+  "layout": "slides",
+  "pageSize": { "width": "960pt", "height": "540pt" },
+  "expectedPages": 11,
+  "stylesheet": "layout.css"
+}

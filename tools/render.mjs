@@ -1,4 +1,5 @@
 import {fingerprint} from './inputs.mjs';
+import {readPublication,pageGeometry} from './publication.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -11,14 +12,13 @@ if(id==='--list'){for(const p of catalog)console.log(`${p.id}: ${p.status}`);pro
 const entry=catalog.find(p=>p.id===id);
 if(!entry || entry.status!=='pilot')throw Error('Choose a buildable publication from npm run list');
 const root=path.join(repo,entry.path);
-const config=JSON.parse(await fs.readFile(path.join(root,'document.json'),'utf8'));
+const publication=await readPublication(repo,id);
+const config=publication.config;
 const output=path.join(repo,'dist',id);
 const frontCount=config.frontMatterPages||0;
 const training=['training','training-reference'].includes(config.layout);
-const margins=config.pageMargins||{top:'0.431in',bottom:'0.556in',left:'0.444in',right:'0.444in'};
-const points=value=>{const m=String(value).match(/^([0-9.]+)(in|pt)$/);if(!m)throw Error('Margin must use in or pt');return Number(m[1])*(m[2]==='in'?72:1);};
-const contentWidth=612-points(margins.left)-points(margins.right);
-const contentHeight=792-points(margins.top)-points(margins.bottom);
+const slides=config.layout==='slides';
+const {pageWidth,pageHeight,margins,contentWidth,contentHeight}=pageGeometry(config);
 const require=createRequire(import.meta.url);
 function dependency(name) {
   try{return require.resolve(name);}catch{return require.resolve(name,{paths:[path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]});}
@@ -38,7 +38,7 @@ function renderMarkdown(source) {
       const line=lines[pos];
       if(line.startsWith('```')){fence=!fence;buffer.push(line);pos++;continue;}
       if(!fence && (line===':::' || line===':::next')){flush();return {html,stop:line};}
-      const m=!fence&&line.match(/^:::(panel|columns|gallery|small|kicker|caption|outcome|result|step|placeholder)(?: (\d+))?$/);
+      const m=!fence&&line.match(/^:::(panel|columns|gallery|small|kicker|caption|outcome|result|step|placeholder|notes)(?: (\d+))?$/);
       if(m){
         flush();pos++;const first=parse();
         if(m[1]==='columns'){
@@ -68,10 +68,12 @@ function destinationMap(doc){
   return result;
 }
 async function build(){
-  const source=await fs.readFile(path.join(root,config.source),'utf8');
+  const assembled=await readPublication(repo,id);
+  const source=assembled.source;
   await fs.mkdir(output,{recursive:true});
   let css=await fs.readFile(path.join(repo,'themes',config.theme||'ditto.css'),'utf8');
-  if(config.stylesheet)css+='\n'+await fs.readFile(path.join(root,config.stylesheet),'utf8');
+  css+='\n'+assembled.styles.join('\n');
+  if(slides)css+=`\n:root { --slide-width:${pageWidth*96/72}px; --slide-height:${pageHeight*96/72}px; }`;
   const examples=[...source.matchAll(/<!-- example: ([A-Za-z0-9_./-]+) -->\s*```(xml|json|yaml)\n([\s\S]*?)\n```/g)];
   const exampleRoot=path.resolve(output,'examples');
   const groupedExamples=new Map();
@@ -87,15 +89,16 @@ async function build(){
   const topics=pieces.map(piece=>{
     const meta=piece.match(/^<!-- page: ([a-z0-9-]+) \| ([a-z]+) -->/);
     if(!meta)throw Error('Each topic must start with <!-- page: unique-id | standard -->');
-    if(meta&&!['standard','compact','reference','codepage','cards','training','wintak'].includes(meta[2]))throw Error('Unknown page profile '+meta[2]);
+    if(meta&&!['standard','compact','reference','codepage','cards','training','wintak','wintakuser','slide'].includes(meta[2]))throw Error('Unknown page profile '+meta[2]);
+    if((meta[2]==='slide')!==slides)throw Error('The slide profile requires layout: slides for every topic');
     const text=piece.replace(meta[0],'').replace(/\[\[page:([a-z0-9-]+)\]\]/g,(_,id)=>`<a href="#${id}" class="page-number" data-page-ref="${id}">00</a>`);
     return {id:meta[1],profile:meta[2],html:renderMarkdown(text)};
   });
   const ids=new Set(topics.map(x=>x.id));if(ids.size!==topics.length)throw Error('Duplicate topic IDs');
-  let html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(config.title)}</title><style>${css}</style></head><body><div class="screen-note">${frontCount ? "The PDF also includes the retained front matter. " : ""}Save the Markdown source and rebuild to update this preview.</div>${topics.map(t=>`<section class="topic ${t.profile}" id="${t.id}">${t.html}</section>`).join('\n')}</body></html>`;
+  let html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(config.title)}</title><style>${css}</style></head><body><div class="screen-note">${frontCount ? "The PDF also includes the retained front matter. " : ""}Save the Markdown source and rebuild to update this preview.${slides?' <a href="presenter-notes.html">Presenter notes and sources</a>':''}</div>${topics.map((t,i)=>`<section class="topic ${t.profile}" id="${t.id}">${t.html}${slides?`<footer class="slide-footer"><span>${esc(config.edition)}</span><span>${String(i+1).padStart(2,'0')}</span></footer>`:''}</section>`).join('\n')}</body></html>`;
   // Embed only referenced images; the preview can be opened without a server.
   for(const f of [...new Set([...html.matchAll(/src="(assets\/[^\"]+)"/g)].map(m=>m[1]))]){
-    const assetPath=path.resolve(root,f);if(!assetPath.startsWith(root+path.sep))throw Error('Asset outside publication');const bytes=await fs.readFile(assetPath);const mime=f.endsWith('.svg')?'svg+xml':'png';
+    const assetPath=assembled.assets.get(f);if(!assetPath)throw Error('Unresolved publication asset: '+f);const bytes=await fs.readFile(assetPath);const mime=f.endsWith('.svg')?'svg+xml':'png';
     html=html.replaceAll(`src="${f}"`,`src="data:image/${mime};base64,${bytes.toString('base64')}"`);
   }
   let executablePath=process.env.CHROME_PATH||chromium.executablePath();
@@ -103,8 +106,8 @@ async function build(){
   const browser=await chromium.launch({headless:true,executablePath,args:['--disable-crash-reporter','--disable-breakpad']});
   try{
     const page=await browser.newPage({viewport:{width:Math.ceil(contentWidth*96/72),height:1000}});await page.emulateMedia({media:'print'});
-    const logo=training?'':(await fs.readFile(path.join(root,'assets/ditto-mark.png'))).toString('base64');
-    const pdfOptions={format:'Letter',printBackground:true,displayHeaderFooter:true,tagged:true,outline:true,
+    const logo=training||slides?'':(await fs.readFile(assembled.assets.get('assets/ditto-mark.png'))).toString('base64');
+    const pdfOptions={...(config.pageSize?{width:pageWidth*96/72,height:pageHeight*96/72}:{format:'Letter'}),printBackground:true,displayHeaderFooter:!slides,tagged:true,outline:true,
       margin:margins,
       headerTemplate:`<div style="font-family:Arial,sans-serif;font-size:7pt;color:#315a42;width:100%;margin:0 32pt"><img style="width:8pt;height:8pt;vertical-align:middle;margin-right:6pt" src="data:image/png;base64,${logo}">${esc(config.product)}</div>`,
       footerTemplate:`<div style="font-family:Arial,sans-serif;font-size:6.5pt;color:#657066;width:100%;margin:0 32pt;border-top:0.5pt solid #d7e1d2;padding-top:5pt"><div>${esc(config.edition)}</div><div style="margin-top:4pt;font-size:6pt">${config.footerNote?esc(config.footerNote):'<a style="color:inherit;text-decoration:none" href="https://tak.gov/plugins/ditto-edge-sync">Download: tak.gov/plugins/ditto-edge-sync</a> | <a style="color:inherit;text-decoration:none" href="https://ditto.com/products/ditto-atak-plugin">Docs: ditto.com/products/ditto-atak-plugin</a>'}</div></div>`};
@@ -125,6 +128,15 @@ async function build(){
       });
     }
     const overflow=await page.evaluate(()=>[...document.querySelectorAll('pre,table,.columns')].filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.tagName));if(overflow.length)throw Error('Horizontal overflow: '+overflow.join(', '));
+    const slideOverflow=slides?await page.evaluate(()=>[...document.querySelectorAll('.topic.slide')].flatMap(slide=>{
+      const frame=slide.getBoundingClientRect();
+      return [...slide.querySelectorAll('*')].filter(el=>{
+        if(!el.getClientRects().length)return false;
+        const rect=el.getBoundingClientRect();
+        return rect.left<frame.left-1||rect.right>frame.right+1||rect.top<frame.top-1||rect.bottom>frame.bottom+1||el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+3;
+      }).map(el=>({slide:slide.id,element:el.tagName,text:el.textContent.slice(0,100)}));
+    })):[];
+    if(slideOverflow.length)throw Error('Slide content exceeds its frame: '+JSON.stringify(slideOverflow));
     const anchors=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].map(x=>x.getAttribute('href').slice(1)));
     for(const anchor of anchors)if(!ids.has(anchor))throw Error('Broken internal link: '+anchor);
     await fs.writeFile(path.join(output,'text-content.json'),JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('section.topic')].map(x=>({id:x.id,text:x.textContent,codes:[...x.querySelectorAll('code')].map(c=>c.textContent)}))),null,2)+'\n');
@@ -137,21 +149,27 @@ async function build(){
     }
     const total=doc.getPageCount();const font=await doc.embedFont(StandardFonts.Helvetica);const bold=await doc.embedFont(StandardFonts.HelveticaBold);
     const appendixPage=config.appendixStart?mapping[config.appendixStart]:Infinity;
-    for(let i=frontCount;!training&&i<total;i++){
+    for(let i=frontCount;!training&&!slides&&i<total;i++){
       const p=doc.getPage(i);const number=`${i+1} / ${total}`;
       p.drawText(number,{x:580-font.widthOfTextAtSize(number,6.5),y:27,size:6.5,font,color:rgb(.396,.439,.4)});
       const header=i+1>=appendixPage?config.appendixLabel:config.label;
       p.drawText(header,{x:580-bold.widthOfTextAtSize(header,6.2),y:773,size:6.2,font:bold,color:rgb(.192,.353,.259)});
     }
     doc.setTitle(config.title);doc.setSubject(config.edition);doc.setLanguage('en-US');
-    if(config.expectedPages && total!==config.expectedPages)throw Error(`Expected ${config.expectedPages} pages; got ${total}. Review layout and update expectedPages only after approval.`);
     const heights=await page.evaluate(()=>[...document.querySelectorAll('.topic')].map(x=>({id:x.id,height:x.getBoundingClientRect().height*72/96})));
     const oversized=heights.filter(x=>x.height>contentHeight+1);
     if(oversized.length)throw Error('Topic exceeds page height: '+JSON.stringify(oversized));
+    if(config.expectedPages && total!==config.expectedPages)throw Error(`Expected ${config.expectedPages} pages; got ${total}. Review layout and update expectedPages only after approval.`);
     await fs.writeFile(path.join(output,filename),await doc.save());
     await fs.writeFile(path.join(output,'preview.html'),html);
+    if(slides){
+      const notes=await page.evaluate(()=>[...document.querySelectorAll('.topic.slide')].map((slide,i)=>({slide:i+1,id:slide.id,title:slide.querySelector('h1')?.textContent,html:slide.querySelector('.notes')?.innerHTML||'',text:slide.querySelector('.notes')?.textContent||''})));
+      if(notes.some(note=>!note.text.trim()))throw Error('Each slide needs presenter notes and source context');
+      await fs.writeFile(path.join(output,'speaker-notes.json'),JSON.stringify(notes,null,2)+'\n');
+      await fs.writeFile(path.join(output,'presenter-notes.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>${esc(config.title)} - presenter notes</title><style>body{font:18px/1.5 Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#172c24}section{border-top:1px solid #d7e1d2;margin-top:32px}h1,h2,a{color:#315a42}code{overflow-wrap:anywhere}</style><h1>${esc(config.title)}</h1><p>${esc(config.edition)}. Presenter notes and source references accompany the slides and do not appear in the slide PDF.</p><a href="preview.html">Slide preview</a>${notes.map(note=>`<section><h2>${note.slide}. ${esc(note.title)}</h2>${note.html}</section>`).join('')}</html>`);
+    }
     await fs.writeFile(path.join(output,'page-map.json'),JSON.stringify({pages:total,frontMatterPages:frontCount,bodyPages:total-frontCount,contents:mapping},null,2)+'\n');
-    await fs.writeFile(path.join(output,'build-report.json'),JSON.stringify({inputFingerprint:await fingerprint(repo,root,config),publication:id,pages:total,topics:topics.length,images:await page.locator('img').count(),horizontalOverflow:overflow,topicHeights:heights},null,2)+'\n');
+    await fs.writeFile(path.join(output,'build-report.json'),JSON.stringify({inputFingerprint:await fingerprint(repo,root,config),publication:id,pages:total,topics:topics.length,images:await page.locator('img').count(),horizontalOverflow:overflow,slideOverflow,pageSize:{width:pageWidth,height:pageHeight},topicHeights:heights},null,2)+'\n');
     console.log(`Updated ${filename} (${total} pages), preview.html and page-map.json`);
   }finally{await browser.close();}
 }
@@ -159,5 +177,5 @@ await build();
 if(process.argv.includes('--watch')){
   const {watch}=await import('node:fs');let timer;let queue=Promise.resolve();
   console.log('Watching publication source/assets and shared styles. Save to rebuild; refresh the preview.');
-  for(const p of [path.join(root,config.source),path.join(root,'assets'),path.join(repo,'themes',config.theme||'ditto.css'),...(config.stylesheet?[path.join(root,config.stylesheet)]:[])])watch(p,()=>{clearTimeout(timer);timer=setTimeout(()=>{queue=queue.then(build).catch(console.error);},350);});
+  for(const p of [...publication.watchPaths,path.join(repo,'themes',config.theme||'ditto.css')])watch(p,()=>{clearTimeout(timer);timer=setTimeout(()=>{queue=queue.then(build).catch(console.error);},350);});
 }

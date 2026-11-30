@@ -21,7 +21,7 @@ The Ditto listener and the standard TAK Server connection are separate paths. A 
 | [Configure the v1 mesh](#mesh-configuration) · [[page:mesh-configuration]]–[[page:mesh-sync-configuration]] | [Verify data exchange](#data-exchange-checks) · [[page:data-exchange-checks]] |
 | [Groups and sync direction](#group-routing-and-synchronization) · [[page:group-routing-and-synchronization]] | [Update and recover](#updates-and-recovery) · [[page:updates-and-recovery]] |
 | [Allow connections](#network-access) · [[page:network-access]] | [Troubleshooting and logs](#troubleshooting) · [[page:troubleshooting]] |
-| [Set logging and start the service](#service-environment-and-startup) · [[page:service-environment-and-startup]] | [Review and release checks](#review-and-release) · [[page:review-and-release]] |
+| [Set logging and start the service](#service-environment-and-startup) · [[page:service-environment-and-startup]] | |
 :::
 
 <!-- page: planning-and-prerequisites | standard -->
@@ -36,7 +36,7 @@ Start with a working TAK Server. Verify that a standard client can connect and e
 
 1. **Confirm the plugin service** Use a TAK Server installation with its plugin service enabled. Reconfigure any resource limited installation that omits plugins.
 
-2. **Confirm compatible versions** Obtain the approved -all.jar and release compatibility information. The README lists Java 17 and TAK Server 5.X. Confirm the exact plugin, server and Java combination; the newest upstream server may require a different Java version.
+2. **Match the plugin build to TAK Server** Obtain the supplied -all.jar built for your installed TAK Server version. For example, a TAK Server 5.6 build has takserver-5.6 in its filename. The plugin release number is separate from the v1 document schema used in this guide.
 
 3. **Obtain the issued identity** Obtain the issued PDL for the intended mesh. The ATAK peer needs a compatible identity for the same mesh. License generation is a separate workflow.
 
@@ -50,7 +50,7 @@ Examples use a Linux installation rooted at /opt/tak and the tak service account
 
 | Item | Location |
 | --- | --- |
-| Plugin JAR | /opt/tak/lib/ditto-edge-sync-tak-server-&lt;version&gt;-all.jar |
+| Plugin JAR | /opt/tak/lib/ditto-edge-sync-tak-server-*-all.jar |
 | Plugin YAML | /opt/tak/conf/plugins/tak.server.plugins.DittoEdgeSyncTakServerPlugin.yaml |
 | Issued PDL | /opt/tak/conf/plugins/ditto.pdl |
 | Ditto data in this guide | /opt/tak/data/ditto1 |
@@ -76,11 +76,11 @@ sudo install -d -o tak -g tak -m 0750 /opt/tak/conf/plugins
 sudo install -d -o tak -g tak -m 0750 /opt/tak/data/ditto1
 ```
 
-2. **Place the approved fat JAR** During an update, first move the old Ditto JAR outside /opt/tak/lib to protected backup storage. Keep one active plugin version.
+2. **Place the matching plugin JAR** During an update, first move the old Ditto JAR outside /opt/tak/lib to protected backup storage. Keep one active plugin version. Set PLUGIN_JAR to the supplied filename; the example below is a build for TAK Server 5.6.
 
 ```bash
-sudo install -o tak -g tak -m 0640 \
-  "./ditto-edge-sync-tak-server-<version>-all.jar" /opt/tak/lib/
+PLUGIN_JAR=ditto-edge-sync-tak-server-2.0.0-3759db1-takserver-5.6-all.jar
+sudo install -o tak -g tak -m 0640 "./$PLUGIN_JAR" /opt/tak/lib/
 ```
 
 3. **Place the issued PDL** Keep its contents unchanged and restrict access to the service account and authorized administrators.
@@ -235,11 +235,13 @@ For tracks, use syncServerTracksToDitto and syncDittoTracksToServer. Set the fla
 
 1. **Match TAK group names** Create or select DITTO_TEST through normal TAK administration. Give the standard test client the required send and receive permissions.
 
-2. **Apply each mapping** groups labels Ditto data sent into TAK Server. A nonempty list also filters server data entering Ditto to matching TAK groups.
+2. **Apply each mapping** For tracks, map items, chat and alerts, groups labels Ditto data sent into TAK Server. A nonempty list also filters server data, including files, entering Ditto to matching TAK groups.
 
 3. **Check ungrouped messages** With named groups and allowUngroupedMessages: false, ungrouped server messages and file uploads are skipped. Diagnose missing group metadata before relaxing this setting.
 
-**Note** Empty groups remove the server to Ditto filter; the README describes a `__ANON__` fallback in the other direction. Use named groups and test visibility. TAK group mappings do not isolate users within the Ditto mesh.
+**Note** Empty groups remove the server to Ditto filter; the README describes a `__ANON__` fallback for CoT sent to TAK Server. Use named groups and test visibility. TAK group mappings do not isolate users within the Ditto mesh.
+
+**File access limitation** In the source revision reviewed for this guide, files uploaded from Ditto to TAK Server receive all-groups access rather than the configured group restriction. Enable this direction only where that visibility is acceptable.
 
 ### Choose the startup history window
 
@@ -279,7 +281,7 @@ For Docker, publish or route the Ditto listener through the container network as
 # Service environment and startup
 
 :::panel
-## 5 Set logging and start the service
+## 6 Set logging and start the service
 
 Set the environment of the plugin JVM, then start the service and check its status.
 
@@ -315,9 +317,7 @@ sudo systemctl status takserver --no-pager
 # Startup checks
 
 :::panel
-## 6 Check startup
-
-Check plugin startup, Ditto initialization and the TCP listener before configuring the ATAK peer.
+## 7 Check startup
 
 ### Read the log and check the listener
 
@@ -327,7 +327,7 @@ Check plugin startup, Ditto initialization and the TCP listener before configuri
 sudo tail -n 150 /opt/tak/logs/takserver-plugins.log
 ```
 
-The README shows these startup indicators. Exact wording varies by release.
+The README shows these indicators; wording varies by release. Where a startup summary is available, expect every configured app fully started, with no partial starts or failures.
 
 ```text
 Creating Ditto TcpListener on port 4000
@@ -364,14 +364,14 @@ Keep endpointRoleAdminGated: false. The page remains read only and secrets stay 
 
 Writable administration requires ROLE_ADMIN rules on both submit endpoints and verified rejection of non-admins before endpointRoleAdminGated is set to true. The flag asserts that access control exists; it does not create it. Follow the README’s complete optional procedure.
 
-**Expected result** Plugin listed, Ditto started and listener reachable, with no unresolved initialization errors.
+**Expected result** Plugin listed, Ditto started and listener reachable. Verify delivery with the two-client checks on page [[page:data-exchange-checks]].
 :::
 
 <!-- page: atak-peer-connection | standard -->
 # ATAK peer connection
 
 :::panel
-## 7 Connect the ATAK Ditto peer
+## 8 Connect the ATAK Ditto peer
 
 Use an ATAK device with the v1 Ditto plugin installed and an issued identity for the same mesh as the server. Complete its normal license and permission prompts first.
 
@@ -393,7 +393,7 @@ Prevent alternate server or mesh routes during the initial check, or record any 
 
 ### Prepare content sharing on ATAK
 
-Enable the ATAK Ditto sharing settings needed for the test. Auto Sync publishes eligible local updates; Add Content or an item’s Send workflow can share a chosen item manually. For supported conversations outside Ditto group chat, enable Sync All Chat on the participating ATAK Ditto device.
+Enable the ATAK Ditto sharing settings needed for the test. Auto Sync publishes eligible local updates; Add Content or an item’s Send workflow can share a chosen item manually. For the chat test, use the Ditto group chat on the ATAK Ditto peer and All Chat Rooms on the standard client. The bridge maps these rooms in both directions.
 
 Use normal TAK Server workflows on the standard client and the group selected on page [[page:group-routing-and-synchronization]]. Give both clients distinct callsigns and fresh position updates.
 
@@ -406,46 +406,46 @@ Use normal TAK Server workflows on the standard client and the group selected on
 # Data exchange checks
 
 :::panel
-## 8 Verify data exchange
+## 9 Verify data exchange
 
-Have a second person perform this check from the guide. Use newly created, clearly named test items. Record the server, plugin, ATAK and Ditto plugin versions, identity type, group, network path and results.
+Use newly created, clearly named test items. Record the server, plugin, ATAK and Ditto plugin versions, identity type, group, network path and results.
 
 ### Run the exchange check
 
 1. **Test Ditto to TAK Server** On the ATAK Ditto peer, create a marker named DITTO-TO-TAK-01 and share it through Ditto. Confirm the standard client receives it through TAK Server in the intended group. Compare the name and position.
 
-2. **Test TAK Server to Ditto** On the standard client, create a marker named TAK-TO-DITTO-01 and send or broadcast it through TAK Server. Confirm it appears on the ATAK Ditto peer. Move or rename it and verify the update.
+2. **Test TAK Server to Ditto** On the standard client, create a marker named TAK-TO-DITTO-01 and broadcast it through TAK Server. Use broadcast rather than a direct send to a contact. Confirm it appears on the ATAK Ditto peer. Move or rename it, broadcast it again, and verify the update.
 
 3. **Check the selected data types** Use the table below to verify the additional enabled bridge functions. Observe both the sending and receiving client; a log line alone does not establish success.
 
 | Data type | Check | Expected result |
 | --- | --- | --- |
 | Tracks | Publish fresh position updates from each client. | The opposite client receives the expected callsign and position. |
-| Chat | Send a test message in each direction using a supported conversation. | The intended recipient receives it. Test private chat separately if required. |
+| Chat | Send from the ATAK Ditto peer's Ditto group chat to the standard client's All Chat Rooms, then reply from All Chat Rooms. | The message appears in All Chat Rooms on the standard client; the reply appears in Ditto group chat on the ATAK Ditto peer. |
 | Alerts | Use a coordinated test alert in an isolated test environment. | The opposite client receives the alert. Clear it and verify the intended behavior. |
 | Files from TAK | Upload a small Data Package to TAK Server from the standard client. | It appears as an attachment on Ditto and its contents can be downloaded and opened. |
 | Files from Ditto | Share a small approved attachment through Ditto. | The server stores the bridged file or package; the standard client can manually download and open it. |
 
 Files bridged from Ditto are not currently automatically pushed to standard TAK Server clients. A thumbnail, filename or document entry does not confirm that the file bytes are available. Open the received file to finish the check.
 
-4. **Verify access and direction** Confirm a client outside the mapped group does not receive group restricted test data. If using a one way bridge, verify that the disabled direction remains blocked. Check ungrouped server messages against the chosen policy.
+4. **Verify access and direction** Use a marker to confirm a client outside the mapped group does not receive group restricted test data. Files uploaded from Ditto are excluded from this group-isolation check; see the limitation on page [[page:group-routing-and-synchronization]]. If using a one way bridge, verify that the disabled direction remains blocked. Check ungrouped server messages against the chosen policy.
 
 5. **Check reconnection** Interrupt the ATAK Ditto connection briefly, make a new eligible change, restore the path and verify synchronization. Watch for duplicate items, repeated alerts or continuous message loops.
 
-**Pass condition** A second person connects the ATAK peer and verifies data exchange with the standard client, using the configured groups and directions.
+**Pass condition** The ATAK Ditto peer and standard client exchange the enabled data types in the configured directions, with the group behavior described on page [[page:group-routing-and-synchronization]].
 :::
 
 <!-- page: updates-and-recovery | standard -->
 # Updates and recovery
 
 :::panel
-## 9 Update and recover
+## 10 Update and recover
 
 Use a maintenance window for plugin replacement and changes that require service restart. Keep the previous working files until the new installation has passed the data exchange checks.
 
 ### Update the plugin
 
-1. **Record the working state** Record server, plugin and Java versions, identity type, PDL path, groups, listener and data directory. Save the working YAML and deployment definition.
+1. **Record the working state** Record TAK Server and plugin versions, identity type, PDL path, groups, listener and data directory. Save the working YAML and deployment definition.
 
 2. **Back up before replacement** Stop the plugin JVM before backing up its data directory. Protect the old JAR, YAML, PDL and consistent data backup outside the active library directory.
 
@@ -474,7 +474,7 @@ Restart after PDL replacement. Treat an App ID or mesh change as a planned ident
 # Troubleshooting
 
 :::panel
-## 10 Troubleshoot and collect logs
+## 11 Troubleshoot and collect logs
 
 Check the problem at the layer where it occurs: service startup, Ditto initialization, peer connection, then content routing.
 
@@ -502,42 +502,5 @@ sudo journalctl -u takserver --since "30 minutes ago" --no-pager
 Review logs and configuration before sharing them. Remove tokens, shared keys, client secrets, passwords and operational content. Send only the relevant, sanitized material through an approved support channel; do not include a complete PDL in routine troubleshooting correspondence.
 
 Ditto plugin support: tak@ditto.live, as listed in the plugin README. For base TAK Server installation, connectors, certificates or server administration, use TAK Server documentation and your server support process.
-:::
-
-<!-- page: review-and-release | standard -->
-# Review and release
-
-:::panel
-## 11 Review and release checks
-
-Complete these checks before customer release. Record tester, date and exact release versions with the results.
-
-### Validate the installation path
-
-Confirm the supplied JAR, download location, supported TAK Server and Java versions, and plugin service unit. Test permissions, restart behavior and the logging environment on the target deployment.
-
-### Validate the v1 workflow
-
-Test pages [[page:mesh-configuration]] and [[page:mesh-sync-configuration]] on the approved release: v1 startup, identity, listener, group routing, ungrouped messages and files, and Data Package wrapping.
-
-Have a second person complete startup, ATAK connection and exchange checks without assistance. Record markers, PLI, chat, alerts, files and reconnection. Add screenshots from the validated build where useful.
-
-### Validate maintenance and administration
-
-Test PDL replacement and rollback, including store compatibility. Define attachment retention and backup procedures. If writable administration is added, verify administrator access and non-admin rejection first.
-
-### Source baseline
-
-Baseline: plugin main at 31358ac15fd1fbf1396d8aa1266e774b27e90d48, inspected 17 November 2026. The source includes v2 features; this guide configures v1. Source review does not establish a live acceptance pass.
-
-Primary source: the plugin README sections on requirements, file locations, configuration, administration, troubleshooting and ATAK connections.
-
-Cross checks: the shipped YAML, configuration classes, DittoManager, collection managers and file upload handling.
-
-Supporting references: transport-configuration.md and ATP1-Ditto-TAK-Server-v1-Schema.md under docs. Prefer current README and implementation details when older examples differ.
-
-Scope: FDE-421. License generation tooling and v2 Mission API deployment remain outside this procedure.
-
-Repository: https://git.tak.gov/ditto/ditto-edge-sync-tak-server
 :::
 

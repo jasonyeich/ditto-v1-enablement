@@ -2,7 +2,7 @@
 
 Editable product documentation, training material, and shared PDF publishing tools.
 
-Eight publications are registered and buildable. The concept documents are standalone publications: the instructor reference provides technical background for answering questions, and the student briefing explains the foundations for a broad audience. They are separate from the operating course.
+Eleven publication outputs are registered and buildable. The WinTAK User Guide and Installation and Configuration Guide each have one editable source; a third output assembles them into a User Guide with Appendix A. The concept documents are standalone publications: the instructor reference provides technical background for answering questions, and the student briefing explains the foundations for a broad audience. They are separate from the operating course. The capability briefing is an 11-slide widescreen publication focused on ATAK and the TAK Server plugin.
 
 | Publication | Current edition | Pages | Editable source |
 | --- | --- | --- | --- |
@@ -10,12 +10,15 @@ Eight publications are registered and buildable. The concept documents are stand
 | ATAK Quick Reference | Review Draft 18 | 2 | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) |
 | Edge Sync v1 Instructor Guide | Draft 08 | 34 | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) |
 | Edge Sync v1 Learner Workbook | Draft 08 | 26 | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) |
-| WinTAK Installation and Configuration | Draft 02 conversion | 10 | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) |
-| TAK Server Installation and Configuration | Draft 03 source; Draft 02 footer retained | 14 | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) |
+| WinTAK User Guide | Review Draft 04 | 9 | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) |
+| WinTAK Installation and Configuration | Review Draft 08 | 11 | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) |
+| WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | 20 | [Combined edition metadata](products/wintak-edge-sync-v1/user-guide-with-appendix/) |
+| TAK Server Installation and Configuration | Review Draft 03 | 13 | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) |
 | Concepts and Architecture: Instructor Reference | Draft 04 | 14 | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) |
 | Concepts and Architecture: Student Briefing | Draft 03 | 11 | [Student briefing](systems/edge-sync-v1/student-briefing/) |
+| Ditto Edge Sync for TAK: v1 Capability Briefing | Draft 03 | 11 slides | [Capability briefing](systems/edge-sync-v1/capability-briefing/) |
 
-The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK setup guide retains twelve screenshot placeholders. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
+The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guides use selected screenshots without required capture slots. Everyday tasks and logs belong to the User Guide; WPK/PDL setup, connection profiles and settings belong to Installation and Configuration. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
 ## Edit and build
 
@@ -30,10 +33,14 @@ npm run build -- atak-quick-reference
 npm run build -- atak-instructor-guide
 npm run build -- atak-learner-workbook
 npm run build -- wintak-installation-configuration
+npm run build -- wintak-user-guide
+npm run build -- wintak-user-guide-with-appendix
 npm run build -- tak-server-installation-configuration
 npm run build -- edge-sync-v1-concepts-architecture
 npm run build -- edge-sync-v1-student-briefing
+npm run build -- edge-sync-v1-capability-briefing
 npm run check
+npm test
 ```
 
 To build every registered pilot publication:
@@ -58,17 +65,20 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 - `products/atak-edge-sync-v1/quick-reference/`: Markdown, images, metadata, and the compact card layout.
 - `products/atak-edge-sync-v1/instructor-guide/`: training Markdown, metadata, and source evidence.
 - `products/atak-edge-sync-v1/learner-workbook/`: training Markdown, screenshots/diagrams, metadata, and source evidence.
-- `products/wintak-edge-sync-v1/installation-configuration/`: WinTAK setup Markdown, metadata, placeholder layout, and source evidence.
+- `products/wintak-edge-sync-v1/installation-configuration/`: WinTAK setup/settings Markdown, metadata, screenshots and source evidence.
+- `products/wintak-edge-sync-v1/user-guide/`: everyday operation, selected screenshots, metadata and editorial review.
+- `products/wintak-edge-sync-v1/user-guide-with-appendix/`: assembly metadata; the combined edition reads the two canonical publications without copying their body or screenshots.
 - `products/tak-server-edge-sync-v1/installation-configuration/`: TAK Server setup Markdown, editable connection diagram, metadata, and source evidence.
 - `systems/edge-sync-v1/concepts-architecture/`: instructor-reference Markdown, source registers, editable diagrams and metadata.
 - `systems/edge-sync-v1/student-briefing/`: broad-audience briefing Markdown, editable diagrams, local layout and metadata.
+- `systems/edge-sync-v1/capability-briefing/`: capability deck Markdown, presenter notes, artwork, local layout and metadata.
 - `themes/`: shared manual and training visual styles.
 - `tools/`: shared build and verification tools.
 - `publications.json`: inventory of buildable and planned publications.
 - `reviews/`: conversion status, open issues, and acceptance checklist.
 - `originals/`: optional local reference copies, excluded from Git.
 
-Additional WinTAK publications belong beside its installation guide. Cross-product architecture and deployment guides can use `systems/<system-name>/<publication>/`. Add folders when real content exists.
+Cross-product architecture and deployment guides can use `systems/<system-name>/<publication>/`. Add folders when real content exists.
 
 ## Authoring conventions
 
@@ -96,3 +106,7 @@ Local builds are established first. Automated pull-request builds and release up
 The **Concepts and Architecture: Instructor Reference** provides deeper explanations, quick answers, architecture examples, security qualifications and source registers. The **Student Briefing** is an independent visual narrative about Ditto, synchronization, CRDTs, connections, encryption and TAK integration. Each has its own Markdown source, diagrams, document metadata and build command listed above.
 
 Both use the training appearance through `layout: training-reference`, without joining the operating course's paired action hierarchy. Their catalog entries use `origin: authored`; they have no frozen Word-conversion baseline. Normal build, link, overflow and freshness checks apply. Source judgments and review history are in [the concepts review record](reviews/edge-sync-v1-concepts.md). Content/security review, rehearsal and named human acceptance remain pending.
+
+## Capability briefing deck
+
+Build `edge-sync-v1-capability-briefing` for an 11-slide widescreen PDF and `preview.html`. The build also writes `presenter-notes.html` and `speaker-notes.json` with per-slide source context. Edit its Markdown, metadata and local assets together. This registered edition uses the repository's HTML/PDF workflow; standalone PowerPoint drafts remain historical prototypes outside the repository, and this build does not generate PowerPoint files. The [review record](systems/edge-sync-v1/capability-briefing/review.md) preserves provenance and unresolved release checks. Build verification does not establish content or distribution approval.
