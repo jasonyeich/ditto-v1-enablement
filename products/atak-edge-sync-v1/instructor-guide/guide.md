@@ -6,7 +6,7 @@ COURSE  /  INSTRUCTOR GUIDE
 
 :::
 
-# Ditto ATAK v1 training
+# Ditto Edge Sync v1 training
 
 :::outcome
 
@@ -26,8 +26,10 @@ Deliver the class in that order: get every station operating, confirm real recei
 | --- | --- | --- |
 | 1 | Get connected and share | Everyone establishes a working baseline |
 | 2 | Choose and share useful content | Practice publishing choices and usable content |
-| 3 | Work through changing connections | Apply the skills to clear field problems |
+| 3 | Work through changing connections | Explain paths, test changes and explore ideas |
 | 4 | Reset devices and get help | Rejoin, troubleshoot and hand over |
+
+The system as currently used is naturally ATAK-centered. This course teaches core Edge Sync operation and transport concepts through ATAK, with optional WinTAK and TAK Server participation described in [Appendix A](#appendix-wintak) and [Appendix B](#appendix-tak-server).
 
 ### How to use these pages
 
@@ -35,7 +37,7 @@ Module 1 contains activity 1.1 and actions 1.1.1 onward. The same IDs and action
 
 ### Plan time for operation
 
-Core planning estimates total about 223 minutes including the five-minute opening, plus breaks and shared-device rotations. Module 1 is about 55 minutes, module 2 about 72, module 3 about 58 and module 4 about 33. Optional reassignment in 4.3 adds about 12 minutes. Rehearse these estimates before scheduling. Pause at 1.4 until every station has a working result and every learner has completed a basic operating turn.
+Use about four hours as the initial planning allowance for the core course, including transport exploration. Breaks, setup recovery, shared-device rotations and optional product work may require additional hours. Rehearse the selected content and equipment before scheduling; this is a rounded allowance, not a delivery-tested duration. Pause at 1.4 until every station has a working result and every learner has completed a basic operating turn.
 
 ### Pair the documents
 
@@ -53,7 +55,7 @@ COURSE ORIENTATION  /  INSTRUCTOR GUIDE
 
 :::caption
 
-Instructor led discussion • About 5 minutes • Before activity 1.1
+Instructor led discussion • Before activity 1.1
 
 :::
 
@@ -93,11 +95,11 @@ DELIVERY PREPARATION  /  INSTRUCTOR GUIDE
 
 ### 0.1 Assign stations and plan rotations
 
-Plan for 10 learners, 4–10 learner Android devices, an instructor Android device and a presentation computer. Start with every available learner device connected for module 1. With four learner devices, groups of three, three, two and two can share them; use the instructor device for demonstration and partner checks. Rotate operator, receiver-verifier and observer. Record each learner’s actual operating turns. No device must remain offline during foundations.
+Plan for 10 learners, 4–10 learner Android devices, an instructor Android device and a presentation computer. Start with every available learner device connected for module 1. With four learner devices, groups of three, three, two and two can share them; use the instructor device for demonstration and partner checks. Rotate operator, receiver-verifier and observer. Record each learner’s actual operating turns. Optional computers and server access supplement the ATAK stations; plan their roles and rotations to fit the equipment available. No learner phone must remain offline during foundations.
 
 ### 0.2 Prepare one baseline card
 
-Prepare a class LAN permitting peer communication/discovery and compatible issued identities. Inspect effective values after importing the profile. For initial practice: Enable All off; LAN and mDNS Discovery on; BLE, PTP/P2P Wi-Fi, Big Peer, TCP Client/Server and other discovery/routes off as applicable. Use Auto Sync and Sync My Location on, Sync TAK PLI Only off, and rehearsed history/retention, file limits, Sync All Chat, Sync Visibility and Quick Pic values. Record actual values on the next page. Keep native ATAK/server paths from supplying controlled test results.
+Prepare a class LAN permitting peer communication/discovery and compatible issued identities. Inspect effective values after importing the profile. For initial ATAK practice: Enable All off; LAN and mDNS Discovery on; BLE, PTP/P2P Wi-Fi, Big Peer, TCP Client/Server and other discovery/routes off as applicable. Use Auto Sync and Sync My Location on, Sync TAK PLI Only off, and rehearsed history/retention, file limits, Sync All Chat, Sync Visibility and Quick Pic values. Record actual values on the next page. Keep native ATAK/server paths from supplying controlled test results. Before controlled scenarios, account for every additional peer and retained copy, including optional Windows stations and server bridges. During open exploration, record extra paths rather than assuming one route carried the item.
 
 ### 0.3 Bring the complete course kit
 
@@ -105,7 +107,7 @@ Bring matched ATAK/plugin packages; issued identity QR/PDL files and supported f
 
 ### 0.4 Establish the teaching routine
 
-Before an activity, state the problem, point to the real devices and confirm the starting state. Demonstrate once, let operators work, then verify on the receiver. Keep troubleshooting focused on the failed check. When ready for scenarios, assign temporary functional roles; callsigns are optional room labels, not a script learners must memorize.
+Before an activity, state the problem, point to the real devices and confirm the starting state. Demonstrate once, let operators work, then verify on the receiver. Leave room for learners to suggest a connection change and predict its effect. Use fresh content to check the idea; return to the controlled setup before assessing a specific path. Keep troubleshooting focused on the failed check. When ready for scenarios, assign temporary functional roles; callsigns are optional room labels, not a script learners must memorize.
 
 ### 0.5 Gate and reset the class deliberately
 
@@ -129,6 +131,7 @@ DELIVERY RECORD  /  INSTRUCTOR GUIDE
 | Class baseline | Profile name \_\_\_\_  LAN details \_\_\_\_<br>History/time range \_\_\_\_  Retention/Auto Remove \_\_\_\_<br>Auto-download limit \_\_\_\_  Max file size \_\_\_\_<br>Sync All Chat \_\_\_\_  Sync Visibility \_\_\_\_  Quick Pic \_\_\_\_ |
 | Package verification | Exact filename/revision \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_<br>Named internal item \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
 | GRG verification | Exact filename/revision \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_<br>Grid cell \_\_\_\_  Feature one \_\_\_\_  Feature two \_\_\_\_ |
+| Optional equipment | Windows stations/roles and PDLs \_\_\_\_  Server owner/reference \_\_\_\_<br>Chosen topology, rehearsal and extra time \_\_\_\_ |
 | Scenario readiness | Fresh round naming \_\_\_\_  Observation interval \_\_\_\_<br>Late-joiner rehearsal \_\_\_\_  Ferry rehearsal \_\_\_\_<br>Mixed links and alternate-route isolation \_\_\_\_ |
 | Reset and help | Same QR reactivation/isolation rehearsed \_\_\_\_<br>Retained RESET peer/item \_\_\_\_  Missing-file example \_\_\_\_<br>Optional replacement group \_\_\_\_  Support contact \_\_\_\_ |
 
@@ -138,7 +141,7 @@ Validate the load/identity/profile flow, dashboard state, Auto Sync off/on and e
 
 ### Participation record
 
-Use the roster to record learner, operated activity IDs, receiver verification, demonstrations observed and remaining turns. The instructor can combine this with an existing class roster; do not turn every simple partner confirmation into a second formal assessment.
+Use the roster to record learner, operated activity IDs, receiver verification, demonstrations observed and remaining turns. The instructor can combine this with an existing class roster; distinguish Windows operating turns from observation without adding a separate assessment.
 
 <!-- page: 1-get-connected-and-share | training -->
 
@@ -162,7 +165,7 @@ Open the matching Ditto plugin in ATAK on your assigned device.
 
 :::caption
 
-Practice at every station • About 15 minutes plus operator rotations
+Practice at every station
 
 :::
 
@@ -236,7 +239,7 @@ Activate the issued class identity and find a connected teammate.
 
 :::caption
 
-Practice at every station • About 15 minutes plus operator rotations
+Practice at every station
 
 :::
 
@@ -310,7 +313,7 @@ Locate the controls you will use and read their state correctly.
 
 :::caption
 
-Guided orientation with hands on controls • About 10 minutes plus operator rotations
+Guided orientation with hands on controls
 
 :::
 
@@ -370,7 +373,7 @@ Demonstrate two-way receipt of fresh content before starting more complex work.
 
 :::caption
 
-Partner practice and class readiness check • About 15 minutes plus operator rotations
+Partner practice and class readiness check
 
 :::
 
@@ -460,7 +463,7 @@ Use Auto Sync on and off deliberately, including updates to a shared point.
 
 :::caption
 
-Partner practice • About 20 minutes plus operator rotations
+Partner practice
 
 :::
 
@@ -562,7 +565,7 @@ Open a teammate’s actual photograph at the intended location.
 
 :::caption
 
-Partner practice • About 12 minutes plus operator rotations
+Partner practice
 
 :::
 
@@ -636,7 +639,7 @@ Deliberately share a marker’s attachments and verify the link on the receiver.
 
 :::caption
 
-Partner practice • About 12 minutes plus operator rotations
+Partner practice
 
 :::
 
@@ -710,7 +713,7 @@ Transfer the supplied files and use their contents together in ATAK.
 
 :::caption
 
-Partner practice • About 18 minutes plus operator rotations
+Partner practice
 
 :::
 
@@ -784,7 +787,7 @@ Distinguish local visibility, synchronized visibility and shared deletion.
 
 :::caption
 
-Partner practice on disposable items • About 10 minutes plus operator rotations
+Partner practice on disposable items
 
 :::
 
@@ -923,7 +926,7 @@ Receive a fresh briefing and photo from a teammate while the original sender is 
 
 :::caption
 
-Scenario with a designated joining operator • About 15 minutes plus operator rotations
+Scenario with a designated joining operator
 
 :::
 
@@ -1038,7 +1041,7 @@ Use a carrier to deliver a new item and full photo through two separate contacts
 
 :::caption
 
-Guided scenario with learner receiver checks • About 15 minutes plus operator rotations
+Guided scenario with learner receiver checks
 
 :::
 
@@ -1092,6 +1095,39 @@ If content arrived before the second contact, the isolation check failed. Correc
 
 **Debrief prompt**  What must be on the carrier before it leaves, and what makes this different from a live connection?
 
+
+<!-- page: transport-choices | training -->
+
+:::kicker
+
+CORE TRANSPORT PRACTICE  /  INSTRUCTOR GUIDE
+
+:::
+
+## Understand the connection choices
+
+**Teaching purpose**  Transport choice and experimentation are part of the core Edge Sync class. Use ATAK phones to teach them whether or not Windows or a server is present. Introduce this reference when learners need to explain the links they are using; networking expertise is not an entry requirement.
+
+<!-- table-widths: 22 39 39 -->
+
+| Connection | Plain-language explanation | Useful classroom check |
+| --- | --- | --- |
+| LAN | Peers share a reachable IP network, such as an access-point Wi-Fi network. Ethernet can serve the same LAN. | Check actual association, peer communication and discovery. An access point is not itself a Ditto peer. |
+| BLE | Nearby compatible phones can exchange supported data over Bluetooth Low Energy. | Check permissions and actual link type. Start with small points rather than judging the link by a large file. |
+| P2P Wi-Fi | Supported phones can form a direct Wi-Fi peer path without using the class access point as that link. | Rehearse the exact Android models and simultaneous LAN connection. A setting being on is not proof of a link. |
+| Ditto TCP | One endpoint connects to a known Ditto listener over a reachable IP path. | Use the issued address/port and permitted network path. This is separate from ordinary TAK Server streaming. |
+
+### Teach the distinction that matters
+
+Identity determines who can synchronize; the transport supplies a path; content settings determine which eligible information is shared. Auto Sync off is not a disconnection. Internet access is not a transport profile or proof that a remote peer is reachable. Discovery on one LAN does not imply discovery across the internet.
+
+### Start controlled, then open the problem
+
+Use the prepared LAN/BLE arrangement in 3.3 to establish a result learners can explain. Then invite P2P Wi-Fi, another connector, two local groups or a separate-contact variation. LAN and BLE are the initial teaching reference; P2P concurrency and additional arrangements require equipment rehearsal. No Windows station or server is needed for this exploration.
+
+**Observe**  Learners can point to the real endpoints, name the connection between them and distinguish an enabled option from an observed peer link. Use the existing participation record for who changed a setting and who verified receipt.
+
+
 <!-- page: connection-setup-for-3-3 | training -->
 
 :::kicker
@@ -1135,7 +1171,7 @@ Disable PTP/P2P Wi-Fi, Big Peer, TCP and other nonclass routes on these devices 
 
 ### Rehearse the interruption
 
-Disable only the connector’s BLE transport, keeping its LAN side active. Create the fresh WAIT point after interruption. Verify absence on the BLE side during the recorded observation interval; restore BLE and verify receipt without editing or resending. If WAIT arrives early, locate the unintended route and start a new round. Restore the LAN baseline after 3.4.
+Disable only the connector’s BLE transport, keeping its LAN side active. Create the fresh WAIT point after interruption. Verify absence on the BLE side during the recorded observation interval; restore BLE and verify receipt without editing or resending. If WAIT arrives early, locate the unintended route and start a new round. Restore the LAN baseline after the exploration and 3.4.
 
 <!-- page: 3-3-share-across-different-connections | training -->
 
@@ -1157,13 +1193,13 @@ Verify a mixed LAN and BLE path and catch-up after one link is restored.
 
 :::caption
 
-Guided scenario with learner receiver checks • About 20 minutes plus operator rotations
+Guided scenario with learner receiver checks
 
 :::
 
 **Teaching purpose**  One group uses the local network and another uses Bluetooth Low Energy (BLE). A connector device using both methods can exchange supported Ditto data between them.
 
-**Prepare and set up**  Prepare the dedicated mixed-profile setup card, verify Android BLE permissions and rehearse link interruption. Use the instructor device as connector if helpful. Keep this a controlled demonstration unless enough verified equipment/time supports additional group rotations.
+**Prepare and set up**  Prepare the dedicated mixed-profile setup card, verify Android BLE permissions and rehearse link interruption. Use the instructor device as connector if helpful. Keep the first run controlled, then use the core exploration pages for learner variations on the rehearsed equipment.
 
 :::step
 
@@ -1221,9 +1257,57 @@ Explain the operational result in plain language, then distinguish a restored li
 
 :::
 
-**Reset or recover**  After discussing connection options in 3.4, restore the LAN baseline on all stations and confirm a fresh item. Keep observation timing and alternate-route checks in the instructor record.
+**Reset or recover**  After the controlled check, use the following core exploration pages, then discuss results in 3.4. Restore the LAN baseline on all stations and confirm a fresh item before module 4. Keep observation timing and alternate-route checks in the instructor record.
 
 **Debrief prompt**  Which connection change made WAIT available, and how is this different from carrying a file between separate contacts?
+
+
+<!-- page: core-two-local-groups | training -->
+
+:::kicker
+
+CORE TRANSPORT EXPLORATION  /  INSTRUCTOR GUIDE
+
+:::
+
+## Try two local groups
+
+![Candidate core ATAK topology: an ATAK source and ATAK A use access point A. ATAK B and the destination team use access point B. A tested BLE link between ATAK A and B connects the two local teams. No uplink connects the access points.](assets/training-two-lans.svg)
+
+**Prepare**  This is a choice for the core exploration, not a required extra network for every class. Use two distinct LANs with no separate wired, routed or wireless uplink between them for the controlled test. Keep compatible issued identities. Permit local client communication and the discovery traffic in the prepared profile; guest/client isolation can prevent exchange. Check actual phone association and addresses, not only Wi-Fi names.
+
+**Challenge**  Get a fresh point from the ATAK source to the far team, receive a different point back and verify an edit. Begin with LAN plus BLE on the two connector phones. Ask learners which connection they think permits exchange and what would happen if it disappeared. Interrupt the chosen link, create a new item afterwards, check absence during the rehearsed interval and restore contact without resending.
+
+**Variations**  Try a different connector, an additional phone path, or P2P Wi-Fi between the connectors. Rehearse concurrent LAN/P2P support on the exact devices. If a phone leaves its access point, redraw the arrangement. Use 3.2 to compare a separate-contact handoff with this live path; do not repeat its whole procedure here.
+
+**Interpret and recover**  Control native TAK/server, cloud and other relay routes when proving a specific path. If learners enable multiple paths, record delivery without claiming which one carried it. This demonstrates supported Ditto content exchange, not general IP routing between LANs. Restore the class profile before the next controlled scenario.
+
+
+
+<!-- page: core-design-a-connection | training -->
+
+:::kicker
+
+CORE TRANSPORT EXPLORATION  /  INSTRUCTOR GUIDE
+
+:::
+
+## Let learners design an arrangement
+
+**Set the task**  Ask a small group to choose a useful problem: reach another team, keep exchange working after one phone leaves, or deliver through separate contacts. They sketch the actual devices and proposed links, predict a result, then try it with the available ATAK kit. Offer the two-LAN diagram as one option; one access point and phone links are enough to explore other ideas.
+
+### Keep the investigation small
+
+| Before testing | During testing | After testing |
+| --- | --- | --- |
+| Name the sender, receiver, compatible group and fresh item. Choose one connection to change and predict the effect. | Make that change, inspect actual peers and check the receiver. Use small points first; record the agreed observation interval. | Compare prediction with result. Identify alternate paths or unknowns, then restore the assigned profile. |
+
+**Make room for play**  Let learners try a connection they proposed, change their minds and compare two approaches. Help with permissions and prepared settings. They do not need to author preference files, configure routers or administer a server. If an idea exceeds the tested kit, record it as a follow-up rather than inventing support.
+
+**Keep evidence useful**  Ask a learner to show a fresh received item and explain one link or retained copy that mattered. A failed hypothesis can still teach something if the group accurately describes the topology and observation. Do not attribute delivery to BLE or P2P solely because both were enabled. For a negative result, check the whole path before blaming a transport.
+
+**Rotate and debrief**  Give each learner a turn changing a permitted connection or acting as receiver-verifier. Use the workbook sketch and result fields; no extra formal assessment is needed. Bring the class back to 3.4 to compare what they observed. Account for exploration in the rounded course allowance and rehearsal; do not treat optional product appendices as its only home.
+
 
 <!-- page: 3-4-explain-what-ditto-contributed | training -->
 
@@ -1245,7 +1329,7 @@ Connect the observed results to a suitable starting arrangement and its limits.
 
 :::caption
 
-Class discussion • About 8 minutes plus operator rotations
+Class discussion
 
 :::
 
@@ -1271,7 +1355,7 @@ ATAK multicast sends to a group of receivers on a suitably configured network; T
 
 #### 3.4.2 Choose an option and name a dependency
 
-Explain LAN may include Wi-Fi, Ethernet or an IP radio network. Big Peer and a server bridge require their configured components. Neither is a new required lab.
+Explain LAN may include Wi-Fi, Ethernet or an IP radio network. Invite learners to sketch a variation, predict a result and name its dependency. Optional Windows peers and server bridges need prepared components; use observed results when they took part, and identify untried ideas as proposals.
 
 :::result
 
@@ -1343,7 +1427,7 @@ Complete logout with local content removal, scan the same issued QR and explain 
 
 :::caption
 
-Practice at every station • About 20 minutes plus operator rotations
+Practice at every station
 
 :::
 
@@ -1461,7 +1545,7 @@ Use one concrete symptom to make a focused check and give the instructor a usefu
 
 :::caption
 
-Partner troubleshooting practice • About 8 minutes plus operator rotations
+Partner troubleshooting practice
 
 :::
 
@@ -1535,7 +1619,7 @@ Apply an issued replacement identity and prove the intended assignment with new 
 
 :::caption
 
-Optional supervised extension • About 12 minutes plus operator rotations
+Optional supervised extension
 
 :::
 
@@ -1609,7 +1693,7 @@ Explain an observed benefit and leave a clear device assignment and follow-up re
 
 :::caption
 
-Partner debrief and handover • About 5 minutes plus operator rotations
+Partner debrief and handover
 
 :::
 
@@ -1649,7 +1733,7 @@ Return to the learner’s own words. Correct claims that all data always arrives
 
 #### 4.4.3 Complete the handover
 
-Verify final identity, profile and content disposition station by station. Collect feedback about confusing setup, labels, roles and timing for the next revision.
+Verify final identity, profile and content disposition station by station, including any optional computers, connectors and server connections. Follow each platform’s approved handover procedure; ATAK logout/Remove is not a universal reset. Collect feedback about confusing setup, labels, roles and timing for the next revision.
 
 :::result
 
@@ -1675,7 +1759,7 @@ REFERENCE AND REVIEW  /  INSTRUCTOR GUIDE
 
 ### Use the maintained references
 
-Combined Guides Review Draft 14 provides the dashboard and content workflows, printed pages 2–14; employment diagrams, pages 15–18; installation and identity, pages 22–25; settings and preference import, pages 26–35. The workbook screenshot comes from that supplied guide. New diagrams simplify class connections using functional roles. Use Settings → Support Preferences → User Guide for the in-product reference when available on the selected build.
+Use the ATAK Edge Sync v1 User Guide (Review Draft 18): sections 1, 2, 3 and the installation/settings appendix. The workbook dashboard image remains a locator from Combined Guides Review Draft 14; compare it with the delivery build. Supply current product User Guides and the WinTAK or TAK Server Installation and Configuration Guide when those products are used. Keep these references available offline. Use Settings → Support Preferences → User Guide for the in-product reference when available.
 
 ### Validate the chosen build
 
@@ -1691,5 +1775,104 @@ Individual chat, Video Alias, full settings inventories, preference authoring, T
 
 ### Review the learning experience
 
-Collect actual timings, unresolved receiver checks and operating rotations. Ask whether learners could state each activity’s purpose and starting state without reconstructing earlier events. Working format 04 retains the agreed Arial layout, shared hierarchy, purpose/start orientation and instructor setup cards. Draft 05 applies that format without a new style revision. Prior drafts remain historical.
+Collect actual timings, unresolved receiver checks and operating rotations. Ask whether learners could state each activity’s purpose and starting state without reconstructing earlier events. Working format 04 retains the agreed Arial layout, shared hierarchy, purpose/start orientation and instructor setup cards. Draft 08 retains format 04 and the 56 paired ATAK action IDs/titles. Core transport references, topology choices and learner exploration now sit in module 3; WinTAK is an optional LAN workstation appendix, with ATAK phones providing the links to off-LAN teammates. Prior drafts and their conversion records remain historical. Appendix B is a planning template pending focused TAK Server development.
 
+
+<!-- page: appendix-wintak | training -->
+
+:::kicker
+
+OPTIONAL APPENDIX A  /  INSTRUCTOR GUIDE
+
+:::
+
+# WinTAK workstation participation
+
+### A.1 Join the local ATAK team
+
+![WinTAK and local ATAK peers use an access-point LAN. An ATAK connector uses LAN plus BLE to reach ATAK phones outside the LAN; supported P2P Wi-Fi is another phone-link option. No internet or TAK Server path is required for this synchronization arrangement.](assets/optional-wintak-workstation.svg)
+
+**Role**  WinTAK shares a Wi-Fi or Ethernet LAN with some ATAK devices. Other ATAK devices remain off that LAN and reach the local group through their available phone transports. Use the workstation in this mixed team when it suits the class; no fixed insertion point, internet connection or TAK Server plugin is required for this synchronization path.
+
+**Prepare Windows**  Follow the WinTAK Installation and Configuration Guide for the approved package, runtimes and versions. Supply the issued PDL file: WinTAK cannot scan the ATAK identity QR. Import it, restart WinTAK and complete browser sign-in/mesh selection if the issued identity requires them. Arrange any required authentication access separately; it is not the content-delivery path shown above. Check compatible identities and effective content settings.
+
+**Prepare the LAN**  Put WinTAK and the selected local phones on the access point's network. Permit local client communication and the discovery traffic in the prepared profile; avoid guest isolation and apply approved Windows firewall rules. Confirm the local WinTAK/ATAK peer connection before involving the wider group.
+
+**Include the other phones**  Keep the remote phone group off this LAN. Use an ATAK connector with LAN plus BLE as the illustrated starting arrangement. The other phones can use their supported BLE/P2P Wi-Fi links. Use the core transport practice for connection choices and experimentation; check actual peers and links rather than assuming that enabled transports carried the information. Rehearse the selected combination on the class equipment without requiring a maintained phone compatibility list.
+
+**Bound the example**  WinTAK uses LAN here; the ATAK phones supply the other links. This demonstrates supported Ditto content exchange, not general IP routing. Windows participation does not depend on TAK Server. Remote VPN/server arrangements belong to later, separately prepared training.
+
+<!-- page: appendix-wintak-internet-server | training -->
+
+:::kicker
+
+APPENDIX A CONTINUED  /  INSTRUCTOR GUIDE
+
+:::
+
+## A.2 Work with the wider phone team
+
+**Give the workstation a team role**  Have a phone outside the LAN create a fresh field observation at the assigned training location. The Windows operator reads back its name, position and detail, makes the assigned update and sends an acknowledgment. The originating ATAK operator confirms the updated result. Point to the local phone or phones that make the wider team reachable; do not reduce the activity to exchange between two stations already on the same LAN.
+
+**Check the content**  Use markers and updates first. Add supported chat and a small eligible file through the WinTAK controls demonstrated for the release, and open the complete file on the receiving device. A peer indicator, filename or thumbnail is insufficient. Keep the receiver's role clear: these endpoints are Ditto peers, not standard TAK Server clients.
+
+**Build on core exploration**  Learners can change the phone-side arrangement using the core course's predict/try/observe routine while WinTAK keeps its ordinary LAN connection. A different connector, another receiver or separate-contact delivery can extend the task. Keep controlled path checks separate from open exploration with multiple possible routes; use fresh content for each round.
+
+**Share the computers**  Rotate Windows operator, local ATAK connector and off-LAN receiver roles to fit the equipment available. Phones remain active participants while others operate Windows. Record who operated and who observed; no fixed computer count or extra formal assessment is required.
+
+**Validate and hand over**  The Windows/ATAK release walkthrough and screenshots remain pending. Rehearse the selected links, content types, UI paths and recovery. Do not infer Quick Pic, attachment, Data Package/GRG or visibility/delete parity from generic file exchange. Use an approved Windows handover procedure: the setup source marks logout Not Implemented, so ATAK's QR/Remove workflow does not apply automatically. Restore assigned profiles and account for all retained copies before later controlled scenarios.
+
+<!-- page: appendix-tak-server | training -->
+
+:::kicker
+
+OPTIONAL APPENDIX B  /  INSTRUCTOR GUIDE
+
+:::
+
+# TAK Server in an ATAK classroom
+
+**Development template**  This appendix establishes the teaching structure for focused TAK Server work. It is not yet a complete delivery activity. Expect broader coverage than the WinTAK appendix: server readiness, routing, permissions and client behavior need their own preparation and receiver checks. Keep ATAK as the operating core; do not create a second course or repeat server installation here.
+
+### B.1 Proposed classroom arrangement
+
+![Proposed topology: ATAK field peers contact an ATAK connector over BLE or P2P Wi-Fi. That phone uses Ditto TCP to the TAK Server plugin. A standard ATAK client uses its normal TAK Server connection.](assets/optional-tak-server.svg)
+
+**Prepare through the product guide**  Assign a server administrator. Use the TAK Server Installation and Configuration Guide for supported versions, issued PDL, plugin service, persistent storage, startup checks, listener reachability, client certificates and TAK groups. The guide’s TCP 4000 is an example Ditto listener, separate from the normal TAK Server client connection. Use the actual approved endpoint.
+
+**Keep roles distinct**  The connector is an ATAK Ditto peer with a compatible mesh identity. The standard ATAK client exercises the ordinary server path; disable Ditto there for the controlled bridge test. Disable the connector’s ordinary TAK Server connection so it cannot bypass the bridge. The server may be local or remote only if both required paths are reachable.
+
+**Rehearse before extending**  First verify fresh markers and updates across the bridge in both directions, then add the proposed remote ATAK group. Verify that the chosen BLE/P2P link and Ditto TCP can coexist. Keep this a candidate diagram until the intended build, groups and content checks pass.
+
+<!-- page: appendix-tak-server-development | training -->
+
+:::kicker
+
+APPENDIX B CONTINUED  /  INSTRUCTOR GUIDE
+
+:::
+
+## B.2 Develop the teaching coverage
+
+Use the following as the authoring and rehearsal plan. These are areas to resolve, not finalized learner instructions. Expand this appendix as needed; there is no requirement to match Appendix A’s length.
+
+<!-- table-widths: 27 73 -->
+
+| Area | Prepare and establish before delivery |
+| --- | --- |
+| Baseline and ownership | Named administrator, approved server/plugin/client versions, known working normal server client and recovery plan. |
+| Bridge boundaries | One intended v1 mesh; enabled directions for each content type; exact TAK groups and client permissions. Group mapping is not isolation within the Ditto mesh. |
+| Receiver evidence | Fresh marker/update in each direction; then selected tracks, supported chat and files. Choose the exact conversations and file formats. |
+| Mixed connections | Field phones reach the connector through tested BLE/P2P; connector reaches the plugin by Ditto TCP. Confirm and interrupt the intended link. |
+| Exploration | Invite a different phone arrangement or separate-contact idea; define what a standard server client can actually receive before promising catch-up. |
+| Handover and recovery | Restore client connections and group settings, account for server-held content, and preserve unresolved results for the administrator. |
+
+### Important content differences to retain
+
+The current setup guide says files bridged from Ditto are not automatically pushed to standard TAK Server clients; the receiver must manually download and open them. Verify server attachment fetching, group metadata and complete-file availability. Do not treat a listing as a usable file or presume the Ditto group conversation is the correct bridge-chat test.
+
+The v1 configuration uses per-type tracks, map items, chat, alerts and files settings. CoT Event Sync and Mission Sync are outside this v1 path. Standard clients do not acquire all Ditto peer behaviors through the bridge. A Ditto peer indicator proves neither group routing nor end-to-end exchange.
+
+### Next focused pass
+
+Select representative classroom deployments, rehearse the group/direction and reconnect cases, develop matching learner challenges, and establish timings and diagrams from those results. Reference the individual product User Guide for operation and setup guide for administration. Release validation and human acceptance remain pending; assign a reviewer and record evidence before calling this appendix delivery-ready.

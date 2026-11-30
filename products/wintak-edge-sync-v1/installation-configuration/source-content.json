@@ -1,0 +1,220 @@
+[
+  {
+    "texts": [
+      "Overview",
+      "Install Ditto Edge Sync for WinTAK, activate the issued identity, configure the connection, and verify synchronization with an ATAK Ditto peer. Use the companion User Guide for everyday operation.",
+      "Prepare the released plugin package, required Windows runtimes, the team\u2019s PDL, and an activated ATAK peer. Record the network path and endpoint details before beginning.",
+      "Installation to verified exchange",
+      "SCREENSHOT TO ADD\nIC01\n\nReleased WPK and\nWinTAK installation prompt",
+      "Use the approved package and its release notes. Current repository guidance uses a WPK; an issued setup executable follows its own installer workflow.",
+      "Import the issued PDL, complete the required WinTAK restart, then finish browser sign-in or mesh selection if the identity requires it.",
+      "Completion means a second operator can install, activate, configure, and verify exchange in both directions with an ATAK Ditto peer. Peer presence alone is not a synchronization test.",
+      "Contents",
+      "Install and activate",
+      "Prerequisites",
+      "Installation and updates",
+      "Import the issued PDL",
+      "Sign in and verify activation",
+      "Connect and verify",
+      "LAN and discovery",
+      "Direct TCP connection",
+      "Verify with ATAK",
+      "Troubleshoot and record"
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Prerequisites",
+      "Prepare the issued release and a second device before beginning. Use the release notes to confirm supported versions.",
+      "Required item",
+      "Preparation",
+      "Windows and WinTAK",
+      "Use the approved versions for the package. The current plugin build targets x64 and .NET Framework 4.8.1.",
+      "Released package",
+      "Obtain the approved WPK and release notes. If supplied an installer executable, follow that release\u2019s instructions.",
+      "Windows runtimes",
+      ".NET Framework 4.8.1 and .NET 8 runtime for the x64 sync service. Prepare offline installers when needed.",
+      "Issued PDL",
+      "Obtain the team identity file. Authentication identities need an authorized account and access to their sign-in service.",
+      "ATAK Ditto peer",
+      "Use an activated, compatible plugin and issued identity for the same intended sync group.",
+      "Network details",
+      "Obtain the LAN/discovery profile or TCP listener address, port, mesh formation choice, and required firewall access.",
+      "Record the release baseline",
+      "Record the package filename, download location, Windows and WinTAK versions, and required installation permissions.",
+      "Record the ATAK plugin version, identity assignment, network path, and participating callsigns.",
+      "Review: confirm the supported version matrix, runtime architecture, and prerequisite permissions. Developer tools and the WinTAK SDK are outside this operator procedure."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Installation and first launch",
+      "Current repository guidance uses a drag-and-drop WPK. Follow the exact release notes supplied with the issued package.",
+      "SCREENSHOT TO ADD\nIC02\n\nWPK drop target, trust prompt, and Tools \u2192 Ditto",
+      "Install the issued WPK",
+      "Confirm the package filename and compatible WinTAK release. Save the .wpk locally.",
+      "Install the approved runtimes and complete any requested Windows restart.",
+      "Start WinTAK. Drag the WPK from File Explorer onto the map window.",
+      "Complete the installation and plugin trust prompts for the package you intended to install.",
+      "Open Tools \u2192 Ditto. Read and accept the license agreement if you agree.",
+      "SCREENSHOT TO ADD\nIC03\n\nReplacement package and update prompts",
+      "Update an existing installation",
+      "Record current identity details, connection and sync settings, version, and relevant content.",
+      "Follow the replacement package\u2019s update instructions. Capture any replace or restart prompt.",
+      "Reopen Ditto, verify identity and settings, and repeat the ATAK exchange test.",
+      "Setup executable: close WinTAK, run the issued installer and its prerequisite prompts, then reopen WinTAK. Use one package-specific workflow.",
+      "Review: test upgrade preservation and uninstall behavior. An unactivated dashboard can be the expected first-use result; installation does not complete activation."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Import the issued PDL",
+      "Open WinTAK \u2192 Tools \u2192 Ditto. Keep the issued file secure and hide license tokens in captured screens.",
+      "SCREENSHOT TO ADD\nIC04\n\nLicense Required, file picker, and import result",
+      "Select and import the file",
+      "In License Required, select Upload PDL File.",
+      "In Select PDL License File, choose the issued .pdl and select Open.",
+      "Read the result. If the file fails to load, preserve the exact error and confirm the file with its issuer.",
+      "SCREENSHOT TO ADD\nIC05\n\nUpload success and required restart message",
+      "Restart WinTAK",
+      "After a successful upload, close WinTAK completely.",
+      "Start WinTAK again and open Tools \u2192 Ditto.",
+      "Continue to browser sign-in or mesh selection if requested. See page 5.",
+      "Verify the expected identity",
+      "Open Settings and compare Identity Type, App ID, Organization, and License Expires with the assignment. For a mesh-resolving identity, confirm the intended mesh during sign-in.",
+      "An upload success message confirms local file acceptance. Authentication-based identities still require successful sign-in. Retain the original PDL securely."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Sign in and verify activation",
+      "Some issued identities require browser authentication after the PDL import and WinTAK restart.",
+      "SCREENSHOT TO ADD\nIC06\n\nBrowser handoff and mesh selection, with sensitive data removed",
+      "Complete browser sign in",
+      "If a browser opens, use the account authorized for the issued identity.",
+      "Complete its sign-in prompts, then return to WinTAK.",
+      "If Choose a Mesh appears, select the assigned mesh and select Select. Cancelling does not finish activation.",
+      "SCREENSHOT TO ADD\nIC07\n\nSign-in result and activated dashboard with no peers",
+      "Read the final state",
+      "If Sign-in required remains, read the detailed message. Correct the account, access, or connectivity issue.",
+      "Use Retry Sign-In when appropriate.",
+      "No Local Peers can be the expected activated state when no peers are connected. Continue to connection setup.",
+      "A valid PDL, completed authentication when required, and the expected identity details are the activation checks. Seeing a peer is a separate connection check; receiving content is the synchronization check.",
+      "Review: validate intended identity types, expiration, sign-in failure, and renewal/replacement. Logout is currently marked Not Implemented; do not rely on it for identity changes."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "LAN and peer discovery",
+      "Use this path when WinTAK and ATAK share a reachable IP network. Access-point Wi-Fi is a LAN path, separate from P2P WiFi.",
+      "Prepare the devices and network",
+      "Connect both devices to the exercise network. Record active addresses and callsigns.",
+      "Confirm compatible issued identities for the intended group, with sign-in complete when required.",
+      "Confirm that discovery and peer traffic can pass. Client isolation or filtering can prevent exchange.",
+      "SCREENSHOT TO ADD\nIC08\n\nTested WinTAK and ATAK transport settings",
+      "Apply and verify the profile",
+      "Open Settings \u2192 Transports on WinTAK and enable LAN.",
+      "Set mDNS Discovery, Multicast Discovery, and CoT Discovery according to the deployment profile.",
+      "Record the other transport/cloud settings so alternate paths are known. Select Save.",
+      "Apply corresponding ATAK settings. Find the intended peer and reported path in Peer Details.",
+      "Suggested first validation: LAN and mDNS on a shared test network, with every other path recorded. This is an exercise profile, not a statement of release defaults.",
+      "Review: independently verify discovery controls on Windows. If discovery fails, run the known-peer TCP test and record the difference. Continue with content verification on page 8."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Direct TCP connection",
+      "One Ditto endpoint listens and the other connects to its reachable address and port. This is separate from a traditional TAK Server CoT input.",
+      "SCREENSHOT TO ADD\nIC09\n\nTCP client settings and ATAK listener",
+      "WinTAK connects to an ATAK listener",
+      "Enable Ditto TCP Server on ATAK. Record the reachable address and listening port.",
+      "Enable WinTAK TCP Client in Settings \u2192 Transports.",
+      "Enter the remote TCP IP Address and TCP Port. Use Candidate (Full Mesh) for the initial test unless the plan says otherwise.",
+      "Select Save and check the intended peer.",
+      "SCREENSHOT TO ADD\nIC10\n\nWinTAK listener and ATAK client settings",
+      "ATAK connects to a WinTAK listener",
+      "Enable WinTAK TCP Server. Set Server IP Address and Server Port, then Save.",
+      "0.0.0.0 listens on all IPv4 interfaces. On ATAK, use the Windows computer\u2019s reachable address, not 0.0.0.0.",
+      "Permit inbound traffic to the listener as required. Configure ATAK\u2019s Ditto TCP Client with the real address and matching port.",
+      "Check the intended peer and continue to page 8.",
+      "Review Star (Direct Only) before recommending it. With SharedKey plus OIDC, the client port may be mesh-derived and read-only; resolve derivation errors using the issued plan."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Verify synchronization with ATAK",
+      "Run this exercise with a second operator. Record versions, callsigns, time, identities, tested transport, and all alternate paths.",
+      "SCREENSHOT TO ADD\nIC11\n\nMatching named markers on both devices",
+      "Prepare and exchange map items",
+      "Enable Auto Sync on both devices. Confirm filters and time ranges allow new map items; save settings.",
+      "Create WINTAK TEST 01 in WinTAK. Confirm its name and position on ATAK.",
+      "Move or rename it and confirm the update. Create ATAK TEST 01 on ATAK and verify it and an update in WinTAK.",
+      "SCREENSHOT TO ADD\nIC12\n\nChat reply and full file opened on the receiver",
+      "Exchange chat and complete files",
+      "Send a unique message in the Ditto conversation and an ATAK reply. Confirm each on the receiver.",
+      "In WinTAK, Browse\u2026 \u2192 Publish File to Ditto using a small eligible file. Locate and open the complete file on ATAK.",
+      "Repeat from ATAK to WinTAK. Confirm the full file in Ditto Files, downloading it when needed.",
+      "After the basic test, interrupt the tested path, create a new item, restore the path, and check delivery. Record any alternate path or action needed to finish.",
+      "Pass: operators confirm items and updates in both directions, chat, and complete files. Record failures by content type. A connected banner alone is not a pass."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Troubleshoot setup",
+      "Preserve the exact symptom before changing the package, identity, or connection settings.",
+      "Observed condition",
+      "Check and next action",
+      "Ditto missing from Tools",
+      "Confirm the package matches WinTAK and installation/trust completed. Inspect the WinTAK session/error log.",
+      "Missing .NET runtime",
+      "Use the approved .NET 8 x64 runtime and restart WinTAK. The current prompt has inconsistent x86/x64 wording.",
+      "PDL import fails",
+      "Preserve the error; verify the issued file, expiration, and system date with the issuer.",
+      "Sign-in required persists",
+      "Check service access, authorized account, browser completion, mesh selection, and the detailed message.",
+      "No Local Peers",
+      "Check the other plugin, compatible identity, network reachability, discovery, and remote listener.",
+      "TCP peer absent",
+      "Confirm the listener endpoint, active interface, address/port, firewall access, and compatible identity.",
+      "Connected but content absent",
+      "Check Auto Sync, filters, ranges, limits, and the receiver view. Use a fresh uniquely named item.",
+      "Sync service offline",
+      "Restart WinTAK. If repeated, preserve the startup error and verify the full package and runtime.",
+      "Record the time/timezone and last successful step. Capture status, peers, settings, and both endpoints. Export Logs opens the WinTAK folder; follow the User Guide to preserve a reproducible session."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Capture and validation record",
+      "Use this record during the walkthrough. Replace the named screenshot slots with captures from the agreed release.",
+      "Capture plan",
+      "Capture",
+      "Evidence",
+      "IC01\u2013IC03",
+      "Package, installation/trust, Tools \u2192 Ditto, update prompts.",
+      "IC04\u2013IC07",
+      "PDL import, restart, sign-in/mesh selection, final activation state.",
+      "IC08\u2013IC10",
+      "Tested LAN/discovery and TCP client/listener settings.",
+      "IC11\u2013IC12",
+      "Two-way marker updates, chat replies, and complete files.",
+      "Record tester/date, Windows and WinTAK versions, both plugin versions, identity type/group, endpoint addresses/ports, tested paths, and pass/fail for map items, chat, files, and reconnect.",
+      "Resolve before publication",
+      "Confirm the release format, download location, version matrix, runtime architecture, and installation permissions.",
+      "Test upgrade preservation, uninstall, identity sign-in and renewal, mesh-derived ports, and supported transports.",
+      "Verify settings application, retention, content behavior, log collection, and support details. Reconcile displayed versions with the package.",
+      "Have a second operator complete the full procedure; record corrections and the final result.",
+      "Basis: FDE-420; ATAK guide draft 18 pages 3\u201333; repository main 5062a6d including deployment/setup guidance and implementation. Windows/ATAK walkthroughs remain to be completed."
+    ],
+    "codes": []
+  }
+]

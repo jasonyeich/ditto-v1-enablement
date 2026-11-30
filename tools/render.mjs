@@ -14,7 +14,7 @@ const root=path.join(repo,entry.path);
 const config=JSON.parse(await fs.readFile(path.join(root,'document.json'),'utf8'));
 const output=path.join(repo,'dist',id);
 const frontCount=config.frontMatterPages||0;
-const training=config.layout==='training';
+const training=['training','training-reference'].includes(config.layout);
 const margins=config.pageMargins||{top:'0.431in',bottom:'0.556in',left:'0.444in',right:'0.444in'};
 const points=value=>{const m=String(value).match(/^([0-9.]+)(in|pt)$/);if(!m)throw Error('Margin must use in or pt');return Number(m[1])*(m[2]==='in'?72:1);};
 const contentWidth=612-points(margins.left)-points(margins.right);
@@ -38,7 +38,7 @@ function renderMarkdown(source) {
       const line=lines[pos];
       if(line.startsWith('```')){fence=!fence;buffer.push(line);pos++;continue;}
       if(!fence && (line===':::' || line===':::next')){flush();return {html,stop:line};}
-      const m=!fence&&line.match(/^:::(panel|columns|gallery|small|kicker|caption|outcome|result|step)(?: (\d+))?$/);
+      const m=!fence&&line.match(/^:::(panel|columns|gallery|small|kicker|caption|outcome|result|step|placeholder)(?: (\d+))?$/);
       if(m){
         flush();pos++;const first=parse();
         if(m[1]==='columns'){
@@ -47,7 +47,7 @@ function renderMarkdown(source) {
           html+=`<div class="columns" style="--left:${m[2]||36}%"><div>${first.html}</div><div>${second.html}</div></div>`;
         }else{
           if(first.stop!==':::')throw Error('Unclosed '+m[1]);pos++;
-          html+=`<div class="${m[1]}"${m[1]==='gallery'?` style="--count:${m[2]||3}"`:m[1]==='small'?` style="--small:${m[2]||52}%"`:''}>${first.html}</div>`;
+          html+=`<div class="${m[1]}"${m[1]==='gallery'?` style="--count:${m[2]||3}"`:m[1]==='small'?` style="--small:${m[2]||52}%"`:m[1]==='panel'&&m[2]?` style="min-height:${Number(m[2])}pt"`:m[1]==='placeholder'?` style="--placeholder-height:${Number(m[2]||175)}pt"`:''}>${first.html}</div>`;
         }
       }else{buffer.push(line);pos++;}
     }
@@ -72,18 +72,22 @@ async function build(){
   await fs.mkdir(output,{recursive:true});
   let css=await fs.readFile(path.join(repo,'themes',config.theme||'ditto.css'),'utf8');
   if(config.stylesheet)css+='\n'+await fs.readFile(path.join(root,config.stylesheet),'utf8');
-  const examples=[...source.matchAll(/<!-- example: ([A-Za-z0-9_./-]+) -->\s*```(xml|json)\n([\s\S]*?)\n```/g)];
+  const examples=[...source.matchAll(/<!-- example: ([A-Za-z0-9_./-]+) -->\s*```(xml|json|yaml)\n([\s\S]*?)\n```/g)];
   const exampleRoot=path.resolve(output,'examples');
+  const groupedExamples=new Map();
   for(const example of examples){
-    const dest=path.resolve(exampleRoot,example[1]);
+    groupedExamples.set(example[1], [...(groupedExamples.get(example[1])||[]),example[3]]);
+  }
+  for(const [name,fragments] of groupedExamples){
+    const dest=path.resolve(exampleRoot,name);
     if(!dest.startsWith(exampleRoot+path.sep))throw Error('Example path must stay inside examples/');
-    await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,example[3]+'\n');
+    await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,fragments.join('\n')+'\n');
   }
   const pieces=source.split(/(?=^<!-- page: )/m).filter(x=>x.trim());
   const topics=pieces.map(piece=>{
     const meta=piece.match(/^<!-- page: ([a-z0-9-]+) \| ([a-z]+) -->/);
     if(!meta)throw Error('Each topic must start with <!-- page: unique-id | standard -->');
-    if(meta&&!['standard','compact','reference','codepage','cards','training'].includes(meta[2]))throw Error('Unknown page profile '+meta[2]);
+    if(meta&&!['standard','compact','reference','codepage','cards','training','wintak'].includes(meta[2]))throw Error('Unknown page profile '+meta[2]);
     const text=piece.replace(meta[0],'').replace(/\[\[page:([a-z0-9-]+)\]\]/g,(_,id)=>`<a href="#${id}" class="page-number" data-page-ref="${id}">00</a>`);
     return {id:meta[1],profile:meta[2],html:renderMarkdown(text)};
   });
@@ -103,9 +107,9 @@ async function build(){
     const pdfOptions={format:'Letter',printBackground:true,displayHeaderFooter:true,tagged:true,outline:true,
       margin:margins,
       headerTemplate:`<div style="font-family:Arial,sans-serif;font-size:7pt;color:#315a42;width:100%;margin:0 32pt"><img style="width:8pt;height:8pt;vertical-align:middle;margin-right:6pt" src="data:image/png;base64,${logo}">${esc(config.product)}</div>`,
-      footerTemplate:`<div style="font-family:Arial,sans-serif;font-size:6.5pt;color:#657066;width:100%;margin:0 32pt;border-top:0.5pt solid #d7e1d2;padding-top:5pt"><div>${esc(config.edition)}</div><div style="margin-top:4pt;font-size:6pt"><a style="color:inherit;text-decoration:none" href="https://tak.gov/plugins/ditto-edge-sync">Download: tak.gov/plugins/ditto-edge-sync</a> | <a style="color:inherit;text-decoration:none" href="https://ditto.com/products/ditto-atak-plugin">Docs: ditto.com/products/ditto-atak-plugin</a></div></div>`};
+      footerTemplate:`<div style="font-family:Arial,sans-serif;font-size:6.5pt;color:#657066;width:100%;margin:0 32pt;border-top:0.5pt solid #d7e1d2;padding-top:5pt"><div>${esc(config.edition)}</div><div style="margin-top:4pt;font-size:6pt">${config.footerNote?esc(config.footerNote):'<a style="color:inherit;text-decoration:none" href="https://tak.gov/plugins/ditto-edge-sync">Download: tak.gov/plugins/ditto-edge-sync</a> | <a style="color:inherit;text-decoration:none" href="https://ditto.com/products/ditto-atak-plugin">Docs: ditto.com/products/ditto-atak-plugin</a>'}</div></div>`};
     if(training){
-      pdfOptions.headerTemplate=`<div style="width:100%;margin:0 54pt;font-family:Arial,sans-serif;font-size:9pt;color:black">DITTO TAK TRAINING　 /　 ATAK v1　 /　 ${esc(config.audience)}</div>`;
+      pdfOptions.headerTemplate=`<div style="width:100%;margin:0 54pt;font-family:Arial,sans-serif;font-size:9pt;color:black">${esc(config.product)}　 /　 ${esc(config.audience)}</div>`;
       pdfOptions.footerTemplate=`<div style="width:100%;margin:0 54pt;font-family:Arial,sans-serif;font-size:9pt;color:black;display:flex;justify-content:space-between"><span>${esc(config.edition)}</span><span class="pageNumber"></span></div>`;
     }
     let raw,mapping,previous='';

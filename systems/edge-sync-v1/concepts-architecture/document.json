@@ -1,0 +1,18 @@
+{
+  "title": "Ditto Edge Sync v1 - Concepts and architecture: Instructor reference",
+  "product": "Ditto Edge Sync v1",
+  "source": "guide.md",
+  "output": "Ditto_Edge_Sync_v1_Concepts_and_Architecture.pdf",
+  "label": "CONCEPTS AND ARCHITECTURE",
+  "edition": "DRAFT 04  \u2022  30 NOV 2026",
+  "theme": "training.css",
+  "layout": "training-reference",
+  "audience": "INSTRUCTOR REFERENCE",
+  "expectedPages": 14,
+  "pageMargins": {
+    "top": "0.65in",
+    "bottom": "0.65in",
+    "left": "0.75in",
+    "right": "0.75in"
+  }
+}

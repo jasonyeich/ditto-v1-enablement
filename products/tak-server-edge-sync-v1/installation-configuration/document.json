@@ -1,0 +1,11 @@
+{
+  "title": "Ditto TAK Server Installation and Configuration Guide",
+  "product": "Ditto Edge Sync v1 TAK Server plugin",
+  "source": "guide.md",
+  "output": "Ditto_TAK_Server_Installation_and_Configuration.pdf",
+  "label": "INSTALLATION AND CONFIGURATION",
+  "edition": "Review draft 02 | v1 document schema | 17 Nov 2026",
+  "footerNote": "Ditto Edge Sync TAK Server plugin | Installation and configuration guide",
+  "stylesheet": "layout.css",
+  "expectedPages": 14
+}

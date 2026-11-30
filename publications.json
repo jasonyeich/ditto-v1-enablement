@@ -24,5 +24,31 @@
     "type": "learner-workbook",
     "status": "pilot",
     "original": "atak-v1-learner-workbook-draft-05"
+  },
+  {
+    "id": "wintak-installation-configuration",
+    "path": "products/wintak-edge-sync-v1/installation-configuration",
+    "type": "installation-configuration",
+    "status": "pilot"
+  },
+  {
+    "id": "tak-server-installation-configuration",
+    "path": "products/tak-server-edge-sync-v1/installation-configuration",
+    "type": "installation-configuration",
+    "status": "pilot"
+  },
+  {
+    "id": "edge-sync-v1-concepts-architecture",
+    "path": "systems/edge-sync-v1/concepts-architecture",
+    "type": "concepts-reference",
+    "status": "pilot",
+    "origin": "authored"
+  },
+  {
+    "id": "edge-sync-v1-student-briefing",
+    "path": "systems/edge-sync-v1/student-briefing",
+    "type": "student-briefing",
+    "status": "pilot",
+    "origin": "authored"
   }
 ]

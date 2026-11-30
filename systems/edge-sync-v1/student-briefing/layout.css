@@ -1,0 +1,13 @@
+/* A briefing sequence: one main idea per page, separate from operating-course structure. */
+html { font-size:15pt; }
+body { line-height:1.24; }
+h1 { font-size:28pt; line-height:1.08; margin-bottom:20pt; }
+h3 { font-size:17pt; margin-top:16pt; }
+p { margin-bottom:13pt; }
+.kicker { font-size:9pt; margin-bottom:16pt; }
+.outcome { padding:13pt 14pt; margin:12pt 0 18pt; }
+.outcome p:first-child, .outcome p:last-child { font-size:17pt; line-height:1.2; }
+.caption { font-size:9.5pt; line-height:1.2; margin-top:12pt; }
+#sources { font-size:11pt; line-height:1.18; }
+#sources h3 { font-size:14pt; }
+#sources p { margin-bottom:9pt; }

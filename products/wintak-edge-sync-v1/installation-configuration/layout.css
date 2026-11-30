@@ -1,0 +1,37 @@
+/* Draft 02 WinTAK installation guide: shared manual theme plus source layout. */
+.wintak { font-size:10.5pt; line-height:1.2; }
+.wintak h1 { font-size:14pt; margin:0 0 17pt; }
+.wintak h1 .section-number { min-width:34pt; font-size:11pt; padding:4pt 5pt; }
+.wintak>p { margin-bottom:14pt; }
+.wintak>p:last-child { font-size:9pt; color:#657066; line-height:1.2; }
+.wintak .panel { padding:11pt; margin:9pt 0 14pt; }
+.wintak .columns { gap:20pt; margin:0; align-items:center; }
+.wintak h3 { font-size:11pt; margin:0 0 10pt; padding:5pt 6pt; background:#e8efdf; }
+.wintak h2 { font-size:14pt; margin:15pt 0 14pt; }
+.wintak .placeholder { min-height:var(--placeholder-height,175pt); border:.6pt solid #d7e1d2; border-radius:1pt; background:white; color:#778079; font-size:9pt; padding:12pt 8pt; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+.wintak .placeholder p { margin:0 0 13pt; }
+.wintak .placeholder p:last-child { margin-bottom:0; }
+.wintak .placeholder strong { font-weight:normal; }
+.wintak ol { list-style:none; counter-reset:procedure; padding:0; margin:0; }
+.wintak li { counter-increment:procedure; position:relative; padding-left:20pt; margin-bottom:7pt; }
+.wintak li:last-child { margin-bottom:0; }
+.wintak li::before { content:counter(procedure); position:absolute; left:0; top:1pt; width:12pt; height:12pt; line-height:12pt; text-align:center; border-radius:50%; background:#daf438; color:#26332c; font-size:8.5pt; font-weight:bold; }
+.wintak li p { margin:0; }
+.wintak table { font-size:9.5pt; margin:4pt 0 0; line-height:1.22; }
+.wintak th:first-child,.wintak td:first-child { width:28%; }
+.wintak td:first-child { font-weight:bold; }
+.wintak th,.wintak td { padding:6pt 5pt; }
+#overview>p { margin-bottom:19pt; }
+#overview .columns p { margin-bottom:20pt; }
+#overview .columns>div>:last-child { margin-bottom:0; }
+#overview table { margin-top:14pt; line-height:1.5; }
+#overview th,#overview td { background:#f6f8f3; border:0; color:#315a42; padding:9pt 10pt; width:50%; font-weight:normal; }
+#overview th { font-size:11pt; font-weight:bold; }
+#overview th:nth-child(2),#overview td:nth-child(2) { border-left:12pt solid white; }
+/* Keep the overview's blocks separated and retain breathing room after introductions. */
+.wintak>h1+p { margin-bottom:24pt; }
+#overview h1 { margin-bottom:22pt; }
+#overview>p { margin-bottom:30pt; }
+#overview h2 { margin-top:22pt; margin-bottom:20pt; }
+#overview .columns { margin-bottom:22pt; }
+#overview th,#overview td { padding-top:12pt; padding-bottom:12pt; }

@@ -2,7 +2,20 @@
 
 Editable product documentation, training material, and shared PDF publishing tools.
 
-Four ATAK publications are ready for conversion review: the User Guide (33 pages, including its installation/configuration appendix), Quick Reference (2 pages), Instructor Guide (27 pages), and Learner Workbook (20 pages). The manuals preserve Review Draft 18; the training companions preserve Draft 05 and working format 04.
+Eight publications are registered and buildable. The concept documents are standalone publications: the instructor reference provides technical background for answering questions, and the student briefing explains the foundations for a broad audience. They are separate from the operating course.
+
+| Publication | Current edition | Pages | Editable source |
+| --- | --- | --- | --- |
+| ATAK User Guide | Review Draft 18 | 33 | [User Guide](products/atak-edge-sync-v1/user-guide/) |
+| ATAK Quick Reference | Review Draft 18 | 2 | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) |
+| Edge Sync v1 Instructor Guide | Draft 08 | 34 | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) |
+| Edge Sync v1 Learner Workbook | Draft 08 | 26 | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) |
+| WinTAK Installation and Configuration | Draft 02 conversion | 10 | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) |
+| TAK Server Installation and Configuration | Draft 03 source; Draft 02 footer retained | 14 | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) |
+| Concepts and Architecture: Instructor Reference | Draft 04 | 14 | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) |
+| Concepts and Architecture: Student Briefing | Draft 03 | 11 | [Student briefing](systems/edge-sync-v1/student-briefing/) |
+
+The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK setup guide retains twelve screenshot placeholders. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
 ## Edit and build
 
@@ -16,10 +29,14 @@ npm run build -- atak-user-guide
 npm run build -- atak-quick-reference
 npm run build -- atak-instructor-guide
 npm run build -- atak-learner-workbook
+npm run build -- wintak-installation-configuration
+npm run build -- tak-server-installation-configuration
+npm run build -- edge-sync-v1-concepts-architecture
+npm run build -- edge-sync-v1-student-briefing
 npm run check
 ```
 
-To build every converted publication:
+To build every registered pilot publication:
 
 ```sh
 npm run build -- all
@@ -41,17 +58,21 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 - `products/atak-edge-sync-v1/quick-reference/`: Markdown, images, metadata, and the compact card layout.
 - `products/atak-edge-sync-v1/instructor-guide/`: training Markdown, metadata, and source evidence.
 - `products/atak-edge-sync-v1/learner-workbook/`: training Markdown, screenshots/diagrams, metadata, and source evidence.
+- `products/wintak-edge-sync-v1/installation-configuration/`: WinTAK setup Markdown, metadata, placeholder layout, and source evidence.
+- `products/tak-server-edge-sync-v1/installation-configuration/`: TAK Server setup Markdown, editable connection diagram, metadata, and source evidence.
+- `systems/edge-sync-v1/concepts-architecture/`: instructor-reference Markdown, source registers, editable diagrams and metadata.
+- `systems/edge-sync-v1/student-briefing/`: broad-audience briefing Markdown, editable diagrams, local layout and metadata.
 - `themes/`: shared manual and training visual styles.
 - `tools/`: shared build and verification tools.
 - `publications.json`: inventory of buildable and planned publications.
 - `reviews/`: conversion status, open issues, and acceptance checklist.
 - `originals/`: optional local reference copies, excluded from Git.
 
-Future TAK Server and WinTAK material belongs under its own product folder. Cross-product architecture and deployment guides can use `systems/<system-name>/<publication>/`. Add folders when real content exists.
+Additional WinTAK publications belong beside its installation guide. Cross-product architecture and deployment guides can use `systems/<system-name>/<publication>/`. Add folders when real content exists.
 
 ## Authoring conventions
 
-Edit `guide.md` for prose, headings, tables, and examples. Put screenshots and diagrams in that publication's `assets/` folder. Each `document.json` supplies title, edition, PDF name, and layout options. Manual formatting belongs in `themes/ditto.css`; the training companions use `themes/training.css`. Publication-specific formatting belongs beside that publication. Training margins and running headers are selected by its manifest. The two training companions have separate Markdown sources; verification checks that their 56 shared action numbers and titles match.
+Edit `guide.md` for prose, headings, tables, and examples. Put screenshots and diagrams in that publication's `assets/` folder. Each `document.json` supplies title, edition, PDF name, and layout options. Manual formatting belongs in `themes/ditto.css`; the training companions use `themes/training.css`. Publication-specific formatting belongs beside that publication. Training margins and running headers are selected by its manifest. The two training companions have separate Markdown sources; verification checks that their 56 shared action numbers and titles match. Appendix A covers optional WinTAK participation through a LAN and phone-side transports; Appendix B is a development template for a larger TAK Server appendix, not a completed delivery activity.
 
 These documents use Markdown with a small set of layout directives. See [AUTHORING.md](AUTHORING.md). This preserves the established design, but it requires occasional layout work when content grows. A Markdown editor with preview is useful; its generic preview will not show our custom panels and columns. Use the generated HTML/PDF to check the finished layout.
 
@@ -64,8 +85,14 @@ Use Git history for revision history; avoid draft numbers in editable source fil
 3. Review source changes alongside the PDFs. Record content and visual approval in `reviews/conversion-status.md`.
 4. Publish approved PDFs as release attachments or through an agreed distribution channel. Keep generated PDFs out of source commits.
 
-`npm run check -- --audit-import` checks the four publications against their frozen Word text baselines. This is a one-time migration check; later editorial changes may intentionally differ. Do not refresh those baselines to hide a conversion omission.
+`npm run check -- --audit-import` checks the six publications against their frozen Word text baselines. This is a one-time migration check; later editorial changes may intentionally differ. Do not refresh those baselines to hide a conversion omission.
 
 The accepted layout currently uses macOS Arial and Menlo fonts. Other systems need equivalent fonts and a visual review; the page-count guard will flag pagination changes. A future CI environment should pin the browser and fonts as well as the dependencies.
 
 Local builds are established first. Automated pull-request builds and release uploads are the next infrastructure step after pilot acceptance. No automatic publishing is configured yet.
+
+## Standalone concept publications
+
+The **Concepts and Architecture: Instructor Reference** provides deeper explanations, quick answers, architecture examples, security qualifications and source registers. The **Student Briefing** is an independent visual narrative about Ditto, synchronization, CRDTs, connections, encryption and TAK integration. Each has its own Markdown source, diagrams, document metadata and build command listed above.
+
+Both use the training appearance through `layout: training-reference`, without joining the operating course's paired action hierarchy. Their catalog entries use `origin: authored`; they have no frozen Word-conversion baseline. Normal build, link, overflow and freshness checks apply. Source judgments and review history are in [the concepts review record](reviews/edge-sync-v1-concepts.md). Content/security review, rehearsal and named human acceptance remain pending.

@@ -1,0 +1,343 @@
+[
+  {
+    "texts": [
+      "Overview",
+      "The Ditto TAK Server plugin connects a Ditto mesh to TAK Server. It runs as a server peer, exchanges supported\nDitto documents, and bridges them to standard TAK clients through TAK Server. Standard clients continue to use\ntheir normal TAK Server connection.",
+      "Use this guide to install an issued plugin JAR and Portable Ditto License (PDL), configure a single v1 mesh,\nconnect an ATAK Ditto peer, and verify data exchange in both directions. The main procedure uses an offline\nshared key identity and a static TCP connection.",
+      "How the connection works",
+      "The Ditto listener and the standard TAK Server connection are separate paths. A connection in the Ditto peer list\nconfirms peer connectivity; receiving a test item on the other client confirms the bridge works.",
+      "Contents",
+      "Install and configure",
+      "Before you begin",
+      "Install the plugin and PDL",
+      "Configure the v1 mesh",
+      "Groups and sync direction",
+      "Allow connections",
+      "Set logging and start the service",
+      "Connect verify and maintain",
+      "Check startup",
+      "Connect the ATAK peer",
+      "Verify data exchange",
+      "Update and recover",
+      "Troubleshooting and logs",
+      "Review and release checks"
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Planning and prerequisites",
+      "Before you begin",
+      "Start with a working TAK Server. Verify that a standard client can connect and exchange data before\ninstalling the Ditto plugin.",
+      "Prepare the server and installation files",
+      "Confirm the plugin service \nUse a TAK Server installation with its plugin service enabled. Reconfigure\nany resource limited installation that omits plugins.",
+      "Confirm compatible versions \nObtain the approved -all.jar and release compatibility information. The\nREADME lists Java 17 and TAK Server 5.X. Confirm the exact plugin, server and Java combination;\nthe newest upstream server may require a different Java version.",
+      "Obtain the issued identity \nObtain the issued PDL for the intended mesh. The ATAK peer needs a\ncompatible identity for the same mesh. License generation is a separate workflow.",
+      "Plan the bridge \nChoose the server address, TCP port, peer name, persistent data directory and TAK\ngroups. Arrange administrator access and a restart window.",
+      "Prepare two test clients \nUse one ATAK device with the v1 Ditto plugin and one standard TAK Server\nclient. Have a small approved test file and a test group available.",
+      "Key locations",
+      "Examples use a Linux installation rooted at /opt/tak and the tak service account. Adapt paths and\nservice management for your installation.",
+      "Item",
+      "Location",
+      "Plugin JAR",
+      "/opt/tak/lib/ditto-edge-sync-tak-server-<version>-all.jar",
+      "Plugin YAML",
+      "/opt/tak/conf/plugins/\ntak.server.plugins.DittoEdgeSyncTakServerPlugin.yaml",
+      "Issued PDL",
+      "/opt/tak/conf/plugins/ditto.pdl",
+      "Ditto data in this guide",
+      "/opt/tak/data/ditto1",
+      "TAK Server\nconfiguration",
+      "/opt/tak/CoreConfig.xml",
+      "Plugin log",
+      "/opt/tak/logs/takserver-plugins.log",
+      "Note \nKeep a protected copy of the existing JAR, YAML and PDL before an update. Plan persistent\nstorage for Ditto data and attachment downloads, especially in containers."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Plugin installation",
+      "Install the plugin and issued identity",
+      "Run these commands on the server host. Substitute the supplied JAR filename and issued PDL path.",
+      "Stop the service \nThese examples use the README\u2019s takserver unit. Confirm which unit launches\nplugins on your system. A full server restart interrupts connected clients.",
+      "Place the approved fat JAR \nDuring an update, first move the old Ditto JAR outside /opt/tak/lib to\nprotected backup storage. Keep one active plugin version.",
+      "Place the issued PDL \nKeep its contents unchanged and restrict access to the service account and\nauthorized administrators.",
+      "Create the YAML \nCombine pages 4 and 5 in one file using the exact filename below. Use spaces for\nindentation. Both pages configure the same dittoApps entry.",
+      "Protect and check access \nIn the same shell, set ownership and permissions. Verify the JAR is\nreadable by tak as well as the files checked below.",
+      "Expected result The JAR, PDL and YAML are in place. Complete configuration and environment\nsettings before starting the service."
+    ],
+    "codes": [
+      "sudo systemctl stop takserver\nsudo install -d -o tak -g tak -m 0750 /opt/tak/conf/plugins\nsudo install -d -o tak -g tak -m 0750 /opt/tak/data/ditto1",
+      "sudo install -o tak -g tak -m 0640 \\\n  \"./ditto-edge-sync-tak-server-<version>-all.jar\" /opt/tak/lib/",
+      "sudo install -o tak -g tak -m 0600 \\\n  /path/to/issued/ditto.pdl /opt/tak/conf/plugins/ditto.pdl",
+      "PLUGIN_CONF=/opt/tak/conf/plugins/\\\ntak.server.plugins.DittoEdgeSyncTakServerPlugin.yaml\nsudoedit \"$PLUGIN_CONF\"",
+      "sudo chown tak:tak \"$PLUGIN_CONF\"\nsudo chmod 0640 \"$PLUGIN_CONF\"\nsudo -u tak test -r \"$PLUGIN_CONF\"\nsudo -u tak test -r /opt/tak/conf/plugins/ditto.pdl\nsudo -u tak test -w /opt/tak/data/ditto1"
+    ]
+  },
+  {
+    "texts": [
+      "Mesh configuration",
+      "Configure the v1 mesh",
+      "The following example starts one offline shared key mesh and enables a static TCP listener. Use it with the\nsynchronization settings on page 5 in the same YAML file.",
+      "Identity and transport",
+      "Choose the identity for the deployment",
+      "Declare exactly one identity block in each dittoApps entry. The example uses\ndittoOfflineSharedKeyIdentity for an offline mesh. It does not require a Ditto cloud connection. Do not\ncopy the repository\u2019s multiple identity examples into a single entry.",
+      "Use dittoOnlinePlaygroundIdentity or dittoOnlineAuthIdentity only with the matching issued PDL and\napproved deployment. Online Auth requires PDL client credentials and reachability to the identity\nprovider and Ditto endpoints.",
+      "Note \nCurrent source also supports Shared Key with OIDC and multiple derived meshes. That\ndeployment needs separate group and port planning; it is outside this single mesh procedure.",
+      "Choose stable local storage",
+      "Keep dir unique for each configured Ditto instance. Preserve this directory across restarts and container\nreplacement. A path change can start a different local store; it is not a cleanup or license renewal\nprocedure.",
+      "autoFetchAttachments is enabled so a hub can download file content and relay it to other peers. A\ndocument reference alone does not make the file available for forwarding. Allow for attachment storage\ngrowth."
+    ],
+    "codes": [
+      "dittoApps:\n  - dir: /opt/tak/data/ditto1\n    deviceName: TAK-Server-1\n    dittoLogLevel: INFO\n    autoFetchAttachments: true\n    dittoOfflineSharedKeyIdentity:\n      pdlFilePath: /opt/tak/conf/plugins/ditto.pdl\n    dittoTransport:\n      enableAll: false\n      enableBle: false\n      enablePtPWifi: false\n      enableLan: false\n      enableMdns: false\n      enableMulticastDiscovery: false\n      enableTcpListener: true\n      listenTcpAddress: 0.0.0.0\n      listenTcpPort: 4000"
+    ]
+  },
+  {
+    "texts": [
+      "Mesh configuration",
+      "Configure the v1 mesh continued",
+      "Append these settings beneath dittoTransport, at the same indentation level as dittoTransport. Replace\nDITTO_TEST in every section with the exact approved TAK Server group name.",
+      "Keep the configuration on v1",
+      "The v1 bridge uses the five per-type sections above. There is no separate v1 selector. CoT Event Sync\nand Mission Sync are v2 features; keep both disabled. The repository example\u2019s top level takServer\nREST credentials are not needed for this v1 path.",
+      "Data Package wrapping is enabled for this interoperability example; its source default is false. Check the\napproved file types. Keep web administration read only."
+    ],
+    "codes": [
+      "    trackSync:\n      syncServerTracksToDitto: true\n      syncDittoTracksToServer: true\n      syncDaysAgo: 1\n      groups: [DITTO_TEST]\n      allowUngroupedMessages: false\n    mapItemSync:\n      syncServerMapItemsToDitto: true\n      syncDittoMapItemsToServer: true\n      syncDaysAgo: 3\n      groups: [DITTO_TEST]\n      allowUngroupedMessages: false\n    chatSync:\n      syncServerChatToDitto: true\n      syncDittoChatToServer: true\n      syncDaysAgo: 3\n      groups: [DITTO_TEST]\n      allowUngroupedMessages: false\n    alertSync:\n      syncServerAlertToDitto: true\n      syncDittoAlertToServer: true\n      syncDaysAgo: 1\n      groups: [DITTO_TEST]\n      allowUngroupedMessages: false\n    fileSync:\n      syncServerFileToDitto: true\n      syncDittoFileToServer: true\n      wrapUploadsInDataPackage: true\n      syncDaysAgo: 10\n      groups: [DITTO_TEST]\n      allowUngroupedMessages: false\n    cotEventSync:\n      enableCotEventSync: false\n    missionSync:\n      enableMissionSync: false\nendpointRoleAdminGated: false"
+    ]
+  },
+  {
+    "texts": [
+      "Group routing and synchronization",
+      "Choose groups and sync direction",
+      "Set direction, TAK groups and startup history for each data type. Review the bridge before connecting an\noperational mesh.",
+      "Set the direction for each data type",
+      "Direction",
+      "Server to Ditto",
+      "Ditto to Server",
+      "Both directions",
+      "true",
+      "true",
+      "Server to Ditto only",
+      "true",
+      "false",
+      "Ditto to Server only",
+      "false",
+      "true",
+      "Mesh subscription only",
+      "false",
+      "false",
+      "For tracks, use syncServerTracksToDitto and syncDittoTracksToServer. Set the flags explicitly; source\ndefaults are false.",
+      "Map TAK Server groups deliberately",
+      "Match TAK group names \nCreate or select DITTO_TEST through normal TAK administration. Give\nthe standard test client the required send and receive permissions.",
+      "Apply each mapping \ngroups labels Ditto data sent into TAK Server. A nonempty list also filters server\ndata entering Ditto to matching TAK groups.",
+      "Check ungrouped messages \nWith named groups and allowUngroupedMessages: false, ungrouped\nserver messages and file uploads are skipped. Diagnose missing group metadata before relaxing this\nsetting.",
+      "Note Empty groups remove the server to Ditto filter; the README describes a __ANON__ fallback in the\nother direction. Use named groups and test visibility. TAK group mappings do not isolate users within the\nDitto mesh.",
+      "Choose the startup history window",
+      "syncDaysAgo sets the cutoff at midnight UTC that many days before startup: 1 day for tracks and alerts,\n3 for map items and chat, 10 for files in this example. It does not set retention.",
+      "Test with new content and correct clocks. Expired or removed items may remain unavailable."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Network access",
+      "Allow connections",
+      "For the static TCP example, ATAK initiates a connection to the plugin listener. Allow that path through the\nhost firewall and any intervening network controls.",
+      "Confirm the required network paths",
+      "Path",
+      "Purpose",
+      "Configuration",
+      "ATAK Ditto peer\n\u2192 server\nTCP 4000 in this\nexample",
+      "Ditto document and attachment sync",
+      "Match listenTcpPort. Use the externally\nreachable host and mapped port.",
+      "Standard TAK\nclient \u2192 TAK\nServer",
+      "Normal TAK client connection",
+      "Keep the server\u2019s established client\nconnector, certificates and access rules.",
+      "Administrator \u2192\nTAK Server\nHTTPS",
+      "Plugin listing and status page",
+      "Use the configured web connector; README\nexamples use port 8443.",
+      "LAN discovery\nwhen selected",
+      "Optional automatic discovery",
+      "Requires compatible LAN settings and\nmulticast reachability; mDNS uses UDP 5353.\nDisabled in the baseline.",
+      "If the host uses firewalld, the following opens the example listener. Apply the rule to the approved zone\nand restrict sources using your site\u2019s network policy.",
+      "For Docker, publish or route the Ditto listener through the container network as well as the host firewall.\nMatch the host port used by ATAK to the container listener. Host firewall changes alone do not publish a\ncontainer port."
+    ],
+    "codes": [
+      "sudo firewall-cmd --permanent --add-port=4000/tcp\nsudo firewall-cmd --reload"
+    ]
+  },
+  {
+    "texts": [
+      "Service environment and startup",
+      "Set logging and start the service",
+      "Set the environment of the plugin JVM, then start the service and check its status.",
+      "Set the Ditto logging environment",
+      "Set the following variable in the environment of the process that launches the plugin JVM. It prevents\nalways-on Ditto debug files from accumulating regardless of dittoLogLevel.",
+      "For the README\u2019s systemd layout, run sudo systemctl edit takserver and add the following override. If a\nseparate unit launches plugins, apply it to that unit instead.",
+      "For containers, add the same environment variable to the deployment definition and recreate the\ncontainer using your normal process. Persist the JAR, configuration, PDL and Ditto data as required by\nthat deployment.",
+      "Start the service",
+      "Expected result The service starts. Continue with the plugin log and listener checks; a running\nTAK Server service alone does not confirm Ditto is ready."
+    ],
+    "codes": [
+      "DITTO_DISABLE_ALWAYS_DEBUG_ON_DISK_LOGS=1",
+      "[Service]\nEnvironment=\"DITTO_DISABLE_ALWAYS_DEBUG_ON_DISK_LOGS=1\"",
+      "sudo systemctl daemon-reload\nsudo systemctl restart takserver\nsudo systemctl status takserver --no-pager"
+    ]
+  },
+  {
+    "texts": [
+      "Startup checks",
+      "Check startup",
+      "Check plugin startup, Ditto initialization and the TCP listener before configuring the ATAK peer.",
+      "Read the log and check the listener",
+      "Read the startup log \nInspect the interval after restart. Confirm the intended Ditto app starts without\nidentity, configuration or storage errors.",
+      "The README shows these startup indicators. Exact wording varies by release.",
+      "Check the listener \nConfirm the address and port. In a container, check inside its network namespace\nand verify the external port mapping separately.",
+      "Check the plugin pages",
+      "Check the plugin listing \nSign in with an authorized browser identity. Confirm\nDittoEdgeSyncTakServerPlugin is present and inspect its status.",
+      "Review the read only page \nCheck configured apps, live status, masked PDL information and parsed\nYAML. Adjust the HTTPS port for your server.",
+      "Enter the wrapped address as one continuous URL. Verify identity, data directory, listener and v1\nsettings.",
+      "Administrative controls",
+      "Keep endpointRoleAdminGated: false. The page remains read only and secrets stay masked.",
+      "Writable administration requires ROLE_ADMIN rules on both submit endpoints and verified rejection of\nnon-admins before endpointRoleAdminGated is set to true. The flag asserts that access control exists; it\ndoes not create it. Follow the README\u2019s complete optional procedure.",
+      "Expected result Plugin listed, Ditto started and listener reachable, with no unresolved\ninitialization errors."
+    ],
+    "codes": [
+      "sudo tail -n 150 /opt/tak/logs/takserver-plugins.log",
+      "Creating Ditto TcpListener on port 4000\nStarting Ditto sync...\nDitto sync started successfully.",
+      "sudo ss -ltnp 'sport = :4000'",
+      "https://<server>:8443/Marti/plugins/index.html",
+      "https://<server>:8443/Marti/api/plugins/\ntak.server.plugins.DittoEdgeSyncTakServerPlugin/submit"
+    ]
+  },
+  {
+    "texts": [
+      "ATAK peer connection",
+      "Connect the ATAK Ditto peer",
+      "Use an ATAK device with the v1 Ditto plugin installed and an issued identity for the same mesh as the\nserver. Complete its normal license and permission prompts first.",
+      "Configure the static connection",
+      "Open transport settings \nOpen Ditto \u2192 Settings \u2192 Transports. The ATAK settings route can also\nappear under Tool Preferences \u2192 Specific Tool Preferences \u2192 Ditto Edge Sync Preferences.",
+      "Enable TCP Client \nSet TCP Client on. In TCP IP Address, enter the server hostname or IP address\nreachable from the Android device. Enter the matching listener port in TCP IP Port, for example\n4000.",
+      "Select mesh formation behavior \nUse candidate for an available peer that mesh formation may select.\nUse force when the ATAK deployment requires this server connection. Verify the intended behavior\nwith the selected ATAK build.",
+      "Check the connection \nReturn to the Ditto dashboard and open Presence Viewer. Confirm a\nconnection to the intended server peer. Use deviceName, such as TAK-Server-1, to distinguish the\nserver from nearby peers.",
+      "Use a controlled verification topology",
+      "For this test, connect the ATAK Ditto peer through Ditto only. Disable its ordinary TAK Server streaming\nconnection if it provides an alternate path. Keep the standard client connected normally to TAK Server.",
+      "Prevent alternate server or mesh routes during the initial check, or record any links that must remain\nactive.",
+      "Prepare content sharing on ATAK",
+      "Enable the ATAK Ditto sharing settings needed for the test. Auto Sync publishes eligible local updates;\nAdd Content or an item\u2019s Send workflow can share a chosen item manually. For supported\nconversations outside Ditto group chat, enable Sync All Chat on the participating ATAK Ditto device.",
+      "Use normal TAK Server workflows on the standard client and the group selected on page 6. Give both\nclients distinct callsigns and fresh position updates.",
+      "Note \nTCP port 4000 is the Ditto listener in this example. It is not the address or port for ATAK\u2019s normal\nTAK Server streaming connection. Use the container\u2019s published host port when it differs from the\ninternal listener.",
+      "Expected result Presence Viewer reports the server peer and the standard client stays\nconnected to TAK Server. Verify content delivery next; peer status alone does not prove it."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Data exchange checks",
+      "Verify data exchange",
+      "Have a second person perform this check from the guide. Use newly created, clearly named test items.\nRecord the server, plugin, ATAK and Ditto plugin versions, identity type, group, network path and results.",
+      "Run the exchange check",
+      "Test Ditto to TAK Server \nOn the ATAK Ditto peer, create a marker named DITTO-TO-TAK-01 and\nshare it through Ditto. Confirm the standard client receives it through TAK Server in the intended\ngroup. Compare the name and position.",
+      "Test TAK Server to Ditto \nOn the standard client, create a marker named TAK-TO-DITTO-01 and\nsend or broadcast it through TAK Server. Confirm it appears on the ATAK Ditto peer. Move or\nrename it and verify the update.",
+      "Check the selected data types \nUse the table below to verify the additional enabled bridge functions.\nObserve both the sending and receiving client; a log line alone does not establish success.",
+      "Data type",
+      "Check",
+      "Expected result",
+      "Tracks",
+      "Publish fresh position updates from each\nclient.",
+      "The opposite client receives the expected\ncallsign and position.",
+      "Chat",
+      "Send a test message in each direction\nusing a supported conversation.",
+      "The intended recipient receives it. Test\nprivate chat separately if required.",
+      "Alerts",
+      "Use a coordinated test alert in an isolated\ntest environment.",
+      "The opposite client receives the alert. Clear it\nand verify the intended behavior.",
+      "Files from TAK",
+      "Upload a small Data Package to TAK\nServer from the standard client.",
+      "It appears as an attachment on Ditto and its\ncontents can be downloaded and opened.",
+      "Files from Ditto",
+      "Share a small approved attachment\nthrough Ditto.",
+      "The server stores the bridged file or package;\nthe standard client can manually download\nand open it.",
+      "Files bridged from Ditto are not currently automatically pushed to standard TAK Server clients. A\nthumbnail, filename or document entry does not confirm that the file bytes are available. Open the\nreceived file to finish the check.",
+      "Verify access and direction \nConfirm a client outside the mapped group does not receive group\nrestricted test data. If using a one way bridge, verify that the disabled direction remains blocked.\nCheck ungrouped server messages against the chosen policy.",
+      "Check reconnection \nInterrupt the ATAK Ditto connection briefly, make a new eligible change, restore\nthe path and verify synchronization. Watch for duplicate items, repeated alerts or continuous\nmessage loops.",
+      "Pass condition A second person connects the ATAK peer and verifies data exchange with the\nstandard client, using the configured groups and directions."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Updates and recovery",
+      "Update and recover",
+      "Use a maintenance window for plugin replacement and changes that require service restart. Keep the\nprevious working files until the new installation has passed the data exchange checks.",
+      "Update the plugin",
+      "Record the working state \nRecord server, plugin and Java versions, identity type, PDL path, groups,\nlistener and data directory. Save the working YAML and deployment definition.",
+      "Back up before replacement \nStop the plugin JVM before backing up its data directory. Protect the old\nJAR, YAML, PDL and consistent data backup outside the active library directory.",
+      "Install the replacement \nReplace the JAR using page 3 and apply release required configuration\nchanges. Preserve the PDL and data path unless the release instructions require a change.",
+      "Restart and verify \nRestart the service, check startup, reconnect the ATAK peer and repeat the two\ndirection marker test. Test files as well when file handling or the Ditto SDK changed.",
+      "Replace an issued PDL",
+      "Obtain a replacement PDL through the approved licensing process. Verify its mesh and identity type.\nStop the plugin service, protect the old PDL, install the replacement with the required permissions,\nrestart and verify peer connectivity.",
+      "Restart after PDL replacement. Treat an App ID or mesh change as a planned identity migration and\nverify the intended content with the deployment owner.",
+      "Recover a failed update",
+      "Stop and preserve evidence \nSave the relevant startup log and error details. Stop the service before\nchanging plugin files.",
+      "Restore a compatible set \nRestore the previous JAR and configuration. Restore the previous PDL\nwhen identity replacement caused the failure. Follow release guidance for store compatibility; an\nolder plugin may not be able to read a store opened by a newer SDK.",
+      "Verify recovery \nStart the service and repeat the startup and data exchange checks. If data\nrestoration is required, use the consistent backup and the approved recovery procedure.",
+      "Note \nDo not delete the Ditto data directory as a routine troubleshooting step. It contains local replicated\ndata and attachment content. A history window change does not remove stored data or establish a\nretention policy."
+    ],
+    "codes": []
+  },
+  {
+    "texts": [
+      "Troubleshooting",
+      "Troubleshoot and collect logs",
+      "Check the problem at the layer where it occurs: service startup, Ditto initialization, peer connection, then\ncontent routing.",
+      "Find the failing layer",
+      "Symptom",
+      "Check first",
+      "Plugin absent from the\nlist",
+      "Confirm the plugin service is enabled, the fat -all.jar is in /opt/tak/lib, and only one\nintended version is installed. Read the plugin startup log.",
+      "Plugin or Ditto fails to\nstart",
+      "Check the exact YAML filename, indentation, identity selection, PDL path and service\naccount access. Confirm the data directory is writable.",
+      "TCP listener missing",
+      "Check enableTcpListener, listenTcpAddress and port conflicts. In a container, inspect\nthe listener inside the container and the published host port.",
+      "Peer cannot connect",
+      "Confirm same mesh identity, reachable host and port, client TCP setting, firewall,\nrouting and container mapping. A TCP probe tests reachability, not Ditto\nauthentication.",
+      "Peer connected but no\nmarkers",
+      "Check direction flags on both sides, named TAK groups, ungrouped message filtering,\nfresh test content and startup history window. Verify the v1 path is enabled.",
+      "Files listed but\nunavailable",
+      "Confirm autoFetchAttachments, free disk space and download completion. Download\nthe bridged file manually on the standard client. Check file group metadata.",
+      "Disk usage grows\nquickly",
+      "Confirm the logging environment variable reaches the plugin JVM. Check attachment\nstorage and the local data directory before applying any approved retention action.",
+      "Collect a focused support record",
+      "Record when the failure occurred, exact versions, deployment type, relevant group and port settings, the\ntwo test clients, expected result and observed result. Capture the startup interval plus the failed\nexchange from takserver-plugins.log. Use the normal deployment tooling for container logs and service\nstatus.",
+      "Review logs and configuration before sharing them. Remove tokens, shared keys, client secrets,\npasswords and operational content. Send only the relevant, sanitized material through an approved\nsupport channel; do not include a complete PDL in routine troubleshooting correspondence.",
+      "Ditto plugin support: tak@ditto.live, as listed in the plugin README. For base TAK Server installation,\nconnectors, certificates or server administration, use TAK Server documentation and your server support\nprocess."
+    ],
+    "codes": [
+      "sudo tail -n 200 /opt/tak/logs/takserver-plugins.log\nsudo journalctl -u takserver --since \"30 minutes ago\" --no-pager"
+    ]
+  },
+  {
+    "texts": [
+      "Review and release",
+      "Review and release checks",
+      "Complete these checks before customer release. Record tester, date and exact release versions with the\nresults.",
+      "Validate the installation path",
+      "Confirm the supplied JAR, download location, supported TAK Server and Java versions, and plugin\nservice unit. Test permissions, restart behavior and the logging environment on the target deployment.",
+      "Validate the v1 workflow",
+      "Test pages 4 and 5 on the approved release: v1 startup, identity, listener, group routing, ungrouped\nmessages and files, and Data Package wrapping.",
+      "Have a second person complete startup, ATAK connection and exchange checks without assistance.\nRecord markers, PLI, chat, alerts, files and reconnection. Add screenshots from the validated build\nwhere useful.",
+      "Validate maintenance and administration",
+      "Test PDL replacement and rollback, including store compatibility. Define attachment retention and\nbackup procedures. If writable administration is added, verify administrator access and non-admin\nrejection first.",
+      "Source baseline",
+      "Baseline: plugin main at 31358ac15fd1fbf1396d8aa1266e774b27e90d48, inspected 17 November 2026.\nThe source includes v2 features; this guide configures v1. Source review does not establish a live\nacceptance pass.",
+      "Primary source: the plugin README sections on requirements, file locations, configuration,\nadministration, troubleshooting and ATAK connections.",
+      "Cross checks: the shipped YAML, configuration classes, DittoManager, collection managers and file\nupload handling.",
+      "Supporting references: transport-configuration.md and ATP1-Ditto-TAK-Server-v1-Schema.md under\ndocs. Prefer current README and implementation details when older examples differ.",
+      "Scope: FDE-421. License generation tooling and v2 Mission API deployment remain outside this\nprocedure.",
+      "Repository: https://git.tak.gov/ditto/ditto-edge-sync-tak-server"
+    ],
+    "codes": []
+  }
+]

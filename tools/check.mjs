@@ -32,7 +32,7 @@ for(const publication of catalog.filter(p=>p.status==='pilot')){
   for(const m of source.matchAll(/\]\(#([^)]+)\)/g))assert(ids.includes(m[1]),'Broken link '+m[1]);
   for(const m of source.matchAll(/\[\[page:([^\]]+)\]\]/g))assert(pageMap.contents[m[1]],'Unresolved page reference');
   // Optional migration audit: baseline is intentionally frozen. Normal edits need only build + check.
-  if(process.argv.includes('--audit-import')){
+  if(process.argv.includes('--audit-import') && publication.origin!=='authored'){
     const baseline=await read(path.join(root,'source-content.json'));
     const rendered=await read(path.join(output,'text-content.json'));
     assert.equal(baseline.length,rendered.length);

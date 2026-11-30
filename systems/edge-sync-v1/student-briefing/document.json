@@ -1,0 +1,19 @@
+{
+  "title": "Ditto Edge Sync v1 - Concepts and architecture: Student briefing",
+  "product": "Ditto Edge Sync v1",
+  "source": "guide.md",
+  "output": "Ditto_Edge_Sync_v1_Student_Briefing.pdf",
+  "label": "CONCEPTS AND ARCHITECTURE",
+  "edition": "DRAFT 03  \u2022  30 NOV 2026",
+  "theme": "training.css",
+  "layout": "training-reference",
+  "audience": "STUDENT BRIEFING",
+  "expectedPages": 11,
+  "pageMargins": {
+    "top": "0.65in",
+    "bottom": "0.65in",
+    "left": "0.75in",
+    "right": "0.75in"
+  },
+  "stylesheet": "layout.css"
+}
