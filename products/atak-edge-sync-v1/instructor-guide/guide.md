@@ -41,7 +41,7 @@ Use about four hours as the initial planning allowance for the core course, incl
 
 ### Pair the documents
 
-The workbook gives the actions. This guide gives preparation, delivery cues, receiver evidence, reset and debrief. For an FDE-delivered class, arrive with the tested kit and completed preparation record, rather than asking learners to invent profiles or scenario content.
+The workbook gives learner actions; this guide supplies teaching cues and scenario setup/reset. Use [[publication:edge-sync-v1-instructor-lab-preparation#lab-overview|Instructor Lab Preparation]] to stage equipment, offline artifacts and readiness checks. Keep effective settings and rehearsal evidence in this guide’s preparation record.
 
 <!-- page: what-ditto-edge-sync-adds | training -->
 

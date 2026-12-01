@@ -69,6 +69,15 @@
     "order": 4
   },
   {
+    "id": "edge-sync-v1-instructor-lab-preparation",
+    "path": "systems/edge-sync-v1/instructor-lab-preparation",
+    "type": "instructor-preparation",
+    "status": "pilot",
+    "origin": "authored",
+    "group": "02-training-material",
+    "order": 5
+  },
+  {
     "id": "edge-sync-v1-one-pager",
     "path": "systems/edge-sync-v1/one-pager",
     "type": "one-pager",

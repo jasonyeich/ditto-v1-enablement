@@ -1,0 +1,4 @@
+/* Printable checklist boxes with hanging text, without a second bullet. */
+ul:has(> li > input[type="checkbox"]) { list-style:none; margin:6pt 0 10pt; padding:0; }
+li:has(> input[type="checkbox"]) { position:relative; padding-left:16pt; margin-bottom:5pt; }
+li > input[type="checkbox"] { appearance:none; position:absolute; left:0; top:2pt; width:8pt; height:8pt; margin:0; border:.7pt solid #333; border-radius:0; background:white; opacity:1; }

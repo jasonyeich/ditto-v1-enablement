@@ -4,7 +4,7 @@ Editable product documentation, training material, and shared PDF publishing too
 
 ## Document inventory
 
-Eleven document outputs are included: nine generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
+Twelve document outputs are included: ten generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
 
 ### User guides
 
@@ -22,7 +22,8 @@ Eleven document outputs are included: nine generated publications and two comple
 | Concepts and Architecture: Student Briefing | Draft 03 | 11 pages | [Student briefing](systems/edge-sync-v1/student-briefing/) | Generate PDF |
 | Edge Sync v1 Learner Workbook | Draft 08 | 26 pages | [Learner Workbook](products/atak-edge-sync-v1/learner-workbook/) | Generate PDF |
 | Concepts and Architecture: Instructor Reference | Draft 04 | 14 pages | [Instructor reference](systems/edge-sync-v1/concepts-architecture/) | Generate PDF |
-| Edge Sync v1 Instructor Guide | Draft 08 | 34 pages | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) | Generate PDF |
+| Edge Sync v1 Instructor Guide | Draft 09 | 34 pages | [Instructor Guide](products/atak-edge-sync-v1/instructor-guide/) | Generate PDF |
+| Instructor Lab Preparation | Draft 01 | 6 pages | [Equipment, kit and readiness checklist](systems/edge-sync-v1/instructor-lab-preparation/) | Generate PDF |
 
 ### Overviews and briefings
 
@@ -36,11 +37,11 @@ The one-pager and leadership briefing retain their supplied content and appearan
 
 ATAK and WinTAK each publish one **User Guide with Appendix A: Installation and Configuration**. There are no standalone installation guides or alternate combined editions for these products. ATAK retains its two opening pages. WinTAK uses the original TAK cover artwork from the supplied manual, with the current guide title and review edition. WinTAK body and appendix remain separate editable sources assembled into the single User Guide PDF. The TAK Server Installation and Configuration Guide remains a standalone administration procedure.
 
-The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guide uses selected screenshots without required capture slots. Everyday tasks and logs belong to the main body; WPK/PDL setup, connection profiles and settings belong to Appendix A. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
+The training companions retain the 56 paired ATAK actions and working format 04. Instructor Lab Preparation covers equipment, offline kit and readiness; the Instructor Guide owns activity setup/reset and the effective baseline record. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guide uses selected screenshots without required capture slots. Everyday tasks and logs belong to the main body; WPK/PDL setup, connection profiles and settings belong to Appendix A. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
 ## Edit and build
 
-Install Node.js 22 or later. From this folder, generate all nine editable publications and copy the two supplied artifacts:
+Install Node.js 22 or later. From this folder, generate all ten editable publications and copy the two supplied artifacts:
 
 ```sh
 npm ci
@@ -66,6 +67,7 @@ dist/
     02-atak-learner-workbook/
     03-edge-sync-v1-concepts-architecture/
     04-atak-instructor-guide/
+    05-edge-sync-v1-instructor-lab-preparation/
   03-overviews-and-briefings/
     01-edge-sync-v1-one-pager/
     02-edge-sync-v1-capability-briefing/
@@ -96,6 +98,7 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 - `systems/edge-sync-v1/concepts-architecture/`: instructor-reference Markdown, source registers, editable diagrams and metadata.
 - `systems/edge-sync-v1/student-briefing/`: broad-audience briefing Markdown, editable diagrams, local layout and metadata.
 - `systems/edge-sync-v1/capability-briefing/`: capability deck Markdown, presenter notes, artwork, local layout and metadata.
+- `systems/edge-sync-v1/instructor-lab-preparation/`: instructor equipment, offline kit and readiness checklist; includes the Notion source snapshot and reconciliation review.
 - `systems/edge-sync-v1/one-pager/`: supplied finished PDF and provenance metadata.
 - `systems/edge-sync-v1/leadership-briefing/`: supplied finished PowerPoint and provenance metadata.
 - `themes/`: shared manual and training visual styles.

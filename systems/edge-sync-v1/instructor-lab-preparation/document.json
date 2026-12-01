@@ -1,0 +1,14 @@
+{
+  "title": "Ditto Edge Sync v1 instructor lab preparation",
+  "product": "Ditto Edge Sync v1 training",
+  "source": "guide.md",
+  "output": "Ditto_Edge_Sync_v1_Instructor_Lab_Preparation.pdf",
+  "label": "INSTRUCTOR LAB PREPARATION",
+  "edition": "DRAFT 01 / 1 DEC 2026",
+  "theme": "training.css",
+  "layout": "training-reference",
+  "stylesheet": "layout.css",
+  "audience": "INSTRUCTOR PREPARATION",
+  "expectedPages": 6,
+  "pageMargins": { "top": "0.65in", "bottom": "0.65in", "left": "0.75in", "right": "0.75in" }
+}

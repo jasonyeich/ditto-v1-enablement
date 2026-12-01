@@ -4,13 +4,14 @@
 | --- | --- | --- | --- | --- |
 | ATAK User Guide with Appendix A | Review Draft 18 | Editable body and appendix; original two opening PDF pages retained | 33 pages | Pending |
 | ATAK Quick Reference | Review Draft 18 | Editable Markdown with source screenshots and SVG callouts | 2 pages | Pending |
-| ATAK Instructor Guide | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 34 pages | Pending |
+| ATAK Instructor Guide | Draft 05 conversion; Draft 09 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 34 pages | Pending |
 | ATAK Learner Workbook | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 26 pages | Pending |
 | WinTAK User Guide with Appendix A | Review Draft 05; setup source Draft 08 | TAK cover, everyday operation and installation appendix; assembled from two canonical sources | 21 pages | Pending |
 | TAK Server Installation and Configuration | Review Draft 03 editorial revision | Editable Markdown, connection diagram and YAML example; internal release checks kept separately | 13 pages | Pending |
 | Concepts and Architecture: Instructor Reference | Newly authored Draft 04 | Standalone instructor background, quick answers, architecture diagrams and source register | 14 pages | Pending |
 | Concepts and Architecture: Student Briefing | Newly authored Draft 03 | Standalone visual narrative with concrete data/file/connection explanations | 11 pages | Pending |
 | Ditto Edge Sync for TAK: v1 Capability Briefing | Authored Draft 03, adapted from standalone Draft 02 | Widescreen Markdown deck; presenter notes; persistent-peer example closes | 11 slides | Pending |
+| Instructor Lab Preparation | Notion working draft adapted as Draft 01 | Standalone instructor checklist; frozen source and review decisions retained | 6 pages | Pending |
 
 ## Open review items
 
@@ -48,3 +49,5 @@ Capability briefing provenance, editorial direction and unresolved release check
 ## Combined-only client guide decision — 30 November 2026
 
 Jason chose one User Guide with Installation and Configuration in Appendix A for both ATAK and WinTAK. The standalone ATAK setup edition and the separate WinTAK setup/alternate combined outputs are retired. Their source history remains in Git. WinTAK’s setup source remains an internal component of its User Guide. Earlier edition/assembly notes above and in individual review records are historical where they describe three WinTAK outputs. Open content findings, live walkthroughs and acceptance remain pending.
+
+Instructor Lab Preparation source reconciliation and unresolved scope/readiness findings are recorded in [its review file](../systems/edge-sync-v1/instructor-lab-preparation/review.md). The three-scenario minimum in FDE-427 still needs reconciliation with the current ATAK core and optional/template appendices; document builds do not close FDE-428.
