@@ -132,3 +132,24 @@ test('standalone appendix reuses canonical text and assets without inheriting fr
   await json('combined/document.json',{extract:{publication:'setup',fromTopic:'missing'}});
   await assert.rejects(readPublication(repo,'combined'),/Unknown extract topic/);
 });
+
+test('a covered User Guide includes an internal setup component and tracks cover changes',async t=>{
+  const {repo,put,json}=await fixture(t);
+  const entries=[{id:'user',path:'user',status:'pilot',group:'01-user-guides',order:1},{id:'setup',path:'setup',status:'component'}];
+  await json('publications.json',entries);
+  await put('user/assets/tak-cover.png','original TAK artwork');
+  await json('user/document.json',{source:'guide.md',stylesheet:'layout.css',frontMatterPages:1,cover:{artwork:'assets/tak-cover.png'},appendices:[{publication:'setup',prefix:'setup-',heading:'Appendix A Setup'}]});
+  const combined=await readPublication(repo,'user');
+  assert.match(combined.source,/<!-- page: setup-overview/);
+  assert.match(combined.source,/\[Setup instructions\]\(#setup-overview\)/);
+  assert.equal(combined.config.frontMatterPages,1);
+  assert.equal(combined.assets.get('assets/tak-cover.png'),path.join(repo,'user/assets/tak-cover.png'));
+  assert.equal(combined.config.appendixStart,'setup-overview');
+  assert.deepEqual(orderedPublications(entries).filter(p=>p.status!=='component').map(p=>p.id),['user']);
+  assert.throws(()=>outputDirectory(repo,entries[1]),/components do not have output/);
+  const before=await fingerprint(repo,combined.root,combined.config);
+  await put('user/assets/tak-cover.png','updated TAK artwork');
+  assert.notEqual(before,await fingerprint(repo,combined.root,combined.config));
+  await json('user/document.json',{source:'guide.md',cover:{artwork:'../outside.png'}});
+  await assert.rejects(readPublication(repo,'user'),/Cover artwork outside/);
+});

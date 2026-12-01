@@ -92,11 +92,11 @@ The two training documents retain the Draft 05 action hierarchy and rehearsal qu
 
 ## Screenshot slots and reserved panel space
 
-The WinTAK installation guide keeps the source's twelve capture slots as editable Markdown, using `:::placeholder 175` around the slot label, ID, and capture description. The number sets its minimum height in points. The local publication style supplies the border, white fill, and centered text. Keep the ID and capture description until a verified screenshot replaces the slot; the capture plan identifies the evidence required.
+Use screenshots where they clarify a procedure. WinTAK uses selected screenshots; the earlier twelve-slot capture plan is historical. If a future draft needs an explicit capture placeholder, `:::placeholder 175` reserves its minimum height in points. Do not add capture slots merely to make every procedure look alike.
 
 A panel can reserve room with `:::panel 272`, where the number is its minimum height in points. Content can grow; the builder will flag overflow or changed pagination. This retains the draft's room for future screenshots without flattening a page into an image. Ordinary `:::panel` blocks keep their existing behavior.
 
-The optional `footerNote` field in `document.json` supplies publication-specific footer context. WinTAK uses its original companion-guide note. Publications without this field retain their existing footer links.
+The optional `footerNote` field in `document.json` supplies publication-specific footer context. WinTAK identifies its User Guide and Appendix A. Publications without this field retain their existing footer links.
 
 ## YAML examples across pages
 
@@ -114,36 +114,17 @@ Candidate network diagrams are not release-test evidence. Keep transport concurr
 
 Use `layout: training-reference` with the training theme for a concept/reference publication that shares the training appearance but has no paired action hierarchy. The existing `training` layout and 56-action companion check remain unchanged. New authored publications use `origin: authored` in the catalog; the migration-only import audit skips them because they have no frozen conversion baseline. Normal build/link/overflow/freshness checks still apply. The Concepts and Architecture instructor reference and student briefing are independently editable/buildable; neither is included into the operating companions.
 
-## Standalone and combined editions
+## One User Guide per client product
 
-WinTAK demonstrates three outputs from two canonical sources: `wintak-user-guide`, `wintak-installation-configuration`, and `wintak-user-guide-with-appendix`. Everyday tasks and log collection belong to the User Guide. Setup, identity, connection configuration, settings reference and the initial acceptance check belong to Installation and Configuration. The combined edition includes both without copying their Markdown or assets.
+ATAK and WinTAK each publish one User Guide containing Appendix A: Installation and Configuration. Do not register separate setup outputs or alternate “with appendix” editions for these products. The ATAK appendix remains in its canonical User Guide Markdown. WinTAK keeps its body and appendix in separate source folders, but `wintak-user-guide` is their only output.
 
-A composite publication has its own catalog entry and `document.json`:
+The WinTAK manifest includes `appendices: [{ "publication": "wintak-installation-configuration", "prefix": "setup-", "heading": "Appendix A Installation and configuration", "label": "APPENDIX A  INSTALLATION AND CONFIGURATION" }]`. Its setup catalog entry has `status: component`, with no group/order or output of its own. Components are editable source inputs, excluded from `npm run list`, direct builds and `all`. Source assets, styles and metadata remain with their source folder. The combined output fingerprint includes both sources and assets.
 
-```json
-{
-  "title": "Ditto WinTAK User Guide with Installation and Configuration Appendix",
-  "basePublication": "wintak-user-guide",
-  "appendices": [{
-    "publication": "wintak-installation-configuration",
-    "prefix": "setup-",
-    "heading": "Appendix A Installation and configuration",
-    "label": "APPENDIX A  INSTALLATION AND CONFIGURATION"
-  }],
-  "output": "Ditto_WinTAK_User_Guide_with_Appendix.pdf",
-  "expectedPages": 20
-}
-```
+Appendix topic IDs, local links, page references, image paths and ID selectors are qualified with the prefix. Use `[[publication:wintak-installation-configuration#import-pdl|Appendix A: import the PDL]]` for a validated internal reference. Reciprocal references to `wintak-user-guide` resolve to the body’s actual page. Running headers switch at the appendix; page numbering includes the cover. Section numbering stays local within Appendix A.
 
-The composite inherits base metadata and overrides fields supplied in its manifest. Appendix topic IDs, local links, page references, image paths and ID selectors are qualified with the unique prefix. Prose and screenshots continue to belong to their source publications. The renderer calculates continuous page references and switches the running header at Appendix A. Section numbering stays local within the appendix, as in the ATAK installation appendix. Use an explicit edition identifying both source drafts when they differ.
+For WinTAK, `frontMatterPages: 1` and a `cover` object in `document.json` place the original TAK artwork before the body. The cover’s `artwork` path must be within the publication’s assets. Its `title`, `subtitle`, `detail` and `edition` are editable text over the original artwork, generated by the normal PDF build. Cover text is checked against the title-band width. Do not copy the reference manual’s outdated software version or claim a new qualified release when changing the document edition. ATAK retains its existing two-page front-matter PDF.
 
-For a reference that works in either edition, write `[[publication:wintak-installation-configuration#import-pdl|Installation and Configuration: import the PDL]]`. In a standalone output this becomes the readable companion title/section. When that source is included, it becomes an internal link with its actual page number. Both the publication and topic are validated. Standalone references avoid brittle PDF file paths; provide both standalone guides when distributing the pair.
-
-Use `origin: authored` for an editorial adaptation without a frozen import baseline. Record its original source and intentional changes in a review record. Do not describe it as a lossless conversion or refresh another publication's frozen baseline.
-
-This first implementation supports one editable base and one editable appendix, without retained front matter. Nested composites, multiple appendices and retained-front-matter components are rejected. The ATAK guide's retained opening pages and existing in-file appendix remain unchanged. Its standalone installation edition uses the extract convention below.
-
-`npm test` verifies namespace/asset separation, reciprocal references, invalid-topic and unsafe-path rejection, ordinary-source preservation, and freshness after appendix text/image changes. Build all pilots and run `npm run check` after shared assembly changes. `--watch` observes canonical source/assets/styles dependencies; restart it after changing publication metadata or composition. Generated previews/PDFs stay in ignored `dist/` folders.
+Assembly supports one base body and one appendix; nested derived publications and appendices with their own front matter are rejected. Use `origin: authored` for an editorial adaptation without a frozen import baseline. Preserve original source and review evidence. Build all outputs and run checks/tests after shared assembly changes. Restart `--watch` after changing publication metadata or composition.
 
 ## Widescreen briefing decks
 
@@ -163,8 +144,6 @@ Use `status: preserved` and `origin: supplied` in `publications.json` for a comp
 `npm run build -- <id>` and `npm run build -- all` copy preserved files unchanged into their ignored `dist/<group>/<order>-<id>/` folders. No conversion, restyling or PowerPoint-to-PDF export occurs. `npm run check` checks each source checksum and compares the distribution copy byte-for-byte; it also checks the preserved PDF page count. After intentionally replacing a supplied file, update its provenance and checksum. Preserved files do not support `--watch`.
 
 
-## Publication groups and standalone appendix editions
+## Publication groups
 
-Each catalog entry has `group` and a positive integer `order`. The groups are `01-user-guides`, `02-training-material`, and `03-overviews-and-briefings`; positions must be unique within a group. `tools/catalog.mjs` supplies the ordering and output-path rule used by the list, builder, renderer and checker. Files are generated under `dist/<group>/<two-digit-order>-<publication-id>/`. Keep the README inventory in this order. Existing flat build folders are not used or deleted automatically.
-
-A standalone appendix manifest can use `"extract": { "publication": "atak-user-guide", "fromTopic": "installation" }`. It renders all canonical topics from that topic through the end. Supply the standalone title, label, output filename and expected page count. The resolver inherits the source publication’s edition, styles and assets, while omitting its retained front matter and appendix-specific running header. Page numbering starts at 1. The full source publication remains unchanged. Extracts cannot compose appendices or derive from another composite/extract. Source changes invalidate the standalone edition’s build fingerprint. Existing review notes and acceptance requirements still apply.
+Published catalog entries have `group` and a positive integer `order`. The groups are `01-user-guides`, `02-training-material`, and `03-overviews-and-briefings`; positions must be unique within a group. Source components have no distribution position. `tools/catalog.mjs` supplies the ordering and output-path rule used by the list, builder, renderer and checker. Files are generated under `dist/<group>/<two-digit-order>-<publication-id>/`. Keep the README inventory in this order. Old output folders and retired editions are not deleted automatically.

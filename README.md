@@ -4,18 +4,15 @@ Editable product documentation, training material, and shared PDF publishing too
 
 ## Document inventory
 
-Fourteen document outputs are included: twelve generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
+Eleven document outputs are included: nine generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
 
 ### User guides
 
 | Document | Current edition or status | Length | Repository source or supplied file | Build handling |
 | --- | --- | --- | --- | --- |
 | ATAK Quick Reference Guide | Review Draft 18 | 2 pages | [Quick Reference](products/atak-edge-sync-v1/quick-reference/) | Generate PDF |
-| ATAK User Guide | Review Draft 18 | 33 pages | [User Guide](products/atak-edge-sync-v1/user-guide/) | Generate PDF |
-| ATAK Installation and Configuration Guide | Review Draft 18 appendix, standalone edition | 14 pages | [ATAK setup](products/atak-edge-sync-v1/installation-configuration/) | Generate PDF |
-| WinTAK User Guide | Review Draft 04 | 9 pages | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) | Generate PDF |
-| WinTAK Installation and Configuration | Review Draft 08 | 11 pages | [WinTAK setup](products/wintak-edge-sync-v1/installation-configuration/) | Generate PDF |
-| WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | 20 pages | [Combined edition metadata](products/wintak-edge-sync-v1/user-guide-with-appendix/) | Generate PDF |
+| ATAK User Guide, including Appendix A | Review Draft 18 | 33 pages | [User Guide](products/atak-edge-sync-v1/user-guide/) | Generate PDF |
+| WinTAK User Guide, including Appendix A | Review Draft 05 | 21 pages | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) | Generate PDF |
 | TAK Server Installation and Configuration | Review Draft 03 | 13 pages | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) | Generate PDF |
 
 ### Training material
@@ -37,13 +34,13 @@ Fourteen document outputs are included: twelve generated publications and two co
 
 The one-pager and leadership briefing retain their supplied content and appearance. “Completed as supplied” records Jason’s stated status; this import does not record a separate reviewer approval or authorize distribution. The one-pager is a two-page PDF, and its editable authoring source was not supplied. The leadership PowerPoint remains editable. Their provenance and checksums are recorded beside each file.
 
-The ATAK Installation and Configuration Guide is generated from the User Guide’s existing appendix; the full ATAK User Guide retains that appendix. The WinTAK User Guide and Installation and Configuration Guide each have one editable source; the combined edition assembles them into a User Guide with Appendix A. The concept publications are separate from the operating course. The capability briefing is distinct from the leadership briefing.
+ATAK and WinTAK each publish one **User Guide with Appendix A: Installation and Configuration**. There are no standalone installation guides or alternate combined editions for these products. ATAK retains its two opening pages. WinTAK uses the original TAK cover artwork from the supplied manual, with the current guide title and review edition. WinTAK body and appendix remain separate editable sources assembled into the single User Guide PDF. The TAK Server Installation and Configuration Guide remains a standalone administration procedure.
 
-The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guides use selected screenshots without required capture slots. Everyday tasks and logs belong to the User Guide; WPK/PDL setup, connection profiles and settings belong to Installation and Configuration. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
+The training companions retain the 56 paired ATAK actions and working format 04. WinTAK participation is an optional appendix; the TAK Server appendix remains a template for focused development. The WinTAK guide uses selected screenshots without required capture slots. Everyday tasks and logs belong to the main body; WPK/PDL setup, connection profiles and settings belong to Appendix A. Build verification is separate from content/release approval; open items and pending acceptance are recorded in [review status](reviews/conversion-status.md).
 
 ## Edit and build
 
-Install Node.js 22 or later. From this folder, generate all twelve editable publications and copy the two supplied artifacts:
+Install Node.js 22 or later. From this folder, generate all nine editable publications and copy the two supplied artifacts:
 
 ```sh
 npm ci
@@ -53,7 +50,7 @@ npm run check
 npm test
 ```
 
-Use `npm run list` to see individual publication IDs in the same grouped order. Build one publication with, for example, `npm run build -- atak-installation-configuration`.
+Use `npm run list` to see individual publication IDs in the same grouped order. Build one publication with, for example, `npm run build -- wintak-user-guide`.
 
 The output folders are numbered so file browsers display the intended sequence:
 
@@ -62,11 +59,8 @@ dist/
   01-user-guides/
     01-atak-quick-reference/
     02-atak-user-guide/
-    03-atak-installation-configuration/
-    04-wintak-user-guide/
-    05-wintak-installation-configuration/
-    06-wintak-user-guide-with-appendix/
-    07-tak-server-installation-configuration/
+    03-wintak-user-guide/
+    04-tak-server-installation-configuration/
   02-training-material/
     01-edge-sync-v1-student-briefing/
     02-atak-learner-workbook/
@@ -78,9 +72,9 @@ dist/
     03-edge-sync-v1-leadership-briefing/
 ```
 
-Each publication folder contains its PDF or preserved file, plus any generated preview, page map, examples and build reports. Generated files and distribution copies are ignored by Git; the two supplied originals are tracked in their publication folders. Open `preview.html` for a convenient preview where provided; the PDF is authoritative for pagination. The ATAK User Guide PDF also includes two retained opening pages.
+Each publication folder contains its PDF or preserved file, plus any generated preview, page map, examples and build reports. Generated files and distribution copies are ignored by Git; the two supplied originals are tracked in their publication folders. Open `preview.html` for a convenient preview where provided; the PDF is authoritative for pagination. The ATAK User Guide PDF includes two retained opening pages; WinTAK includes its TAK cover.
 
-This replaces the earlier flat `dist/<publication-id>/` paths. Old output folders are not maintained; existing checkouts can retain stale folders from earlier builds. The builder does not delete them automatically.
+Current output paths follow the inventory above. Existing checkouts can retain stale folders from previous layouts or retired standalone/combined editions; the builder does not delete those automatically.
 
 Save and rebuild automatically while editing a single publication:
 
@@ -93,13 +87,11 @@ Refresh the preview after a rebuild. Stop watching before using `all`. You can u
 ## Where things live
 
 - `products/atak-edge-sync-v1/user-guide/`: Markdown, screenshots, diagrams, document metadata, and conversion evidence.
-- `products/atak-edge-sync-v1/installation-configuration/`: standalone edition metadata; reads the canonical User Guide appendix without copying text or assets.
 - `products/atak-edge-sync-v1/quick-reference/`: Markdown, images, metadata, and the compact card layout.
 - `products/atak-edge-sync-v1/instructor-guide/`: training Markdown, metadata, and source evidence.
 - `products/atak-edge-sync-v1/learner-workbook/`: training Markdown, screenshots/diagrams, metadata, and source evidence.
-- `products/wintak-edge-sync-v1/installation-configuration/`: WinTAK setup/settings Markdown, metadata, screenshots and source evidence.
-- `products/wintak-edge-sync-v1/user-guide/`: everyday operation, selected screenshots, metadata and editorial review.
-- `products/wintak-edge-sync-v1/user-guide-with-appendix/`: assembly metadata; the combined edition reads the two canonical publications without copying their body or screenshots.
+- `products/wintak-edge-sync-v1/installation-configuration/`: WinTAK Appendix A source, metadata, screenshots and review evidence; assembled into the User Guide, with no separate published output.
+- `products/wintak-edge-sync-v1/user-guide/`: everyday operation, TAK cover artwork, selected screenshots, combined-edition metadata and editorial review.
 - `products/tak-server-edge-sync-v1/installation-configuration/`: TAK Server setup Markdown, editable connection diagram, metadata, and source evidence.
 - `systems/edge-sync-v1/concepts-architecture/`: instructor-reference Markdown, source registers, editable diagrams and metadata.
 - `systems/edge-sync-v1/student-briefing/`: broad-audience briefing Markdown, editable diagrams, local layout and metadata.

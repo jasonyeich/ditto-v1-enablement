@@ -4,7 +4,7 @@
 
 Ditto Edge Sync brings peer-to-peer sharing to WinTAK. Exchange supported map items, position information, chat and files with compatible Ditto peers, including ATAK devices.
 
-Use this guide for everyday operation with a team Shared Key identity. For WPK installation, PDL activation, connection setup and the initial exchange test, use [[publication:wintak-installation-configuration#overview|Installation and Configuration]].
+Use this guide for everyday operation with a team Shared Key identity. For WPK installation, PDL activation, connection setup and the initial exchange test, use [[publication:wintak-installation-configuration#overview|Appendix A: Installation and Configuration]].
 
 ## Starting Ditto
 
@@ -18,7 +18,7 @@ Use this guide for everyday operation with a team Shared Key identity. For WPK i
 
 :::
 
-**License Required** means activation is needed. Follow [[publication:wintak-installation-configuration#import-pdl|Installation and Configuration: import the PDL]].
+**License Required** means activation is needed. Follow [[publication:wintak-installation-configuration#import-pdl|Appendix A: import the PDL]].
 
 ## Contents
 
@@ -65,7 +65,7 @@ For the file and attachment sharing controls farther down the dashboard, see [Pu
 
 | Banner | Meaning and action |
 | --- | --- |
-| Ditto has not been activated | Load the team's PDL using Installation and Configuration. |
+| Ditto has not been activated | Load the team's PDL using Appendix A. |
 | No Local Peers | No peers are currently reported. Check the other device and connection. |
 | Connected | At least one peer is reported. Confirm the intended device and content. |
 | Sync service offline | Restart WinTAK. If it recurs, collect the logs on page [[page:ug-logs]]. |
@@ -164,7 +164,7 @@ Turning off Auto Sync keeps Ditto connected, but pauses automatic sharing and in
 
 **Find Unsynced Items…** publishes the items you select even when Auto Sync is off.
 
-For time ranges and related settings, see [[publication:wintak-installation-configuration#sync-preferences|Installation and Configuration: sync preferences]].
+For time ranges and related settings, see [[publication:wintak-installation-configuration#sync-preferences|Appendix A: sync preferences]].
 
 <!-- page: ug-browse | wintakuser -->
 
@@ -273,7 +273,7 @@ A file entry or image thumbnail can arrive before its full contents. Download an
 | Tap to view | The full file is available locally for opening. |
 | Download failed | Check connectivity and retry the download. |
 
-**Auto Download Size (KB)** controls automatic full-file download; **Max File Size (MB)** is a separate acceptance limit. See [[publication:wintak-installation-configuration#sync-preferences|Installation and Configuration: sync preferences]]. Opening a received file and importing its contents into WinTAK are separate actions; use the appropriate WinTAK import workflow for that file type.
+**Auto Download Size (KB)** controls automatic full-file download; **Max File Size (MB)** is a separate acceptance limit. See [[publication:wintak-installation-configuration#sync-preferences|Appendix A: sync preferences]]. Opening a received file and importing its contents into WinTAK are separate actions; use the appropriate WinTAK import workflow for that file type.
 
 <!-- page: ug-employment | wintakuser -->
 
@@ -307,7 +307,7 @@ Peers keep local Ditto content as connections change. A device must reconnect to
 
 The Ditto TAK Server plugin can bridge supported Ditto content to standard TAK Server clients. A WinTAK Ditto TCP connection to that plugin is distinct from WinTAK's normal TAK Server connection. Server groups and sync-direction settings determine the intended exchange.
 
-Use [[publication:wintak-installation-configuration#direct-tcp|Installation and Configuration: the Ditto TAK Server connection]] for setup, and verify the result on a client on the other side of the bridge.
+Use [[publication:wintak-installation-configuration#direct-tcp|Appendix A: the Ditto TAK Server connection]] for setup, and verify the result on a client on the other side of the bridge.
 
 <!-- page: ug-logs | wintakuser -->
 
@@ -349,4 +349,4 @@ Settings → Support. Export Logs opens a folder in File Explorer.
 
 :::
 
-For startup, runtime and connection symptoms, use [[publication:wintak-installation-configuration#troubleshoot|Installation and Configuration: troubleshooting]].
+For startup, runtime and connection symptoms, use [[publication:wintak-installation-configuration#troubleshoot|Appendix A: troubleshooting]].

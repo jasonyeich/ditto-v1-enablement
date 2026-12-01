@@ -27,7 +27,7 @@ export async function readPublication(repo,id){
   const dependencies=new Set([path.join(repo,'publications.json')]);
   const watchPaths=new Set();
   async function readEntry(key){
-    const entry=catalog.find(p=>p.id===key&&p.status==='pilot');
+    const entry=catalog.find(p=>p.id===key&&['pilot','component'].includes(p.status));
     if(!entry)throw Error('Unknown buildable publication: '+key);
     const root=path.resolve(repo,entry.path);
     if(!root.startsWith(repo+path.sep))throw Error('Publication outside repository');
@@ -51,7 +51,7 @@ export async function readPublication(repo,id){
   for(const appendix of requested.config.appendices||[]){
     if(!/^[a-z][a-z0-9-]*-$/.test(appendix.prefix))throw Error('Appendix prefix must be a unique anchor prefix ending in -');
     const part=await readEntry(appendix.publication);
-    if(part.config.basePublication||part.config.frontMatter)throw Error('Appendices must be editable standalone publications without retained front matter');
+    if(part.config.basePublication||part.config.extract||part.config.frontMatter||part.config.cover)throw Error('Appendices must be editable sources without front matter');
     parts.push({...part,...appendix});
   }
   if(new Set(parts.map(p=>p.prefix)).size!==parts.length)throw Error('Duplicate appendix prefix');
@@ -96,6 +96,11 @@ export async function readPublication(repo,id){
     if(part.config.frontMatter)dependencies.add(path.join(part.root,part.config.frontMatter));
   }
   assets.set('assets/ditto-mark.png',path.join(base.root,'assets/ditto-mark.png'));
+  if(config.cover){
+    const artwork=path.resolve(requested.root,config.cover.artwork);
+    if(!artwork.startsWith(path.join(requested.root,'assets')+path.sep))throw Error('Cover artwork outside publication assets');
+    assets.set(config.cover.artwork,artwork);dependencies.add(artwork);watchPaths.add(artwork);
+  }
   const referenceTopics=new Map(parts.map(p=>[p.id,p.ids]));
   for(const part of parts){
     for(const m of part.source.matchAll(/\[\[publication:([a-z0-9-]+)#([a-z0-9-]+)\|/g)){

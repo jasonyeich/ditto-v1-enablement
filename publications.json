@@ -16,39 +16,13 @@
     "order": 2
   },
   {
-    "id": "atak-installation-configuration",
-    "path": "products/atak-edge-sync-v1/installation-configuration",
-    "type": "installation-configuration",
-    "status": "pilot",
-    "origin": "authored",
-    "group": "01-user-guides",
-    "order": 3
-  },
-  {
     "id": "wintak-user-guide",
     "path": "products/wintak-edge-sync-v1/user-guide",
     "type": "user-manual",
     "status": "pilot",
     "origin": "authored",
     "group": "01-user-guides",
-    "order": 4
-  },
-  {
-    "id": "wintak-installation-configuration",
-    "path": "products/wintak-edge-sync-v1/installation-configuration",
-    "type": "installation-configuration",
-    "status": "pilot",
-    "group": "01-user-guides",
-    "order": 5
-  },
-  {
-    "id": "wintak-user-guide-with-appendix",
-    "path": "products/wintak-edge-sync-v1/user-guide-with-appendix",
-    "type": "user-manual",
-    "status": "pilot",
-    "origin": "authored",
-    "group": "01-user-guides",
-    "order": 6
+    "order": 3
   },
   {
     "id": "tak-server-installation-configuration",
@@ -56,7 +30,7 @@
     "type": "installation-configuration",
     "status": "pilot",
     "group": "01-user-guides",
-    "order": 7
+    "order": 4
   },
   {
     "id": "edge-sync-v1-student-briefing",
@@ -120,5 +94,11 @@
     "origin": "supplied",
     "group": "03-overviews-and-briefings",
     "order": 3
+  },
+  {
+    "id": "wintak-installation-configuration",
+    "path": "products/wintak-edge-sync-v1/installation-configuration",
+    "type": "installation-configuration",
+    "status": "component"
   }
 ]

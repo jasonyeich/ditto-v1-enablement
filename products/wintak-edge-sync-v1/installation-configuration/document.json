@@ -1,11 +1,8 @@
 {
-  "title": "Ditto WinTAK Installation and Configuration Guide",
+  "title": "WinTAK User Guide — Appendix A: Installation and Configuration",
   "product": "Ditto Edge Sync v1 WinTAK plugin",
   "source": "guide.md",
-  "output": "Ditto_WinTAK_Installation_and_Configuration.pdf",
   "label": "INSTALLATION AND CONFIGURATION",
   "edition": "Review draft 8 | 30 Nov 2026 | Release verification pending",
-  "footerNote": "Companion: WinTAK User Guide",
-  "stylesheet": "layout.css",
-  "expectedPages": 11
+  "stylesheet": "layout.css"
 }

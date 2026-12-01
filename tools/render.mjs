@@ -11,7 +11,7 @@ const id=process.argv[2];
 const catalog=JSON.parse(await fs.readFile(path.join(repo,'publications.json'),'utf8'));
 if(id==='--list'){
   let group;
-  for(const p of orderedPublications(catalog)){
+  for(const p of orderedPublications(catalog).filter(p=>p.status!=='component')){
     if(p.group!==group){group=p.group;console.log(`\n${groups[group]}`);}
     console.log(`  ${String(p.order).padStart(2,'0')}. ${p.id}: ${p.status}`);
   }
@@ -103,7 +103,7 @@ async function build(){
     return {id:meta[1],profile:meta[2],html:renderMarkdown(text)};
   });
   const ids=new Set(topics.map(x=>x.id));if(ids.size!==topics.length)throw Error('Duplicate topic IDs');
-  let html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(config.title)}</title><style>${css}</style></head><body><div class="screen-note">${frontCount ? "The PDF also includes the retained front matter. " : ""}Save the Markdown source and rebuild to update this preview.${slides?' <a href="presenter-notes.html">Presenter notes and sources</a>':''}</div>${topics.map((t,i)=>`<section class="topic ${t.profile}" id="${t.id}">${t.html}${slides?`<footer class="slide-footer"><span>${esc(config.edition)}</span><span>${String(i+1).padStart(2,'0')}</span></footer>`:''}</section>`).join('\n')}</body></html>`;
+  let html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(config.title)}</title><style>${css}</style></head><body><div class="screen-note">${frontCount ? "The PDF also includes its cover/front matter. " : ""}Save the Markdown source and rebuild to update this preview.${slides?' <a href="presenter-notes.html">Presenter notes and sources</a>':''}</div>${topics.map((t,i)=>`<section class="topic ${t.profile}" id="${t.id}">${t.html}${slides?`<footer class="slide-footer"><span>${esc(config.edition)}</span><span>${String(i+1).padStart(2,'0')}</span></footer>`:''}</section>`).join('\n')}</body></html>`;
   // Embed only referenced images; the preview can be opened without a server.
   for(const f of [...new Set([...html.matchAll(/src="(assets\/[^\"]+)"/g)].map(m=>m[1]))]){
     const assetPath=assembled.assets.get(f);if(!assetPath)throw Error('Unresolved publication asset: '+f);const bytes=await fs.readFile(assetPath);const mime=f.endsWith('.svg')?'svg+xml':'png';
@@ -150,7 +150,20 @@ async function build(){
     await fs.writeFile(path.join(output,'text-content.json'),JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('section.topic')].map(x=>({id:x.id,text:x.textContent,codes:[...x.querySelectorAll('code')].map(c=>c.textContent)}))),null,2)+'\n');
     const doc=await PDFDocument.load(raw);
     if(frontCount){
-      const cover=await PDFDocument.load(await fs.readFile(path.join(root,config.frontMatter)));
+      let cover;
+      if(config.cover){
+        if(frontCount!==1||config.frontMatter)throw Error('An artwork cover needs exactly one front page and no retained PDF');
+        cover=await PDFDocument.create();const p=cover.addPage([792,612]);
+        const art=await cover.embedPng(await fs.readFile(assembled.assets.get(config.cover.artwork)));
+        p.drawImage(art,{x:0,y:0,width:792,height:612});
+        const regular=await cover.embedFont(StandardFonts.Helvetica),bold=await cover.embedFont(StandardFonts.HelveticaBold);
+        const lines=[['title',24,330,bold],['subtitle',18,306,regular],['detail',11,286,regular],['edition',10,269,regular]];
+        for(const [key,size,y,font] of lines){
+          const text=config.cover[key];if(!text)continue;
+          const width=font.widthOfTextAtSize(text,size);if(width>540)throw Error('Cover text exceeds title band: '+key);
+          p.drawText(text,{x:230+(540-width)/2,y,size,font,color:rgb(0,0,0)});
+        }
+      }else cover=await PDFDocument.load(await fs.readFile(path.join(root,config.frontMatter)));
       if(cover.getPageCount()!==frontCount)throw Error('Front matter page count mismatch');
       const front=await doc.copyPages(cover,Array.from({length:frontCount},(_,i)=>i));
       front.forEach((p,i)=>doc.insertPage(i,p));

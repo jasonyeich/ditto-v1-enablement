@@ -2,14 +2,11 @@
 
 | Publication | Source | Conversion | Build | User approval |
 | --- | --- | --- | --- | --- |
-| ATAK User Guide | Review Draft 18 | Editable body and appendix; original two opening PDF pages retained | 33 pages | Pending |
+| ATAK User Guide with Appendix A | Review Draft 18 | Editable body and appendix; original two opening PDF pages retained | 33 pages | Pending |
 | ATAK Quick Reference | Review Draft 18 | Editable Markdown with source screenshots and SVG callouts | 2 pages | Pending |
-| ATAK Installation and Configuration Guide | Review Draft 18 appendix, standalone edition | Reuses canonical User Guide appendix; independent page numbering and header | 14 pages | Pending |
 | ATAK Instructor Guide | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 34 pages | Pending |
 | ATAK Learner Workbook | Draft 05 conversion; Draft 08 editorial revision | 56 paired actions retained; core transport exploration, workstation appendix and server template | 26 pages | Pending |
-| WinTAK User Guide | Editorial adaptation of Word Draft 02; Review Draft 04 | Everyday operation, selected screenshots and logs; setup kept in companion source | 9 pages | Pending |
-| WinTAK Installation and Configuration | Draft 02 conversion; Draft 08 editorial revision | WPK/Shared Key setup, settings reference and concise exchange check | 11 pages | Pending |
-| WinTAK User Guide with Appendix A | User Draft 04 / Setup Draft 08 | Assembled from both canonical publications, with continuous page references | 20 pages | Pending |
+| WinTAK User Guide with Appendix A | Review Draft 05; setup source Draft 08 | TAK cover, everyday operation and installation appendix; assembled from two canonical sources | 21 pages | Pending |
 | TAK Server Installation and Configuration | Review Draft 03 editorial revision | Editable Markdown, connection diagram and YAML example; internal release checks kept separately | 13 pages | Pending |
 | Concepts and Architecture: Instructor Reference | Newly authored Draft 04 | Standalone instructor background, quick answers, architecture diagrams and source register | 14 pages | Pending |
 | Concepts and Architecture: Student Briefing | Newly authored Draft 03 | Standalone visual narrative with concrete data/file/connection explanations | 11 pages | Pending |
@@ -47,3 +44,7 @@ TAK Server migration verification is recorded in [tak-server-conversion.md](tak-
 Concept-document source assessment and editorial history are recorded in [edge-sync-v1-concepts.md](edge-sync-v1-concepts.md). Buildable drafts are not recorded as content/release approvals.
 
 Capability briefing provenance, editorial direction and unresolved release checks are recorded in its [review file](../systems/edge-sync-v1/capability-briefing/review.md). Repository integration is authorized; final technical and distribution approval remain pending.
+
+## Combined-only client guide decision — 30 November 2026
+
+Jason chose one User Guide with Installation and Configuration in Appendix A for both ATAK and WinTAK. The standalone ATAK setup edition and the separate WinTAK setup/alternate combined outputs are retired. Their source history remains in Git. WinTAK’s setup source remains an internal component of its User Guide. Earlier edition/assembly notes above and in individual review records are historical where they describe three WinTAK outputs. Open content findings, live walkthroughs and acceptance remain pending.
