@@ -4,7 +4,7 @@ Editable product documentation, training material, and shared PDF publishing too
 
 ## Document inventory
 
-Twelve document outputs are included: ten generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
+Thirteen document outputs are included: eleven generated publications and two completed artifacts preserved in their supplied formats. The inventory, build list and numbered `dist/` folders follow the same reading order. Source folders remain organized by product.
 
 ### User guides
 
@@ -14,6 +14,7 @@ Twelve document outputs are included: ten generated publications and two complet
 | ATAK User Guide, including Appendix A | Review Draft 18 | 33 pages | [User Guide](products/atak-edge-sync-v1/user-guide/) | Generate PDF |
 | WinTAK User Guide, including Appendix A | Review Draft 05 | 21 pages | [WinTAK everyday use](products/wintak-edge-sync-v1/user-guide/) | Generate PDF |
 | TAK Server Installation and Configuration | Review Draft 03 | 13 pages | [TAK Server setup](products/tak-server-edge-sync-v1/installation-configuration/) | Generate PDF |
+| License Manager User Guide | Review Draft 01 | 13 pages | [License Manager](products/license-manager/user-guide/) | Generate PDF |
 
 ### Training material
 
@@ -41,7 +42,7 @@ The training companions retain the 56 paired ATAK actions and working format 04.
 
 ## Edit and build
 
-Install Node.js 22 or later. From this folder, generate all ten editable publications and copy the two supplied artifacts:
+Install Node.js 22 or later. From this folder, generate all eleven editable publications and copy the two supplied artifacts:
 
 ```sh
 npm ci
@@ -62,6 +63,7 @@ dist/
     02-atak-user-guide/
     03-wintak-user-guide/
     04-tak-server-installation-configuration/
+    05-license-manager-user-guide/
   02-training-material/
     01-edge-sync-v1-student-briefing/
     02-atak-learner-workbook/

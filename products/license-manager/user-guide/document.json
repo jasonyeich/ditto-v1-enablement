@@ -1,0 +1,11 @@
+{
+  "title": "Ditto License Manager User Guide",
+  "product": "Ditto License Manager",
+  "source": "guide.md",
+  "output": "Ditto_License_Manager_User_Guide.pdf",
+  "label": "USER GUIDE",
+  "edition": "Review Draft 01 | 3 Dec 2026",
+  "footerNote": "License Manager 2.0.0 | Fictional screenshot data | Review draft",
+  "stylesheet": "layout.css",
+  "expectedPages": 13
+}

@@ -33,6 +33,15 @@
     "order": 4
   },
   {
+    "id": "license-manager-user-guide",
+    "path": "products/license-manager/user-guide",
+    "type": "user-manual",
+    "status": "pilot",
+    "origin": "authored",
+    "group": "01-user-guides",
+    "order": 5
+  },
+  {
     "id": "edge-sync-v1-student-briefing",
     "path": "systems/edge-sync-v1/student-briefing",
     "type": "student-briefing",

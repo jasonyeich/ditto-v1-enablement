@@ -1,0 +1,14 @@
+/* Publication-specific styles; shared manual styles remain unchanged. */
+.topic > h1 { font-size:19pt; margin-bottom:14pt; }
+.caption { font-size:8.4pt; color:#526457; margin-top:4pt; }
+img { border:0.6pt solid #d7e1d2; border-radius:3pt; }
+#overview h2 { font-size:24pt; line-height:1.1; margin-top:20pt; }
+#overview > p:first-of-type { font-size:13pt; }
+th:first-child, td:first-child { width:28%; }
+li { margin-bottom:8pt; }
+code { overflow-wrap:anywhere; }
+#navigation img { width:90%; margin:0 auto; }
+#navigation td, #navigation th { padding:4pt 5.5pt; }
+#overview th:first-child, #overview td:first-child { width:88%; }
+#startup > h1 { font-size:17pt; }
+#handoff img { width:88%; margin:0 auto; }

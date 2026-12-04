@@ -12,8 +12,11 @@
 | Concepts and Architecture: Student Briefing | Newly authored Draft 03 | Standalone visual narrative with concrete data/file/connection explanations | 11 pages | Pending |
 | Ditto Edge Sync for TAK: v1 Capability Briefing | Authored Draft 03, adapted from standalone Draft 02 | Widescreen Markdown deck; presenter notes; persistent-peer example closes | 11 slides | Pending |
 | Instructor Lab Preparation | Notion working draft adapted as Draft 01 | Standalone instructor checklist; frozen source and review decisions retained | 6 pages | Pending |
+| License Manager User Guide | Newly authored Review Draft 01 | Operator workflows, seven fictional-data screenshots and bundle startup/recovery references | 13 pages | Pending |
 
 ## Open review items
+
+- License Manager source evidence and pending release-container/device walkthroughs are recorded in [its review record](../products/license-manager/user-guide/review.md). Screenshots use a disposable database and a deliberately invalid documentation OLT; no real licenses are included. Build checks do not establish product compatibility or approval.
 
 - Quick Reference retains the original highlighted first-line support placeholder: CONTACT DETAILS TO BE CONFIRMED.
 - User Guide opening pages remain a retained PDF asset. Decide whether to rebuild these as editable cover templates before the next edition.
